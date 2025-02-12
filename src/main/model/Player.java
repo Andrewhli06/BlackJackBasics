@@ -7,34 +7,33 @@ public class Player {
     private ArrayList<Chip> bankroll;
     private int hitCount;
     private int standCount;
-    private Double totalDeposited;
-    private Double totalWithdrawn;
+    private int totalDeposited;
+    private int totalWithdrawn;
     private Double totalEarnings;
+    private String stance;
 
-    // EFFECTS: constructs a player with given name
+    // EFFECTS: constructs a player with given name, and bankroll with chips appropriate to amount
     //          no hitCount, standCount, or associated statistics
-    public Player(String name) {
+    public Player(String name, int amount) {
         this.name = name;
     }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
+    // getter
     public ArrayList<Chip> getBankroll() {
         return null;
     }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    public void deposit() {
+    // REQUIRES: amount >= 0
+    // MODIFIES: this
+    // EFFECTS: adds amount (in chips) to bankroll
+    public void deposit(int amount) {
         // STUB
     }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    public void withdraw() {
+    // REQUIRES: amount >= 0
+    // MODIFIES: this
+    // EFFECTS: removes amount (in chips) from bankroll
+    public void withdraw(int amount) {
         // STUB
     }
 
@@ -49,6 +48,13 @@ public class Player {
     // MODIFIES:
     // EFFECTS:
     public void stand() {
+        // STUB
+    }
+
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
+    public void reset() {
         // STUB
     }
 }
