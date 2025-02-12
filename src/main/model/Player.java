@@ -1,15 +1,18 @@
 package model;
 
+import java.util.ArrayList;
+
 public class Player {
     private String name;
-    private Double bankroll;
+    private ArrayList<Chip> bankroll;
     private int hitCount;
     private int standCount;
     private Double totalDeposited;
     private Double totalWithdrawn;
     private Double totalEarnings;
 
-    // EFFECTS:
+    // EFFECTS: constructs a player with given name
+    //          no hitCount, standCount, or associated statistics
     public Player(String name) {
         this.name = name;
     }
@@ -17,8 +20,8 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public Double getBankroll() {
-        return 0.0;
+    public ArrayList<Chip> getBankroll() {
+        return null;
     }
 
     // REQUIRES:
