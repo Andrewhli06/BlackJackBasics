@@ -1,7 +1,7 @@
-package model;
+package ui;
 
 public class Game {
     public Game() {
-        
+
     }
 }
