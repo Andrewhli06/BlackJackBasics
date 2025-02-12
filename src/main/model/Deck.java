@@ -11,6 +11,9 @@ public class Deck {
         // STUB
     }
 
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
     public Deck shuffle(Deck d) {
         return null;
     }
