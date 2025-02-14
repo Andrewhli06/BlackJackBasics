@@ -8,7 +8,7 @@ public class Deck {
     private ArrayList<Card> cards;
     private ArrayList<String> suits;
 
-    // EFFECTS: creates a deck with 52 cards, (A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K), one of each suit
+    // EFFECTS: creates a deck with 52 cards
     public Deck() {
         faceValues = new ArrayList<String>();
         cards = new ArrayList<Card>();
