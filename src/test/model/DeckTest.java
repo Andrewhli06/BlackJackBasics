@@ -1,5 +1,7 @@
 package model;
 
+import static org.junit.Assert.assertEquals;
+
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -13,7 +15,7 @@ public class DeckTest {
 
     @Test
     void testConstructor() {
-        assertEquals()
+        assertEquals(52, testDeck.getCards().size());
     }
 
     @Test
