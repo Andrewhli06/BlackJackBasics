@@ -6,11 +6,9 @@ public class Card {
     public int faceValue;
     public int blackJackValue;
 
-    public Card(String suit, String colour, int faceValue, int blackJackValue) {
+    public Card(String suit, int faceValue) {
         this.suit = suit;
-        this.colour = colour;
         this.faceValue = faceValue;
-        this.blackJackValue = blackJackValue;
 
     }
 }
