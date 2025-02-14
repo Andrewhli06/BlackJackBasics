@@ -15,21 +15,12 @@ public class Player {
     private String stance;
     private ArrayList<Card> hand;
 
-    // EFFECTS: constructs a player with given name, and bankroll and chipStacks with chips appropriate to amount
-    //          no hitCount, standCount, or associated statistics
-    //          empty hand
+    // EFFECTS: constructs a player with given name, and bankroll and chipStacks
+    // with chips appropriate to amount
+    // no hitCount, standCount, or associated statistics
+    // empty hand
     public Player(String name, int amount) {
         this.name = name;
-    }
-
-    // getter
-    public ArrayList<Integer> getBankroll() {
-        return null;
-    }
-
-    // getter
-    public Dictionary<String, Integer> getChipStacks() {
-        return null;
     }
 
     // REQUIRES: amount >= 0
@@ -65,5 +56,50 @@ public class Player {
     // EFFECTS:
     public void reset() {
         // STUB
+    }
+
+    // getter
+    public ArrayList<Integer> getBankroll() {
+        return null;
+    }
+
+    // getter
+    public Dictionary<String, Integer> getChipStacks() {
+        return null;
+    }
+
+    // getter
+    public int getHitCount() {
+        return 0;
+    }
+
+    // getter
+    public int getStandCount() {
+        return 0;
+    }
+
+    // getter
+    public int getTotalDeposited() {
+        return 0;
+    }
+
+    // getter
+    public int getTotalWithdrawn() {
+        return 0;
+    }
+
+    // getter
+    public double getTotalEarnings() {
+        return 0;
+    }
+
+    // getter
+    public ArrayList<Card> getHand() {
+        return null;
+    }
+
+    // getter
+    public String getStance() {
+        return "";
     }
 }
