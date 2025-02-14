@@ -30,4 +30,9 @@ public class Deck {
         return null;
     }
 
+    // getter
+    public ArrayList<Card> getCards() {
+        return null;
+    }
+
 }
