@@ -18,7 +18,7 @@ public class Deck {
 
         for (int i = 0; i < suits.size(); i++) {
             for (int j = 0; j < faceValues.size(); j++) {
-                
+                cards.add(new Card(suits.get(i), faceValues.get(j)));
             }
         }
     }
