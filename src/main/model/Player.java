@@ -22,6 +22,15 @@ public class Player {
     //          idle stance
     public Player(String name, int amount) {
         this.name = name;
+        hitCount = 0;
+        standCount = 0;
+        totalDeposited += amount;
+        deposit(amount);
+        totalWithdrawn = 0;
+        totalEarnings = 0;
+        stance = "idle";
+        hand = new ArrayList<Card>();
+
     }
 
     // REQUIRES: amount >= 0
@@ -35,6 +44,13 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: removes amount (in chips) from bankroll
     public void withdraw(int amount) {
+        // STUB
+    }
+
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
+    public void addToChipStacks(ArrayList<Chip> chips) {
         // STUB
     }
 
