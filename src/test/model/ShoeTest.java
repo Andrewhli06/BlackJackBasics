@@ -19,4 +19,18 @@ public class ShoeTest {
         assertEquals(4, testShoe.getShoe().size());
     }
 
+    @Test
+    void testAddDeckOnce() {
+        testShoe.addDeck();
+        assertEquals(5, testShoe.getShoe().size());
+    }
+
+    @Test
+    void testAddDeckMultipleTimes() {
+        testShoe.addDeck();
+        assertEquals(5, testShoe.getShoe().size());
+        testShoe.addDeck();
+        assertEquals(6, testShoe.getShoe().size());
+    }
+
 }

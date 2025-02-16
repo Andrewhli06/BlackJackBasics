@@ -11,6 +11,12 @@ public class Shoe {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds another deck to the shoe
+    public void addDeck() {
+
+    }
+
 
     // getter
     public ArrayList<Deck> getShoe() {
