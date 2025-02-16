@@ -1,6 +1,9 @@
 package model;
 
 import org.junit.jupiter.api.Test;
+
+import static org.junit.Assert.*;
+
 import org.junit.jupiter.api.BeforeEach;
 
 public class ShoeTest {
@@ -13,7 +16,7 @@ public class ShoeTest {
 
     @Test
     void testConstructor() {
-        assertEquals(4, testShoe.getDecks().size());
+        assertEquals(4, testShoe.getShoe().size());
     }
 
 }
