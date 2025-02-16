@@ -12,16 +12,14 @@ public class Bankroll {
         bankrollUser = new ArrayList<Integer>();
     }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
+    // MODIFIES: this
+    // EFFECTS: adds chip to the bankroll
     public void addChip(Chip c) {
-
+        bankrollBackEnd.add(c);
     }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
+    // MODIFIES: this
+    // EFFECTS: removes chip from bankroll
     public void removeChip(Chip c) {
 
     }
