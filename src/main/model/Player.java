@@ -30,7 +30,6 @@ public class Player {
         totalEarnings = 0;
         stance = "idle";
         hand = new ArrayList<Card>();
-
     }
 
     // REQUIRES: amount >= 0
