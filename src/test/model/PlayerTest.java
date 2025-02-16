@@ -141,4 +141,16 @@ class PlayerTest {
         assertEquals(6, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }
+
+    @Test
+    void testGetBankRoll() {
+        Chip tc1 = new Chip(1);
+        Chip tc2 = new Chip(2);
+        Chip tc3 = new Chip(3);
+        ArrayList<Chip> testBankroll = new ArrayList<Chip>();
+        Collections.addAll(testBankroll, tc1, tc2, tc3);
+        ArrayList<Integer> testResult = new ArrayList<Integer>();
+        assertEquals(testResult, testPlayer.getBankroll(testBankroll));
+        
+    }
 }
