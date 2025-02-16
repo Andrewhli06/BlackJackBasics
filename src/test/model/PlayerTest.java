@@ -51,7 +51,7 @@ class PlayerTest {
         // testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
         assertEquals(500, testPlayer.getTotalDeposited());
-        assertEquals(16,testPlayer.getBankroll().size());
+        assertEquals(16, testPlayer.getBankroll().size());
         // assertEquals(4, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }

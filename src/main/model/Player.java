@@ -26,7 +26,7 @@ public class Player {
         chipStacks = new HashMap<String, Integer>();
         hitCount = 0;
         standCount = 0;
-        totalDeposited += amount;
+        totalDeposited = 0;
         deposit(amount);
         totalWithdrawn = 0;
         totalEarnings = 0;
