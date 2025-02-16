@@ -2,7 +2,6 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Dictionary;
 import java.util.HashMap;
 
 public class Player {
@@ -23,6 +22,8 @@ public class Player {
     //          idle stance
     public Player(String name, int amount) {
         this.name = name;
+        bankroll = new ArrayList<Chip>();
+        chipStacks = new HashMap<String, Integer>();
         hitCount = 0;
         standCount = 0;
         totalDeposited += amount;
@@ -39,7 +40,14 @@ public class Player {
     public void deposit(int amount) {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
-        // STUB
+        totalDeposited += amount;
+        for (int i = 0; i < possibleValues.size(); i++) {
+            while (amount - possibleValues.get(i) > 0) {
+                bankroll.add(new Chip(possibleValues.get(i)));
+                addToChipStacks(new Chip(possibleValues.get(i)));
+                amount -= possibleValues.get(i);
+            }
+        }
     }
 
     // REQUIRES: amount >= 0
@@ -52,7 +60,7 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void addToChipStacks(ArrayList<Chip> chips) {
+    public void addToChipStacks(Chip c) {
         // STUB
     }
 
