@@ -92,17 +92,17 @@ public class Player {
 
     // getter
     public HashMap<String, Integer> getChipStacks() {
-        return null;
+        return chipStacks;
     }
 
     // getter
     public int getHitCount() {
-        return 0;
+        return hitCount;
     }
 
     // getter
     public int getStandCount() {
-        return 0;
+        return standCount;
     }
 
     // getter
@@ -112,22 +112,22 @@ public class Player {
 
     // getter
     public int getTotalWithdrawn() {
-        return 0;
+        return totalWithdrawn;
     }
 
     // getter
     public int getTotalEarnings() {
-        return 0;
+        return totalEarnings;
     }
 
     // getter
     public ArrayList<Card> getHand() {
-        return null;
+        return hand;
     }
 
     // getter
     public String getStance() {
-        return "";
+        return stance;
     }
 
     //getter
