@@ -6,6 +6,7 @@ public class Bankroll {
     private ArrayList<Chip> bankrollBackEnd;
     private ArrayList<Integer> bankrollUser;
 
+    // EFFECTS: constructs an empty bankroll
     public Bankroll() {
         bankrollBackEnd = new ArrayList<Chip>();
         bankrollUser = new ArrayList<Integer>();
