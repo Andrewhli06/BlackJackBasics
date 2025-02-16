@@ -65,7 +65,7 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void splitChip(int amtToSplit, int amtNeeded) {
+    public void splitBankroll(int amtToSplit, int amtNeeded) {
         // STUB
     }
 
