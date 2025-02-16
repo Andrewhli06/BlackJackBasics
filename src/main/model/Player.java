@@ -2,23 +2,24 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Dictionary;
+import java.util.HashMap;
 
 public class Player {
     private String name;
     private ArrayList<Chip> bankroll;
-    private Dictionary<String, Integer> chipStacks;
+    private HashMap<String, Integer> chipStacks;
     private int hitCount;
     private int standCount;
     private int totalDeposited;
     private int totalWithdrawn;
-    private Double totalEarnings;
+    private int totalEarnings;
     private String stance;
     private ArrayList<Card> hand;
 
-    // EFFECTS: constructs a player with given name, and bankroll and chipStacks
-    // with chips appropriate to amount
-    // no hitCount, standCount, or associated statistics
-    // empty hand
+    // EFFECTS: constructs a player with given name, bankroll, and chipStacks with chips appropriate to amount
+    //          no hitCount, standCount, or associated statistics
+    //          empty hand
+    //          idle stance
     public Player(String name, int amount) {
         this.name = name;
     }
@@ -64,7 +65,7 @@ public class Player {
     }
 
     // getter
-    public Dictionary<String, Integer> getChipStacks() {
+    public HashMap<String, Integer> getChipStacks() {
         return null;
     }
 
@@ -89,7 +90,7 @@ public class Player {
     }
 
     // getter
-    public double getTotalEarnings() {
+    public int getTotalEarnings() {
         return 0;
     }
 
@@ -100,6 +101,11 @@ public class Player {
 
     // getter
     public String getStance() {
+        return "";
+    }
+
+    //getter
+    public String getName() {
         return "";
     }
 }
