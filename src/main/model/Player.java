@@ -107,7 +107,7 @@ public class Player {
 
     // getter
     public int getTotalDeposited() {
-        return 0;
+        return totalDeposited;
     }
 
     // getter
