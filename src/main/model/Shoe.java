@@ -17,6 +17,12 @@ public class Shoe {
         shoe.add(new Deck());
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes amount of decks from shoe
+    public void removeDeck() {
+        
+    }
+
 
     // getter
     public ArrayList<Deck> getShoe() {

@@ -33,4 +33,19 @@ public class ShoeTest {
         assertEquals(6, testShoe.getShoe().size());
     }
 
+    @Test
+    void testRemoveDeckOnce() {
+        testShoe.removeDeck();
+        assertEquals(3, testShoe.getShoe().size());
+    }
+
+    @Test
+    void testRemoveDeckMultipleTimes() {
+        testShoe.removeDeck();
+        assertEquals(3, testShoe.getShoe().size());
+        testShoe.removeDeck();
+        assertEquals(2, testShoe.getShoe().size());
+        
+    }
+
 }
