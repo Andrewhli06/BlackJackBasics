@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-public class PlayerTest {
+class PlayerTest {
     private Player testPlayer;
     private ArrayList<Integer> testGetBankrollOutput; 
     private HashMap<String, Integer> testGetChipStacksOutput;
