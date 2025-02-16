@@ -2,6 +2,8 @@ package ui;
 
 import java.util.Scanner;
 
+// Source: CPSC 210 Teller App Starter
+//         Frameworks were inspired by the TellerApp Class
 public class BlackJackGame {
     private Scanner input;
 
