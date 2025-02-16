@@ -13,6 +13,6 @@ public class Shoe {
 
     // getter
     public ArrayList<Deck> getDecks() {
-        return null;
+        return shoe;
     }
 }
