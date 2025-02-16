@@ -76,6 +76,7 @@ public class Player {
         if (amount != 0) {
             amount = originalAmount;
             // prompt user to split chip instead or cancel withdrawal
+            System.out.println("Currently unable to split chips!");
         }
     }
 
@@ -121,7 +122,7 @@ public class Player {
 
     // getter
     public int getBankrollTotal() {
-        return 0;
+        return bankrollTotal;
     }
 
     // getter
