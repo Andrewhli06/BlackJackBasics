@@ -16,6 +16,7 @@ public class Player {
     private String stance;
     private ArrayList<Card> hand;
     private int betSize;
+    private int bankrollTotal;
 
     // EFFECTS: constructs a player with given name, bankroll, and chipStacks with chips appropriate to amount
     //          no hitCount, standCount, or associated statistics
@@ -28,6 +29,7 @@ public class Player {
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
+        bankrollTotal = 0;
         deposit(amount);
         totalWithdrawn = 0;
         totalEarnings = 0;
@@ -43,6 +45,7 @@ public class Player {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
         totalDeposited += amount;
+        bankrollTotal += amount;
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) > 0) {
                 bankroll.add(new Chip(possibleValues.get(i)));
@@ -105,6 +108,11 @@ public class Player {
     // getter
     public ArrayList<Integer> getBankroll() {
         return null;
+    }
+
+    // getter
+    public int getBankrollTotal() {
+        return 0;
     }
 
     // getter
