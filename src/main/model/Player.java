@@ -6,7 +6,8 @@ import java.util.HashMap;
 
 public class Player {
     private String name;
-    private ArrayList<Chip> bankroll;
+    private ArrayList<Chip> bankrollBackEnd;
+    private ArrayList<Integer> bankrollUser;
     private HashMap<String, Integer> chipStacks;
     private int hitCount;
     private int standCount;
@@ -25,7 +26,8 @@ public class Player {
     // idle stance
     public Player(String name, int amount) {
         this.name = name;
-        bankroll = new ArrayList<Chip>();
+        bankrollBackEnd = new ArrayList<Chip>();
+        bankrollUser = new ArrayList<Integer>();
         chipStacks = new HashMap<String, Integer>();
         hitCount = 0;
         standCount = 0;
@@ -49,7 +51,7 @@ public class Player {
         bankrollTotal += amount;
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) > 0) {
-                bankroll.add(new Chip(possibleValues.get(i)));
+                bankrollBackEnd.add(new Chip(possibleValues.get(i)));
                 addToChipStacks(new Chip(possibleValues.get(i)));
                 amount -= possibleValues.get(i);
             }
@@ -69,7 +71,8 @@ public class Player {
         bankrollTotal -= amount;
         for (int i = possibleValues.size() - 1; i <= 0 ; i--) {
            if (amount - possibleValues.get(i) > 0) {
-            bankroll.remove(i);
+            bankrollBackEnd.remove(i);
+            removeFromChipStacks();
             amount -= possibleValues.get(i);
            }
         }
@@ -97,6 +100,13 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
+    public void removeFromChipStacks(Chip c) {
+        // STUB
+    }
+
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
     public void hit() {
         // STUB
     }
@@ -118,11 +128,10 @@ public class Player {
     // getter
     // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
     public ArrayList<Integer> getBankroll(ArrayList<Chip> bankroll) {
-        ArrayList<Integer> intBankroll = new ArrayList<Integer>();
         for (Chip c: bankroll) {
-            intBankroll.add(c.getValue());
+            bankrollUser.add(c.getValue());
         }
-        return intBankroll;
+        return bankrollUser;
     }
 
     // getter
