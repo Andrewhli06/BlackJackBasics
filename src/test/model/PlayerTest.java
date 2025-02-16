@@ -11,12 +11,26 @@ import org.junit.jupiter.api.BeforeEach;
 
 class PlayerTest {
     private Player testPlayer;
+    private ArrayList<Chip> testBankroll;
     private ArrayList<Integer> testGetBankrollOutput;
     private HashMap<String, Integer> testGetChipStacksOutput;
 
     @BeforeEach
     void runBefore() {
         testPlayer = new Player("andrew", 467);
+        testBankroll = new ArrayList<Chip>();
+        for (int i = 0; i < 4; i++) {
+            testBankroll.add(new Chip(100));
+        }
+        for (int i = 0; i < 2; i++) {
+            testBankroll.add(new Chip(25));
+        }
+        for (int i = 0; i < 3; i++) {
+            testBankroll.add(new Chip(5));
+        }
+        for (int i = 0; i < 2; i++) {
+            testBankroll.add(new Chip(1));
+        }
         testGetBankrollOutput = new ArrayList<>();
         Collections.addAll(testGetBankrollOutput, 100, 100, 100, 100, 25, 25, 5, 5, 5, 1, 1);
         testGetChipStacksOutput = new HashMap<>();
@@ -36,8 +50,8 @@ class PlayerTest {
         assertEquals(0, testPlayer.getTotalEarnings());
         assertEquals("idle", testPlayer.getStance());
         assertTrue(testPlayer.getHand().isEmpty());
-        assertEquals(11, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(11, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         assertEquals(4, testPlayer.getChipStacks().size());
         assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
