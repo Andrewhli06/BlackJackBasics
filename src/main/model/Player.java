@@ -64,13 +64,18 @@ public class Player {
     public void manualWithdraw(int amount) {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
+        int originalAmount = amount;
         totalWithdrawn += amount;
         bankrollTotal -= amount;
         for (int i = possibleValues.size() - 1; i <= 0 ; i--) {
            if (amount - possibleValues.get(i) > 0) {
             bankroll.remove(i);
+            amount -= possibleValues.get(i);
            }
-
+        }
+        if (amount != 0) {
+            amount = originalAmount;
+            // prompt user to split chip instead or cancel withdrawal
         }
     }
 
