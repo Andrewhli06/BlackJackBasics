@@ -137,8 +137,7 @@ class PlayerTest {
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         testPlayer.manualWithdraw(102);
         testGetBankrollOutput.remove(0);
-        testGetBankrollOutput.remove(7);
-        testGetBankrollOutput.remove(8);
+        testGetBankrollOutput.subList(6, 8).clear();
         assertEquals(6, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }
@@ -146,6 +145,6 @@ class PlayerTest {
     @Test
     void testGetBankRoll() {
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
-   
+        // should also test get bankroll after deposit and withdraw
     }
 }

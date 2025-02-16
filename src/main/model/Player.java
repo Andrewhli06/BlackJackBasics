@@ -63,11 +63,22 @@ public class Player {
     // chips appears in bankroll
     // else prompts the user to split
     public void manualWithdraw(int amount) {
-        ArrayList<Integer> possibleValues = new ArrayList<Integer>();
-        Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
-        int originalAmount = amount;
         totalWithdrawn += amount;
         bankrollTotal -= amount;
+        // bankrollBackEnd.sort((a, b) -> {
+        //     if (a.getValue() < b.getValue()) return -1;
+        //     if (a.getValue() > b.getValue()) return 1;
+        //     return 0; });
+        Collections.reverse(bankrollBackEnd);
+        int bankrollSize = bankrollBackEnd.size();
+        for (int i = bankrollSize - 1; i >= 0; i--) {
+            if (amount - bankrollBackEnd.get(i).getValue() >= 0) {
+                amount -= bankrollBackEnd.get(i).getValue();
+                bankrollBackEnd.remove(bankrollBackEnd.get(i));
+            }
+        }
+        Collections.reverse(bankrollBackEnd);
+        // if exact amount does not appear in bankroll...
 
     }
 
