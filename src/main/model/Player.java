@@ -74,6 +74,7 @@ public class Player {
                 bankroll.removeChip(bankroll.getChips().get(i));
             }
         }
+        Collections.reverse(bankroll.getChips());
         // if exact amount does not appear in bankroll...
         if (amount != 0) {
             System.out.println("Sorry! We are unable to split chips at the moment!");
@@ -130,9 +131,8 @@ public class Player {
     }
 
     // getter
-    // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
     public ArrayList<Integer> getBankroll() {
-        bankroll.getChipValues();
+        return bankroll.getChipValues();
     }
 
     // getter

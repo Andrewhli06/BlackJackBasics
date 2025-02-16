@@ -24,11 +24,12 @@ public class BankrollTest {
 
     @Test
     void testAddChipOnce() {
+        Chip c1 = new Chip(25);
         ArrayList<Chip> testBankrollOutput = new ArrayList<Chip>();
-        testBankrollOutput.add(new Chip(25));
+        testBankrollOutput.add(c1);
         ArrayList<Integer> testBankrollValues = new ArrayList<Integer>();
         testBankrollValues.add(25);
-        testBankroll.addChip(new Chip(25));
+        testBankroll.addChip(c1);
         assertEquals(1, testBankroll.getChips().size());
         assertEquals(testBankrollOutput, testBankroll.getChips());
         assertEquals(testBankrollValues, testBankroll.getChipValues());

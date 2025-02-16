@@ -9,7 +9,6 @@ public class Bankroll {
     // EFFECTS: constructs an empty bankroll
     public Bankroll() {
         bankrollBackEnd = new ArrayList<Chip>();
-        bankrollUser = new ArrayList<Integer>();
     }
 
     // MODIFIES: this
@@ -27,13 +26,17 @@ public class Bankroll {
 
     // getter
     public ArrayList<Chip> getChips() {
-        return null;
+        return bankrollBackEnd;
     }
 
     // getter
     // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
     public ArrayList<Integer> getChipValues() {
-        return null;
+        bankrollUser = new ArrayList<Integer>();
+        for (Chip c: bankrollBackEnd) {
+            bankrollUser.add(c.getValue());
+        }
+        return bankrollUser;
     }
 
 }
