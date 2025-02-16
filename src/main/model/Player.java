@@ -84,6 +84,13 @@ public class Player {
         // STUB
     }
 
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
+    public ArrayList<Integer> sortedBankroll() {
+        return null;
+    }
+
 
     // REQUIRES:
     // MODIFIES:
@@ -165,4 +172,6 @@ public class Player {
     public int getBetSize() {
         return betSize;
     }
+
+
 }
