@@ -94,7 +94,7 @@ class PlayerTest {
     void testManualWithdrawOnceSimple() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(100);
-        testGetBankrollOutput.remove(11);
+        testGetBankrollOutput.remove(0);
         assertEquals(10, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }
@@ -103,11 +103,11 @@ class PlayerTest {
     void testManualWithdrawMultipleTimesSimple() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(200);
-        testGetBankrollOutput.subList(9, 11).clear();
+        testGetBankrollOutput.subList(0, 2).clear();
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         testPlayer.manualWithdraw(250);
-        testGetBankrollOutput.subList(6, 9).clear();
+        testGetBankrollOutput.subList(0, 4).clear();
         assertEquals(5, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         testPlayer.manualWithdraw(17);
@@ -120,8 +120,8 @@ class PlayerTest {
     void testManualWithdrawOnceComplex() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(105);
-        testGetBankrollOutput.remove(10);
-        testGetBankrollOutput.remove(2);
+        testGetBankrollOutput.remove(0);
+        testGetBankrollOutput.remove(6);
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }
@@ -130,14 +130,14 @@ class PlayerTest {
     void testManualWithdrawMultipleTimesComplex() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(125);
-        testGetBankrollOutput.remove(10);
-        testGetBankrollOutput.remove(5);
+        testGetBankrollOutput.remove(0);
+        testGetBankrollOutput.remove(4);
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         testPlayer.manualWithdraw(102);
-        testGetBankrollOutput.remove(8);
-        testGetBankrollOutput.remove(1);
         testGetBankrollOutput.remove(0);
+        testGetBankrollOutput.remove(7);
+        testGetBankrollOutput.remove(8);
         assertEquals(6, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }

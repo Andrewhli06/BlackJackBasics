@@ -18,10 +18,11 @@ public class Player {
     private int betSize;
     private int bankrollTotal;
 
-    // EFFECTS: constructs a player with given name, bankroll, and chipStacks with chips appropriate to amount
-    //          no hitCount, standCount, or associated statistics
-    //          empty hand
-    //          idle stance
+    // EFFECTS: constructs a player with given name, bankroll, and chipStacks with
+    // chips appropriate to amount
+    // no hitCount, standCount, or associated statistics
+    // empty hand
+    // idle stance
     public Player(String name, int amount) {
         this.name = name;
         bankroll = new ArrayList<Chip>();
@@ -57,10 +58,20 @@ public class Player {
 
     // REQUIRES: amount >= 0
     // MODIFIES: this
-    // EFFECTS: removes amount (in chips) from bankroll only if exact amount in chips appears in bankroll
-    //          else prompts the user to split
+    // EFFECTS: removes amount (in chips) from bankroll only if exact amount in
+    // chips appears in bankroll
+    // else prompts the user to split
     public void manualWithdraw(int amount) {
-        // STUB
+        ArrayList<Integer> possibleValues = new ArrayList<Integer>();
+        Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
+        totalWithdrawn += amount;
+        bankrollTotal -= amount;
+        for (int i = possibleValues.size() - 1; i <= 0 ; i--) {
+           if (amount - possibleValues.get(i) > 0) {
+            bankroll.remove(i);
+           }
+
+        }
     }
 
     // REQUIRES:
@@ -83,14 +94,6 @@ public class Player {
     public void bankrollConversion(ArrayList<Chip> bankroll) {
         // STUB
     }
-
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    public ArrayList<Integer> sortedBankroll() {
-        return null;
-    }
-
 
     // REQUIRES:
     // MODIFIES:
@@ -172,6 +175,5 @@ public class Player {
     public int getBetSize() {
         return betSize;
     }
-
 
 }
