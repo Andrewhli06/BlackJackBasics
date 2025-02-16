@@ -26,9 +26,14 @@ public class Bankroll {
     }
 
     // getter
-    // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
-    public ArrayList<Integer> getChips() {
+    public ArrayList<Chip> getChips() {
+        return null;
+    }
 
+    // getter
+    // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
+    public ArrayList<Integer> getChipValues() {
+        return null;
     }
 
 }

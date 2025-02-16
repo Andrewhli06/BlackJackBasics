@@ -6,8 +6,7 @@ import java.util.HashMap;
 
 public class Player {
     private String name;
-    private ArrayList<Chip> bankrollBackEnd;
-    private ArrayList<Integer> bankrollUser;
+    private Bankroll bankroll;
     private HashMap<String, Integer> chipStacks;
     private int hitCount;
     private int standCount;
@@ -26,7 +25,7 @@ public class Player {
     // idle stance
     public Player(String name, int amount) {
         this.name = name;
-        bankrollBackEnd = new ArrayList<Chip>();
+        bankroll = new Bankroll();
         chipStacks = new HashMap<String, Integer>();
         hitCount = 0;
         standCount = 0;
@@ -50,7 +49,7 @@ public class Player {
         bankrollTotal += amount;
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
-                bankrollBackEnd.add(new Chip(possibleValues.get(i)));
+                bankroll.addChip(new Chip(possibleValues.get(i)));
                 // addToChipStacks(new Chip(possibleValues.get(i)));
                 amount -= possibleValues.get(i);
             }
@@ -65,25 +64,19 @@ public class Player {
     public void manualWithdraw(int amount) {
         totalWithdrawn += amount;
         bankrollTotal -= amount;
-        // bankrollBackEnd.sort((a, b) -> {
-        //     if (a.getValue() < b.getValue()) return -1;
-        //     if (a.getValue() > b.getValue()) return 1;
-        //     return 0; });
         int originalAmount = amount;
-        ArrayList<Chip> originalBankrollBackend = bankrollBackEnd;
-        int bankrollSize = bankrollBackEnd.size();
-        Collections.reverse(bankrollBackEnd);
+        int bankrollSize = bankroll.getChips().size();
+        Collections.reverse(bankroll.getChips());
         for (int i = bankrollSize - 1; i >= 0; i--) {
-            if (amount - bankrollBackEnd.get(i).getValue() >= 0) {
-                amount -= bankrollBackEnd.get(i).getValue();
+            if (amount - bankroll.getChips().get(i).getValue() >= 0) {
+                amount -= bankroll.getChips().get(i).getValue();
                    // removeFromChipStacks(...)
-                bankrollBackEnd.remove(bankrollBackEnd.get(i));
+                bankroll.removeChip(bankroll.getChips().get(i));
             }
         }
-        Collections.reverse(bankrollBackEnd);
         // if exact amount does not appear in bankroll...
         if (amount != 0) {
-            System.out.println("Sorry! We are unable to aplit chips at the moment!");
+            System.out.println("Sorry! We are unable to split chips at the moment!");
         }
 
     }
@@ -139,11 +132,7 @@ public class Player {
     // getter
     // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
     public ArrayList<Integer> getBankroll() {
-        bankrollUser = new ArrayList<Integer>();
-        for (Chip c: bankrollBackEnd) {
-            bankrollUser.add(c.getValue());
-        }
-        return bankrollUser;
+        bankroll.getChipValues();
     }
 
     // getter
