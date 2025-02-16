@@ -29,4 +29,16 @@ public class BlackJackGame {
             }
         }
     }
+
+    // EFFECTS: displays a menu of options for the user
+    private void displayMenu() {
+        System.out.println("\nSelect from:");
+        System.out.println("\td -> deposit");
+        System.out.println("\tw -> withdraw");
+        System.out.println("\tp -> play");
+        System.out.println("\ts -> stats: coming soon!");
+        System.out.println("\tu -> profile: coming soon!");
+        System.out.println("\tc -> settings: coming soon!");
+        System.out.println("\tq -> quit");
+    }
 }
