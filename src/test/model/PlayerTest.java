@@ -4,7 +4,6 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Dictionary;
 import java.util.HashMap;
 
 import org.junit.Test;
@@ -46,12 +45,48 @@ public class PlayerTest {
 
     @Test
     void testDepositOnce() {
-
+        testPlayer.deposit(33);
+        Collections.addAll(testGetBankrollOutput, 25, 5, 1, 1, 1);
+        testGetChipStacksOutput.merge("green", 1, (a, b) -> a + b);
+        testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
+        testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
+        assertEquals(500, testPlayer.getTotalDeposited());
+        assertEquals(16,testPlayer.getBankroll().size());
+        assertEquals(4, testPlayer.getChipStacks().size());
+        assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
 
     @Test
     void testDepositMultipleTimes() {
+        testPlayer.deposit(83);
+        Collections.addAll(testGetBankrollOutput, 25, 25, 25, 5, 1, 1, 1);
+        testGetChipStacksOutput.merge("green", 3, (a, b) -> a + b);
+        testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
+        testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
+        assertEquals(550, testPlayer.getTotalDeposited());
+        assertEquals(18, testPlayer.getBankroll().size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(4, testPlayer.getChipStacks().size());
+        assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
 
+        testPlayer.deposit(1500);
+        Collections.addAll(testGetBankrollOutput, 1000, 500);
+        testGetChipStacksOutput.put("maroon", 1);
+        testGetChipStacksOutput.put("purple", 1);
+        assertEquals(2050, testPlayer.getTotalDeposited());
+        assertEquals(20, testPlayer.getBankroll().size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(6, testPlayer.getChipStacks().size());
+        assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
+
+        testPlayer.deposit(4);
+        Collections.addAll(testGetBankrollOutput, 1, 1, 1, 1);
+        testGetChipStacksOutput.merge("white", 4, (a, b) -> a + b);
+        assertEquals(2054, testPlayer.getTotalDeposited());
+        assertEquals(24, testPlayer.getBankroll().size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(6, testPlayer.getChipStacks().size());
+        assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
 
     @Test
