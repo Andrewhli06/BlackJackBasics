@@ -65,7 +65,8 @@ class PlayerTest {
         // testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
         assertEquals(500, testPlayer.getTotalDeposited());
-        assertEquals(16, testPlayer.getBankroll().size());
+        assertEquals(16, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         // assertEquals(4, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
@@ -79,8 +80,8 @@ class PlayerTest {
         // testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
         assertEquals(550, testPlayer.getTotalDeposited());
-        assertEquals(18, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(18, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         // assertEquals(4, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
 
@@ -89,8 +90,8 @@ class PlayerTest {
         // testGetChipStacksOutput.put("maroon", 1);
         // testGetChipStacksOutput.put("purple", 1);
         assertEquals(2050, testPlayer.getTotalDeposited());
-        assertEquals(20, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(20, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         // assertEquals(6, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
 
@@ -98,8 +99,8 @@ class PlayerTest {
         Collections.addAll(testGetBankrollOutput, 1, 1, 1, 1);
         // testGetChipStacksOutput.merge("white", 4, (a, b) -> a + b);
         assertEquals(2054, testPlayer.getTotalDeposited());
-        assertEquals(24, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(24, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         // assertEquals(6, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
@@ -109,8 +110,8 @@ class PlayerTest {
         assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(100);
         testGetBankrollOutput.remove(0);
-        assertEquals(10, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(10, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
     }
 
     @Test
@@ -118,16 +119,16 @@ class PlayerTest {
         assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(200);
         testGetBankrollOutput.subList(0, 2).clear();
-        assertEquals(9, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(9, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         testPlayer.manualWithdraw(250);
         testGetBankrollOutput.subList(0, 4).clear();
-        assertEquals(5, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(5, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         testPlayer.manualWithdraw(17);
         testGetBankrollOutput.removeAll(testGetBankrollOutput);
-        assertTrue(testPlayer.getBankroll().isEmpty());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertTrue(testPlayer.getBankroll(testBankroll).isEmpty());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
     }
 
     @Test
@@ -136,8 +137,8 @@ class PlayerTest {
         testPlayer.manualWithdraw(105);
         testGetBankrollOutput.remove(0);
         testGetBankrollOutput.remove(6);
-        assertEquals(9, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(9, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
     }
 
     @Test
@@ -146,14 +147,14 @@ class PlayerTest {
         testPlayer.manualWithdraw(125);
         testGetBankrollOutput.remove(0);
         testGetBankrollOutput.remove(4);
-        assertEquals(9, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(9, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
         testPlayer.manualWithdraw(102);
         testGetBankrollOutput.remove(0);
         testGetBankrollOutput.remove(7);
         testGetBankrollOutput.remove(8);
-        assertEquals(6, testPlayer.getBankroll().size());
-        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(6, testPlayer.getBankroll(testBankroll).size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll(testBankroll));
     }
 
     @Test
