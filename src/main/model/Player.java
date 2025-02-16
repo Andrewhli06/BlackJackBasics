@@ -129,6 +129,12 @@ public class Player {
         // STUB
     }
 
+    // REQUIRES: amount >= bankrollTotal
+    // setter
+    public void setBetSize(int amount) {
+        betSize = amount;
+    }
+
     // getter
     // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
     public ArrayList<Integer> getBankroll() {
