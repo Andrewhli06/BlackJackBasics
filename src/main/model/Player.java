@@ -57,8 +57,9 @@ public class Player {
 
     // REQUIRES: amount >= 0
     // MODIFIES: this
-    // EFFECTS: removes amount (in chips) from bankroll
-    public void withdraw(int amount) {
+    // EFFECTS: removes amount (in chips) from bankroll only if exact amount in chips appears in bankroll
+    //          else prompts the user to split
+    public void manualWithdraw(int amount) {
         // STUB
     }
 

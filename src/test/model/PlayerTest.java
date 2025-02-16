@@ -11,9 +11,8 @@ import org.junit.jupiter.api.BeforeEach;
 
 class PlayerTest {
     private Player testPlayer;
-    private ArrayList<Integer> testGetBankrollOutput; 
+    private ArrayList<Integer> testGetBankrollOutput;
     private HashMap<String, Integer> testGetChipStacksOutput;
-    
 
     @BeforeEach
     void runBefore() {
@@ -94,7 +93,7 @@ class PlayerTest {
     @Test
     void testWithdrawOnceSimple() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
-        testPlayer.withdraw(100);
+        testPlayer.manualWithdraw(100);
         testGetBankrollOutput.remove(0);
         assertEquals(10, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
@@ -103,17 +102,28 @@ class PlayerTest {
     @Test
     void testWithdrawMultipleTimesSimple() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
-        testPlayer.withdraw(200);
+        testPlayer.manualWithdraw(200);
         testGetBankrollOutput.subList(0, 2).clear();
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
-        testPlayer.withdraw(250);
+        testPlayer.manualWithdraw(250);
         testGetBankrollOutput.subList(0, 3).clear();
         assertEquals(5, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
-        testPlayer.withdraw(17);
+        testPlayer.manualWithdraw(17);
         testGetBankrollOutput.removeAll(testGetBankrollOutput);
         assertTrue(testPlayer.getBankroll().isEmpty());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+    }
+
+    @Test
+    void testWithdrawOnceComplex() {
+        assertEquals(0, testPlayer.getTotalWithdrawn());
+        testPlayer.manualWithdraw(105);
+    }
+
+    @Test
+    void testWithdrawMultipleTimesComplex() {
+
     }
 }
