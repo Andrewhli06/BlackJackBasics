@@ -92,13 +92,28 @@ class PlayerTest {
     }
 
     @Test
-    void testWithdrawOnce() {
+    void testWithdrawOnceSimple() {
         assertEquals(0, testPlayer.getTotalWithdrawn());
-
+        testPlayer.withdraw(100);
+        testGetBankrollOutput.remove(0);
+        assertEquals(10, testPlayer.getBankroll().size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }
 
     @Test
-    void testWithdrawMultipleTimes() {
-
+    void testWithdrawMultipleTimesSimple() {
+        assertEquals(0, testPlayer.getTotalWithdrawn());
+        testPlayer.withdraw(200);
+        testGetBankrollOutput.subList(0, 2).clear();
+        assertEquals(9, testPlayer.getBankroll().size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        testPlayer.withdraw(250);
+        testGetBankrollOutput.subList(0, 3).clear();
+        assertEquals(5, testPlayer.getBankroll().size());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        testPlayer.withdraw(17);
+        testGetBankrollOutput.removeAll(testGetBankrollOutput);
+        assertTrue(testPlayer.getBankroll().isEmpty());
+        assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
     }
 }
