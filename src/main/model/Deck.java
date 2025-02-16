@@ -32,7 +32,7 @@ public class Deck {
 
     // getter
     public ArrayList<Card> getCards() {
-        return null;
+        return cards;
     }
 
 }
