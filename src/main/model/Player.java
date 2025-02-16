@@ -96,13 +96,6 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void bankrollConversion(ArrayList<Chip> bankroll) {
-        // STUB
-    }
-
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
     public void hit() {
         // STUB
     }
@@ -122,7 +115,7 @@ public class Player {
     }
 
     // getter
-    public ArrayList<Integer> getBankroll() {
+    public ArrayList<Integer> getBankroll(ArrayList<Chip> bankroll) {
         return null;
     }
 
