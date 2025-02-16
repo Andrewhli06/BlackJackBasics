@@ -45,6 +45,7 @@ class PlayerTest {
 
     @Test
     void testDepositOnce() {
+        assertEquals(467, testPlayer.getTotalDeposited());
         testPlayer.deposit(33);
         Collections.addAll(testGetBankrollOutput, 25, 5, 1, 1, 1);
         // testGetChipStacksOutput.merge("green", 1, (a, b) -> a + b);
@@ -58,6 +59,7 @@ class PlayerTest {
 
     @Test
     void testDepositMultipleTimes() {
+        assertEquals(467, testPlayer.getTotalDeposited());
         testPlayer.deposit(83);
         Collections.addAll(testGetBankrollOutput, 25, 25, 25, 5, 1, 1, 1);
         // testGetChipStacksOutput.merge("green", 3, (a, b) -> a + b);
@@ -91,6 +93,7 @@ class PlayerTest {
 
     @Test
     void testWithdrawOnce() {
+        assertEquals(0, testPlayer.getTotalWithdrawn());
 
     }
 

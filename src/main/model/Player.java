@@ -15,6 +15,7 @@ public class Player {
     private int totalEarnings;
     private String stance;
     private ArrayList<Card> hand;
+    private int betSize;
 
     // EFFECTS: constructs a player with given name, bankroll, and chipStacks with chips appropriate to amount
     //          no hitCount, standCount, or associated statistics
@@ -32,6 +33,7 @@ public class Player {
         totalEarnings = 0;
         stance = "idle";
         hand = new ArrayList<Card>();
+        betSize = 0;
     }
 
     // REQUIRES: amount >= 0
@@ -54,6 +56,13 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: removes amount (in chips) from bankroll
     public void withdraw(int amount) {
+        // STUB
+    }
+
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
+    public void splitChip(int amtToSplit, int amtNeeded) {
         // STUB
     }
 
@@ -100,7 +109,7 @@ public class Player {
 
     // getter
     public HashMap<String, Integer> getChipStacks() {
-        return chipStacks;
+        return null;
     }
 
     // getter
@@ -130,7 +139,7 @@ public class Player {
 
     // getter
     public ArrayList<Card> getHand() {
-        return hand;
+        return null;
     }
 
     // getter
@@ -138,8 +147,13 @@ public class Player {
         return stance;
     }
 
-    //getter
+    // getter
     public String getName() {
         return name;
+    }
+
+    // getter
+    public int getBetSize() {
+        return betSize;
     }
 }
