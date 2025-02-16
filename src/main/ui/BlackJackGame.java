@@ -9,6 +9,8 @@ public class BlackJackGame {
         runBlackJack();
     }
 
+    // MODIFIES: this
+    // EFFECTS: processes user input
     private void runBlackJack() {
         boolean keepRunning = true;
         String userInput = null;
