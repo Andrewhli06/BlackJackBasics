@@ -116,6 +116,7 @@ public class Player {
     }
 
     // getter
+    // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
     public ArrayList<Integer> getBankroll(ArrayList<Chip> bankroll) {
         return null;
     }
