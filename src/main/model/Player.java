@@ -85,13 +85,6 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    //public void splitChip(int amtToSplit, int amtNeeded) {
-        // STUB
-    //}
-
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
     // public void addToChipStacks(Chip c) {
     //     // STUB
     // }
