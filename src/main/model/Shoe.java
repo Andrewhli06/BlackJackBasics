@@ -14,7 +14,7 @@ public class Shoe {
     // MODIFIES: this
     // EFFECTS: adds another deck to the shoe
     public void addDeck() {
-
+        shoe.add(new Deck());
     }
 
 
