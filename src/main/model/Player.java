@@ -69,8 +69,10 @@ public class Player {
         //     if (a.getValue() < b.getValue()) return -1;
         //     if (a.getValue() > b.getValue()) return 1;
         //     return 0; });
-        Collections.reverse(bankrollBackEnd);
+        int originalAmount = amount;
+        ArrayList<Chip> originalBankrollBackend = bankrollBackEnd;
         int bankrollSize = bankrollBackEnd.size();
+        Collections.reverse(bankrollBackEnd);
         for (int i = bankrollSize - 1; i >= 0; i--) {
             if (amount - bankrollBackEnd.get(i).getValue() >= 0) {
                 amount -= bankrollBackEnd.get(i).getValue();
@@ -79,6 +81,9 @@ public class Player {
         }
         Collections.reverse(bankrollBackEnd);
         // if exact amount does not appear in bankroll...
+        if (amount != 0) {
+            System.out.println("Sorry! We are unable to aplit chips at the moment!");
+        }
 
     }
 
