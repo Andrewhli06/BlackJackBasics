@@ -20,7 +20,7 @@ public class Shoe {
     // MODIFIES: this
     // EFFECTS: removes amount of decks from shoe
     public void removeDeck() {
-        
+        shoe.remove(shoe.size() - 1);
     }
 
 
