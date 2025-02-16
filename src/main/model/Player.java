@@ -69,18 +69,7 @@ public class Player {
         int originalAmount = amount;
         totalWithdrawn += amount;
         bankrollTotal -= amount;
-        for (int i = possibleValues.size() - 1; i <= 0 ; i--) {
-           if (amount - possibleValues.get(i) > 0) {
-            bankrollBackEnd.remove(i);
-            removeFromChipStacks();
-            amount -= possibleValues.get(i);
-           }
-        }
-        if (amount != 0) {
-            amount = originalAmount;
-            // prompt user to split chip instead or cancel withdrawal
-            System.out.println("Currently unable to split chips!");
-        }
+        
     }
 
     // REQUIRES:
