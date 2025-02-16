@@ -12,8 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class PlayerTest {
     private Player testPlayer;
-    private ArrayList<Chip> testBankroll;
-    private HashMap<String, Integer> testChipStacks;
     private ArrayList<Integer> testGetBankrollOutput; 
     private HashMap<String, Integer> testGetChipStacksOutput;
     
@@ -21,8 +19,6 @@ public class PlayerTest {
     @BeforeEach
     void runBefore() {
         testPlayer = new Player("andrew", 467);
-        testBankroll = new ArrayList<Chip>();
-        testChipStacks = new HashMap<String, Integer>();
         testGetBankrollOutput = new ArrayList<>();
         Collections.addAll(testGetBankrollOutput, 100, 100, 100, 100, 25, 25, 5, 5, 5, 1, 1);
         testGetChipStacksOutput = new HashMap<>();
