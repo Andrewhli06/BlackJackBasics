@@ -10,4 +10,25 @@ public class Bankroll {
         bankrollBackEnd = new ArrayList<Chip>();
         bankrollUser = new ArrayList<Integer>();
     }
+
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
+    public void addChip(Chip c) {
+
+    }
+
+    // REQUIRES:
+    // MODIFIES:
+    // EFFECTS:
+    public void removeChip(Chip c) {
+
+    }
+
+    // getter
+    // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
+    public ArrayList<Integer> getChips() {
+
+    }
+
 }
