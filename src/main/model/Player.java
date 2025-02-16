@@ -27,7 +27,6 @@ public class Player {
     public Player(String name, int amount) {
         this.name = name;
         bankrollBackEnd = new ArrayList<Chip>();
-        bankrollUser = new ArrayList<Integer>();
         chipStacks = new HashMap<String, Integer>();
         hitCount = 0;
         standCount = 0;
@@ -50,9 +49,9 @@ public class Player {
         totalDeposited += amount;
         bankrollTotal += amount;
         for (int i = 0; i < possibleValues.size(); i++) {
-            while (amount - possibleValues.get(i) > 0) {
+            while (amount - possibleValues.get(i) >= 0) {
                 bankrollBackEnd.add(new Chip(possibleValues.get(i)));
-                addToChipStacks(new Chip(possibleValues.get(i)));
+                // addToChipStacks(new Chip(possibleValues.get(i)));
                 amount -= possibleValues.get(i);
             }
         }
@@ -69,7 +68,7 @@ public class Player {
         int originalAmount = amount;
         totalWithdrawn += amount;
         bankrollTotal -= amount;
-        
+
     }
 
     // REQUIRES:
@@ -116,8 +115,9 @@ public class Player {
 
     // getter
     // EFFECTS: converts a bankroll of chips to a bankroll of integers for user purposes
-    public ArrayList<Integer> getBankroll(ArrayList<Chip> bankroll) {
-        for (Chip c: bankroll) {
+    public ArrayList<Integer> getBankroll() {
+        bankrollUser = new ArrayList<Integer>();
+        for (Chip c: bankrollBackEnd) {
             bankrollUser.add(c.getValue());
         }
         return bankrollUser;
