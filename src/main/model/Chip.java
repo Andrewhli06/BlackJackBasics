@@ -7,8 +7,13 @@ public class Chip {
     private int value;
 
     public Chip(int value) {
-        this.value = value;
-        
+        this.value = value;    
+    }
+
+
+    // getter
+    public int getValue() {
+        return value;
     }
 
 }
