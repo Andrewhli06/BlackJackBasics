@@ -76,6 +76,7 @@ public class Player {
         for (int i = bankrollSize - 1; i >= 0; i--) {
             if (amount - bankrollBackEnd.get(i).getValue() >= 0) {
                 amount -= bankrollBackEnd.get(i).getValue();
+                   // removeFromChipStacks(...)
                 bankrollBackEnd.remove(bankrollBackEnd.get(i));
             }
         }
@@ -90,44 +91,44 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void splitChip(int amtToSplit, int amtNeeded) {
+    //public void splitChip(int amtToSplit, int amtNeeded) {
         // STUB
-    }
+    //}
 
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void addToChipStacks(Chip c) {
-        // STUB
-    }
+    // public void addToChipStacks(Chip c) {
+    //     // STUB
+    // }
 
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void removeFromChipStacks(Chip c) {
-        // STUB
-    }
+    // public void removeFromChipStacks(Chip c) {
+    //     // STUB
+    // }
 
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void hit() {
-        // STUB
-    }
+    // public void hit() {
+    //     // STUB
+    // }
 
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void stand() {
-        // STUB
-    }
+    // public void stand() {
+    //     // STUB
+    // }
 
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public void reset() {
-        // STUB
-    }
+    // public void reset() {
+    //     // STUB
+    // }
 
     // REQUIRES: amount >= bankrollTotal
     // setter
