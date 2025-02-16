@@ -5,7 +5,7 @@ import java.util.Dictionary;
 
 public class Player {
     private String name;
-    private ArrayList<Integer> bankroll;
+    private ArrayList<Chip> bankroll;
     private Dictionary<String, Integer> chipStacks;
     private int hitCount;
     private int standCount;
