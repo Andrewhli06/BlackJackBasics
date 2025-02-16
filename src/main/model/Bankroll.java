@@ -21,6 +21,7 @@ public class Bankroll {
     // MODIFIES: this
     // EFFECTS: removes chip from bankroll
     public void removeChip(Chip c) {
+        bankrollBackEnd.remove(c);
 
     }
 
