@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Dictionary;
 import java.util.HashMap;
 
@@ -36,6 +37,8 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: adds amount (in chips) to bankroll
     public void deposit(int amount) {
+        ArrayList<Integer> possibleValues = new ArrayList<Integer>();
+        Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
         // STUB
     }
 
