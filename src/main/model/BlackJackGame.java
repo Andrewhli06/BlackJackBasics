@@ -21,6 +21,6 @@ public class BlackJackGame {
 
     // getter 
     public Shoe getShoe() {
-        return null;
+    return dealerShoe;
     }
 }

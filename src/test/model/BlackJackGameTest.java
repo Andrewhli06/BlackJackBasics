@@ -14,35 +14,35 @@ public class BlackJackGameTest {
 
     @Test
     void testAddDeckOnce() {
-        assertEquals(3, testBJG.getShoe().getShoe());
+        assertEquals(3, testBJG.getShoe().getShoe().size());
         testBJG.addDeck();
-        assertEquals(4, testBJG.getShoe().getShoe());
+        assertEquals(4, testBJG.getShoe().getShoe().size());
     }
 
     @Test
     void testAddDeckMultipleTimes() {
-        assertEquals(3, testBJG.getShoe().getShoe());
+        assertEquals(3, testBJG.getShoe().getShoe().size());
         testBJG.addDeck();
-        assertEquals(4, testBJG.getShoe().getShoe());
+        assertEquals(4, testBJG.getShoe().getShoe().size());
         testBJG.addDeck();
-        assertEquals(5, testBJG.getShoe().getShoe());
+        assertEquals(5, testBJG.getShoe().getShoe().size());
         testBJG.addDeck();
-        assertEquals(6, testBJG.getShoe().getShoe());
+        assertEquals(6, testBJG.getShoe().getShoe().size());
     }
 
     @Test
     void testRemoveDeckOnce() {
-        assertEquals(3, testBJG.getShoe().getShoe());
+        assertEquals(3, testBJG.getShoe().getShoe().size());
         testBJG.removeDeck();
-        assertEquals(2, testBJG.getShoe().getShoe());
+        assertEquals(2, testBJG.getShoe().getShoe().size());
     }
 
     @Test
     void testRemoveDeckMultipleTimes() {
-        assertEquals(3, testBJG.getShoe().getShoe());
+        assertEquals(3, testBJG.getShoe().getShoe().size());
         testBJG.removeDeck();
-        assertEquals(2, testBJG.getShoe().getShoe());
+        assertEquals(2, testBJG.getShoe().getShoe().size());
         testBJG.removeDeck();
-        assertEquals(1, testBJG.getShoe().getShoe());
+        assertEquals(1, testBJG.getShoe().getShoe().size());
     }
 }
