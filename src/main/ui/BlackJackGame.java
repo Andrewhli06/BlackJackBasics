@@ -1,0 +1,108 @@
+package ui;
+
+import java.util.Scanner;
+
+import model.Dealer;
+import model.Shoe;
+
+// Source: CPSC 210 Teller App Starter
+//         Frameworks inspired by the TellerApp Class
+public class BlackJackGame {
+    private Dealer gameDealer;
+    private Shoe dealerShoe;
+    private Scanner input;
+
+    // EFFECTS: runs blackjack game
+    public BlackJackGame() {
+        runBlackJack();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: processes user input
+    private void runBlackJack() {
+        boolean keepRunning = true;
+        String userInput = null;
+
+        init();
+
+        while (keepRunning) {
+            displayPreGameOptions();
+            userInput = input.next();
+            userInput = userInput.toLowerCase();
+
+            if (userInput.equals("q")) {
+                keepRunning = false;
+            } else {
+                processInput(userInput);
+            }
+        } 
+    }
+
+    // EFFECTS: displays all pregame options to user
+    private void displayPreGameOptions() {
+        System.out.println("\nSelect from:");
+        System.out.println("\td -> how many decks in shoe?");
+        System.out.println("\ta -> add deck to shoe");
+        System.out.println("\tr -> remove deck from shoe");
+        System.out.println("\tq -> quit");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: allocates user input to appropriate action
+    private void processInput(String userInput) {
+        switch (userInput) {
+            case "d":
+                initShoe();
+                break;
+            case "a":
+                addDeck();
+                break;
+            case "r":
+                removeDeck();
+                break;
+            default:
+                System.out.println("Selection not valid...");
+                break;
+        }
+    }
+
+
+
+    // EFFECTS: initializes game components:
+    public void init() {
+        gameDealer = new Dealer();
+        input = new Scanner(System.in);
+        input.useDelimiter("\r?\n|\r");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: initializes a shoe with decks selected by user
+    private void initShoe() {
+        System.out.println("Please select how many decks you would like: ");
+        int amount = input.nextInt();
+
+        if (amount > 0) {
+            dealerShoe = new Shoe(amount);
+        } else {
+            System.out.println("That is not a valid amount of decks to play BlackJack with...");
+        }
+    }
+
+    // EFFECTS: add a deck to the dealer shoe
+    public void addDeck() {
+        dealerShoe.addDeck();
+        System.out.println("Successfully added a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+
+    }
+
+    // EFFECTS: remove a deck to the dealer shoe
+    public void removeDeck() {
+        dealerShoe.removeDeck();
+        System.out.println("Successfully removed a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+    }
+
+    // getter 
+    public Shoe getShoe() {
+    return dealerShoe;
+    }
+}

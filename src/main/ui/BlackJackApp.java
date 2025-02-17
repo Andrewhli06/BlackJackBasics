@@ -11,12 +11,12 @@ public class BlackJackApp {
     private Player player;
 
     public BlackJackApp() {
-        runBlackJack();
+        runBlackJackApp();
     }
 
     // MODIFIES: this
     // EFFECTS: processes user input
-    private void runBlackJack() {
+    private void runBlackJackApp() {
         boolean keepRunning = true;
         String userInput = null;
 
@@ -119,7 +119,7 @@ public class BlackJackApp {
         System.out.println("Before playing, please select the amount of decks in the dealer's shoe");
         int amount = input.nextInt();
         if (amount > 0) {
-            
+            new BlackJackGame();
         }
     }
         
