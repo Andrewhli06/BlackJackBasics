@@ -116,11 +116,7 @@ public class BlackJackApp {
 
     // EFFECTS: allows user to play the blackjack game
     private void playBlackJack() {
-        System.out.println("Before playing, please select the amount of decks in the dealer's shoe");
-        int amount = input.nextInt();
-        if (amount > 0) {
-            new BlackJackGame();
-        }
+        new BlackJackGame();
     }
         
 
