@@ -11,12 +11,12 @@ public class BlackJackGame {
 
     // EFFECTS: add a deck to the dealer shoe
     public void addDeck() {
-        // stub
+        dealerShoe.addDeck();
     }
 
     // EFFECTS: remove a deck to the dealer shoe
     public void removeDeck() {
-        //stub
+        dealerShoe.removeDeck();
     }
 
     // getter 
