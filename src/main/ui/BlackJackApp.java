@@ -6,11 +6,11 @@ import model.Player;
 
 // Source: CPSC 210 Teller App Starter
 //         Frameworks inspired by the TellerApp Class
-public class BlackJackGame {
+public class BlackJackApp {
     private Scanner input;
     private Player player;
 
-    public BlackJackGame() {
+    public BlackJackApp() {
         runBlackJack();
     }
 
