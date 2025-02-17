@@ -26,9 +26,9 @@ public class Deck {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    public Deck shuffle(Deck d) {
-        return null;
-    }
+    // public Deck shuffle(Deck d) {
+    //     return null;
+    // }
 
     // getter
     public ArrayList<Card> getCards() {

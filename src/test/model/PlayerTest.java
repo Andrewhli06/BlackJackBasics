@@ -53,6 +53,7 @@ class PlayerTest {
         assertEquals(500, testPlayer.getTotalDeposited());
         assertEquals(16, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(500, testPlayer.getBankrollTotal());
         // assertEquals(4, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
@@ -68,6 +69,7 @@ class PlayerTest {
         assertEquals(550, testPlayer.getTotalDeposited());
         assertEquals(18, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(550, testPlayer.getBankrollTotal());
         // assertEquals(4, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
 
@@ -78,6 +80,7 @@ class PlayerTest {
         assertEquals(2050, testPlayer.getTotalDeposited());
         assertEquals(20, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(2050, testPlayer.getBankrollTotal());
         // assertEquals(6, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
 
@@ -87,6 +90,7 @@ class PlayerTest {
         assertEquals(2054, testPlayer.getTotalDeposited());
         assertEquals(24, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(2054, testPlayer.getBankrollTotal());
         // assertEquals(6, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
@@ -98,6 +102,7 @@ class PlayerTest {
         testGetBankrollOutput.remove(0);
         assertEquals(10, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(367, testPlayer.getBankrollTotal());
     }
 
     @Test
@@ -107,14 +112,17 @@ class PlayerTest {
         testGetBankrollOutput.subList(0, 2).clear();
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(267, testPlayer.getBankrollTotal());
         testPlayer.manualWithdraw(250);
         testGetBankrollOutput.subList(0, 4).clear();
         assertEquals(5, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(17, testPlayer.getBankrollTotal());
         testPlayer.manualWithdraw(17);
         testGetBankrollOutput.removeAll(testGetBankrollOutput);
         assertTrue(testPlayer.getBankroll().isEmpty());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(0, testPlayer.getBankrollTotal());
     }
 
     @Test
@@ -125,6 +133,7 @@ class PlayerTest {
         testGetBankrollOutput.remove(6);
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(362, testPlayer.getBankrollTotal());
     }
 
     @Test
@@ -135,16 +144,27 @@ class PlayerTest {
         testGetBankrollOutput.remove(4);
         assertEquals(9, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(342, testPlayer.getBankrollTotal());
         testPlayer.manualWithdraw(102);
         testGetBankrollOutput.remove(0);
         testGetBankrollOutput.subList(6, 8).clear();
         assertEquals(6, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(240, testPlayer.getBankrollTotal());
     }
 
     @Test
     void testGetBankRoll() {
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         // should also test get bankroll after deposit and withdraw
+    }
+
+    @Test 
+    void testSetBetSize() {
+        assertEquals(0, testPlayer.getBetSize());
+        testPlayer.setBetSize(100);
+        assertEquals(100, testPlayer.getBetSize());
+        testPlayer.setBetSize(10);
+        assertEquals(10, testPlayer.getBetSize());
     }
 }

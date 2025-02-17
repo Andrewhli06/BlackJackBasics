@@ -89,8 +89,9 @@ public class BlackJackGame {
         int amount = input.nextInt();
         if (amount >= 0) {
             player.deposit(amount);
+            System.out.println("Succesfully deposited " + amount + "!");
         } else {
-            System.out.println("An error occurred when trying to deposit " + amount);
+            System.out.println("An error occurred when trying to deposit " + amount + "$");
         }
     }
 
@@ -101,8 +102,9 @@ public class BlackJackGame {
         int amount = input.nextInt();
         if (amount >= 0 && amount <= player.getBankrollTotal()) {
             player.manualWithdraw(amount);
+            System.out.println("Successfully withdrew " + amount + "!");
         } else {
-            System.out.println("An error occurred when trying to withdraw " + amount);
+            System.out.println("An error occurred when trying to withdraw " + amount + "$");
         }
     }
 
@@ -114,14 +116,18 @@ public class BlackJackGame {
 
     // EFFECTS: allows user to play the blackjack game
     private void playBlackJack() {
-        System.out.println("not yet implemented");
+        System.out.println("Before playing, please select the amount of decks in the dealer's shoe");
+        int amount = input.nextInt();
+        if (amount > 0) {
+            
+        }
     }
         
 
     // MODIFIES: this
     // EFFECTS: initializes player
     private void init() {
-        player = new Player("user", 425);
+        player = new Player("user", 0);
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }

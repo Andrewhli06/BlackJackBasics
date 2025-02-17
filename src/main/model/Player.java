@@ -76,9 +76,9 @@ public class Player {
         }
         Collections.reverse(bankroll.getChips());
         // if exact amount does not appear in bankroll...
-        if (amount != 0) {
-            System.out.println("Sorry! We are unable to split chips at the moment!");
-        }
+        // if (amount != 0) {
+        //     System.out.println("Sorry! We are unable to split chips at the moment!");
+        // }
 
     }
 
@@ -134,9 +134,9 @@ public class Player {
     }
 
     // getter
-    public HashMap<String, Integer> getChipStacks() {
-        return null;
-    }
+    // public HashMap<String, Integer> getChipStacks() {
+    //     return null;
+    // }
 
     // getter
     public int getHitCount() {
@@ -163,10 +163,10 @@ public class Player {
         return totalEarnings;
     }
 
-    // getter
-    public ArrayList<Card> getHand() {
-        return null;
-    }
+    // // getter
+    // public ArrayList<Card> getHand() {
+    //     return null;
+    // }
 
     // getter
     public String getStance() {
