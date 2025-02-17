@@ -18,4 +18,9 @@ public class BlackJackGame {
     public void removeDeck() {
         //stub
     }
+
+    // getter 
+    public Shoe getShoe() {
+        return null;
+    }
 }
