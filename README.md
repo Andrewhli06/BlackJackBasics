@@ -11,4 +11,11 @@ User Stories Phase 0:
 - As a user, I want to be able to increase and decrease my bet size
 - As a user, I want to be able to reset my statistics
 
+User Stories Phase 2:
+- As a user, I want to be able to save my game statistics (if I so choose)
+- As a user, I want to be able to load my game statistics (if I so choose)
+
+- As a user, I want to be able to save my blackjack game (if I so choose)
+- As a user, I want to be able to load up and resume my blackjack game where I left off (if I so choose)
+
 
