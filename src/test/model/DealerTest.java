@@ -10,11 +10,13 @@ import org.junit.jupiter.api.BeforeEach;
 public class DealerTest {
     private Dealer testDealer;
     private Shoe testShoe;
+    private Player testPlayer;
 
     @BeforeEach
     void runBefore() {
         testShoe = new Shoe(4);
         testDealer = new Dealer(testShoe);
+        testPlayer = new Player("alonso", 25);
     }
 
     @Test
@@ -26,41 +28,63 @@ public class DealerTest {
 
     @Test
     void testDealtoPlayerOnce() {
-
+        assertEquals(0, testPlayer.getHand().size());
+        testDealer.dealToPlayer();
+        assertEquals(1, testPlayer.getHand().size());
     }
 
     @Test
     void testDealtoPlayerMultipleTimes() {
-        
+        assertEquals(0, testPlayer.getHand().size());
+        testDealer.dealToPlayer();
+        assertEquals(1, testPlayer.getHand().size());
+        testDealer.dealToPlayer();
+        assertEquals(2, testPlayer.getHand().size());
+        testDealer.dealToPlayer();
+        assertEquals(3, testPlayer.getHand().size());
     }
 
     @Test
     void testDealtoSelfOnce() {
-
+        assertEquals(0, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(1, testDealer.getHand().size());
     }
 
     @Test
     void testDealtoSelfMultipleTimes() {
-        
+        assertEquals(0, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(1, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(2, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(3, testDealer.getHand().size());   
     }
 
     @Test
     void testCombineShoe() {
-
+        testDealer.combineShoe(new Shoe(1));
+        assertEquals(52, testDealer.getCombinedShoe().size());
+        testDealer.combineShoe(new Shoe(2));
+        assertEquals(104, testDealer.getCombinedShoe().size());
     }
 
     @Test
     void testResetHand() {
+        assertEquals(0, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(1, testDealer.getHand().size());
+        testDealer.resetHand();
+        assertEquals(0, testDealer.getHand().size());
 
-    }
-
-    @Test
-    void testGetTotalHandValue() {
-
-    }
-
-    @Test
-    void testGetHandValues() {
-        
+        testDealer.dealToSelf();
+        assertEquals(1, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(2, testDealer.getHand().size());
+        testDealer.dealToSelf();
+        assertEquals(3, testDealer.getHand().size());
+        testDealer.resetHand();
+        assertEquals(0, testDealer.getHand().size());  
     }
 }
