@@ -36,7 +36,7 @@ public class BlackJackGame {
             } else {
                 processInput(userInput);
             }
-        } 
+        }
     }
 
     // EFFECTS: displays all pregame options to user
@@ -67,8 +67,6 @@ public class BlackJackGame {
         }
     }
 
-
-
     // EFFECTS: initializes game components:
     public void init() {
         gameDealer = new Dealer();
@@ -93,7 +91,8 @@ public class BlackJackGame {
     // EFFECTS: add a deck to the dealer shoe
     public void addDeck() {
         dealerShoe.addDeck();
-        System.out.println("Successfully added a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+        System.out
+                .println("Successfully added a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
 
     }
 
@@ -101,13 +100,16 @@ public class BlackJackGame {
     public void removeDeck() {
         if (dealerShoe.getShoe().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
-            System.out.println("Successfully removed a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+            System.out.println(
+                    "Successfully removed a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+        } else {
+            System.out.println("Can't play BlackJack with less than " + dealerShoe.getShoe().size() + " deck(s)...");
         }
-        System.out.println("Can't play BlackJack with " + dealerShoe.getShoe().size() + " decks...");
-    }
 
-    // getter 
+    }
+    
+    // getter
     public Shoe getShoe() {
-    return dealerShoe;
+        return dealerShoe;
     }
 }
