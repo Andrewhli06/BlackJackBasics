@@ -12,4 +12,32 @@ public class Dealer {
         shoe = s;
         hand = new ArrayList<Card>();
     }
+
+    // EFFECTS: deals next card in shoe to player
+    public void dealToPlayer() {
+
+    }
+
+    // EFFECTS: deals next card in shoe to self
+    public void dealToSelf() {
+
+    }
+
+    // getter
+    // MODIFIES: this
+    // EFFECTS: sums up total hand value
+    public int getTotalHandValue() {
+        return 0;
+    }
+
+    // getter
+    public ArrayList<Card> getHand() {
+        return null;
+    }
+
+    // getter
+    // EFFECTS: converts hand to face values of cards for user purposes
+    public ArrayList<String> getHandValues() {
+        return null;
+    }
 }
