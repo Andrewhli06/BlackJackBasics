@@ -11,6 +11,7 @@ public class BlackJackGame {
     private Dealer gameDealer;
     private Shoe dealerShoe;
     private Scanner input;
+    private int MINIMUM_SHOE_SIZE;
 
     // EFFECTS: runs blackjack game
     public BlackJackGame() {
@@ -72,6 +73,7 @@ public class BlackJackGame {
     public void init() {
         gameDealer = new Dealer();
         input = new Scanner(System.in);
+        MINIMUM_SHOE_SIZE = 1;
         input.useDelimiter("\r?\n|\r");
     }
 
@@ -97,8 +99,11 @@ public class BlackJackGame {
 
     // EFFECTS: remove a deck to the dealer shoe
     public void removeDeck() {
-        dealerShoe.removeDeck();
-        System.out.println("Successfully removed a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+        if (dealerShoe.getShoe().size() > MINIMUM_SHOE_SIZE) {
+            dealerShoe.removeDeck();
+            System.out.println("Successfully removed a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+        }
+        System.out.println("Can't play BlackJack with " + dealerShoe.getShoe().size() + " decks...");
     }
 
     // getter 
