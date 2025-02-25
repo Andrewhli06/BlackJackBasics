@@ -163,10 +163,16 @@ public class Player {
         return totalEarnings;
     }
 
-    // // getter
-    // public ArrayList<Card> getHand() {
-    //     return null;
-    // }
+    // getter
+    public ArrayList<Card> getHand() {
+        return null;
+    }
+
+    // getter
+    // EFFECTS: converts hand to face values of cards for user purposes
+    public ArrayList<String> getHandValues() {
+        return null;
+    }
 
     // getter
     public String getStance() {
