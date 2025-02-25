@@ -113,11 +113,23 @@ public class Player {
     // REQUIRES:
     // MODIFIES:
     // EFFECTS:
-    // public void reset() {
+    // public void resetStatistics() {
     //     // STUB
     // }
 
-    // REQUIRES: amount >= bankrollTotal
+    // MODIFIES: this
+    // EFFECTS: adds a card to player's hand
+    public void addCardToHand() {
+        // STUB
+    }
+
+    // MODIFIES: this
+    // EFFECTS: resets player hand for next round
+    public void resetHand() {
+        // STUB
+    }
+
+    // REQUIRES: amount <= bankrollTotal
     // setter
     public void setBetSize(int amount) {
         betSize = amount;
