@@ -16,35 +16,35 @@ public class ShoeTest {
 
     @Test
     void testConstructor() {
-        assertEquals(4, testShoe.getShoeDecks().size());
+        assertEquals(4, testShoe.getDecks().size());
     }
 
     @Test
     void testAddDeckOnce() {
         testShoe.addDeck();
-        assertEquals(5, testShoe.getShoeDecks().size());
+        assertEquals(5, testShoe.getDecks().size());
     }
 
     @Test
     void testAddDeckMultipleTimes() {
         testShoe.addDeck();
-        assertEquals(5, testShoe.getShoeDecks().size());
+        assertEquals(5, testShoe.getDecks().size());
         testShoe.addDeck();
-        assertEquals(6, testShoe.getShoeDecks().size());
+        assertEquals(6, testShoe.getDecks().size());
     }
 
     @Test
     void testRemoveDeckOnce() {
         testShoe.removeDeck();
-        assertEquals(3, testShoe.getShoeDecks().size());
+        assertEquals(3, testShoe.getDecks().size());
     }
 
     @Test
     void testRemoveDeckMultipleTimes() {
         testShoe.removeDeck();
-        assertEquals(3, testShoe.getShoeDecks().size());
+        assertEquals(3, testShoe.getDecks().size());
         testShoe.removeDeck();
-        assertEquals(2, testShoe.getShoeDecks().size());
+        assertEquals(2, testShoe.getDecks().size());
         
     }
 

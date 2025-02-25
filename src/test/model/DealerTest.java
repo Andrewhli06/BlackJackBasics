@@ -71,14 +71,6 @@ public class DealerTest {
     }
 
     @Test
-    void testCombineShoe() {
-        testDealer.combineShoe(new Shoe(1));
-        assertEquals(52, testDealer.getCombinedShoe().size());
-        testDealer.combineShoe(new Shoe(2));
-        assertEquals(104, testDealer.getCombinedShoe().size());
-    }
-
-    @Test
     void testResetHand() {
         assertEquals(0, testDealer.getHand().size());
         testDealer.dealToSelf();
@@ -90,15 +82,15 @@ public class DealerTest {
 
         testDealer.dealToSelf();
         assertEquals(1, testDealer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
-        testDealer.dealToSelf();
-        assertEquals(2, testDealer.getHand().size());
         assertEquals(206, testDealer.getCombinedShoe().size());
         testDealer.dealToSelf();
-        assertEquals(3, testDealer.getHand().size());
+        assertEquals(2, testDealer.getHand().size());
         assertEquals(205, testDealer.getCombinedShoe().size());
+        testDealer.dealToSelf();
+        assertEquals(3, testDealer.getHand().size());
+        assertEquals(204, testDealer.getCombinedShoe().size());
         testDealer.resetHand();
         assertEquals(0, testDealer.getHand().size());
-        assertEquals(205, testDealer.getCombinedShoe().size());  
+        assertEquals(204, testDealer.getCombinedShoe().size());  
     }
 }

@@ -3,31 +3,30 @@ package model;
 import java.util.ArrayList;
 
 public class Shoe {
-    private ArrayList<Deck> shoeDecks;
-    private ArrayList<Card> shoe;
+    private ArrayList<Deck> decks;
     // REQUIRES: decks > 0
     public Shoe(int decks) {
-        shoeDecks = new ArrayList<Deck>();
+        this.decks = new ArrayList<Deck>();
         for (int i = 0; i < decks; i++) {
-            shoeDecks.add(new Deck());
+            this.decks.add(new Deck());
         }
     }
 
     // MODIFIES: this
     // EFFECTS: adds another deck to the shoe
     public void addDeck() {
-        shoeDecks.add(new Deck());
+        decks.add(new Deck());
     }
 
     // MODIFIES: this
     // EFFECTS: removes amount of decks from shoe
     public void removeDeck() {
-        shoeDecks.remove(shoeDecks.size() - 1);
+        decks.remove(decks.size() - 1);
     }
 
 
     // getter
-    public ArrayList<Deck> getShoeDecks() {
-        return shoeDecks;
+    public ArrayList<Deck> getDecks() {
+        return decks;
     }
 }

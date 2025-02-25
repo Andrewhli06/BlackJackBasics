@@ -165,7 +165,7 @@ public class Player {
 
     // getter
     public ArrayList<Card> getHand() {
-        return null;
+        return hand;
     }
 
     // getter
