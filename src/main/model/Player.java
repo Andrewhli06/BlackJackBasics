@@ -119,7 +119,7 @@ public class Player {
 
     // MODIFIES: this
     // EFFECTS: adds a card to player's hand
-    public void addCardToHand() {
+    public void addCardToHand(Card c) {
         // STUB
     }
 

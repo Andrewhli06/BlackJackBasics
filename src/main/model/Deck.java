@@ -14,7 +14,7 @@ public class Deck {
         cards = new ArrayList<Card>();
         suits = new ArrayList<String>();
         Collections.addAll(faceValues,"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K");
-        Collections.addAll(suits, "spades", "clubs", "hearts", "diamonds");
+        Collections.addAll(suits, "Spades", "Clubs", "Hearts", "Diamonds");
 
         for (int i = 0; i < suits.size(); i++) {
             for (int j = 0; j < faceValues.size(); j++) {

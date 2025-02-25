@@ -167,4 +167,48 @@ class PlayerTest {
         testPlayer.setBetSize(10);
         assertEquals(10, testPlayer.getBetSize());
     }
+
+    @Test
+    void testAddCardToHandOnce() {
+        Card c1 = new Card("Spades", "A");
+        assertEquals(0, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c1);
+        assertEquals(1, testPlayer.getHand().size());
+    }
+
+    @Test
+    void testAddCardToHandMultipleTimes() {
+        Card c1 = new Card("Spades", "A");
+        Card c2 = new Card("Hearts", "Q");
+        Card c3 = new Card("Diamonds", "K");
+        assertEquals(0, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c1);
+        assertEquals(1, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c2);
+        assertEquals(2, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c3);
+        assertEquals(3, testPlayer.getHand().size());
+    }
+
+    @Test
+    void testResetHand() {
+        Card c1 = new Card("Spades", "A");
+        Card c2 = new Card("Hearts", "Q");
+        Card c3 = new Card("Diamonds", "K");
+        assertEquals(0, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c1);
+        assertEquals(1, testPlayer.getHand().size());
+        testPlayer.resetHand();
+        assertEquals(0, testPlayer.getHand().size());
+
+        testPlayer.addCardToHand(c1);
+        assertEquals(1, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c2);
+        assertEquals(2, testPlayer.getHand().size());
+        testPlayer.addCardToHand(c3);
+        assertEquals(3, testPlayer.getHand().size());
+
+        testPlayer.resetHand();
+        assertEquals(0, testPlayer.getHand().size());
+    }
 }
