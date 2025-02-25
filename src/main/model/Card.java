@@ -12,7 +12,7 @@ public class Card {
 
     public Card(String suit, String faceValue) {
         faceCards = new ArrayList<String>();
-        Collections.addAll(faceCards, "A", "J", "Q", "K");
+        Collections.addAll(faceCards, "J", "Q", "K");
         this.suit = suit;     
     }
 }
