@@ -3,6 +3,7 @@ package ui;
 import java.util.Scanner;
 
 import model.Dealer;
+import model.Player;
 import model.Shoe;
 
 // Source: CPSC 210 Teller App Starter
@@ -12,10 +13,12 @@ public class BlackJackGame {
     private Shoe dealerShoe;
     private Scanner input;
     private int MINIMUM_SHOE_SIZE;
+    private Player player;
 
     // EFFECTS: runs blackjack game
-    public BlackJackGame() {
+    public BlackJackGame(Player p) {
         runBlackJack();
+        player = p;
     }
 
     // MODIFIES: this
@@ -82,7 +85,7 @@ public class BlackJackGame {
 
         if (amount > 0) {
             dealerShoe = new Shoe(amount);
-            gameDealer = new Dealer(dealerShoe);
+            gameDealer = new Dealer(dealerShoe, player);
         } else {
             System.out.println("That is not a valid amount of decks to play BlackJack with...");
         }

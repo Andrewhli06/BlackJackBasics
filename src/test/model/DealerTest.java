@@ -15,8 +15,8 @@ public class DealerTest {
     @BeforeEach
     void runBefore() {
         testShoe = new Shoe(4);
-        testDealer = new Dealer(testShoe);
         testPlayer = new Player("alonso", 25);
+        testDealer = new Dealer(testShoe, testPlayer);
     }
 
     @Test

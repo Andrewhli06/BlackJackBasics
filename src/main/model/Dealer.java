@@ -6,11 +6,13 @@ public class Dealer {
     private int totalHandValue;
     private ArrayList<Card> hand;
     private ArrayList<Card> combinedShoe;
+    private Player player;
 
     // EFFECTS: constructs a dealer with given shoe, and no current hand
-    public Dealer(Shoe s) {
+    public Dealer(Shoe s, Player p) {
         hand = new ArrayList<Card>();
         combineShoe(s);
+        player = p;
     }
 
     // EFFECTS: deals next card in shoe to player
@@ -38,7 +40,7 @@ public class Dealer {
     // getter
     // MODIFIES: this
     // EFFECTS: sums up total hand value
-    public int getTotalHandValue() {
+    public int getTotalHandBlackJackValue() {
         return 0;
     }
 
@@ -49,7 +51,7 @@ public class Dealer {
 
     // getter
     // EFFECTS: converts hand to face values of cards for user purposes
-    public ArrayList<String> getHandValues() {
+    public ArrayList<String> getHandFaceValues() {
         return null;
     }
 

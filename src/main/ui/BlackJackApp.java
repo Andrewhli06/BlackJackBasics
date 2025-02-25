@@ -116,7 +116,7 @@ public class BlackJackApp {
 
     // EFFECTS: allows user to play the blackjack game
     private void playBlackJack() {
-        new BlackJackGame();
+        new BlackJackGame(player);
     }
         
 
