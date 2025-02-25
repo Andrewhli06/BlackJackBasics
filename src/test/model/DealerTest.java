@@ -23,4 +23,44 @@ public class DealerTest {
         assertEquals(testHand, testDealer.getHand());
         assertEquals(208, testDealer.getCombinedShoe().size());
     }
+
+    @Test
+    void testDealtoPlayerOnce() {
+
+    }
+
+    @Test
+    void testDealtoPlayerMultipleTimes() {
+        
+    }
+
+    @Test
+    void testDealtoSelfOnce() {
+
+    }
+
+    @Test
+    void testDealtoSelfMultipleTimes() {
+        
+    }
+
+    @Test
+    void testCombineShoe() {
+
+    }
+
+    @Test
+    void testResetHand() {
+
+    }
+
+    @Test
+    void testGetTotalHandValue() {
+
+    }
+
+    @Test
+    void testGetHandValues() {
+        
+    }
 }
