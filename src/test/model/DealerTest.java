@@ -16,4 +16,11 @@ public class DealerTest {
         testShoe = new Shoe(4);
         testDealer = new Dealer(testShoe);
     }
+
+    @Test
+    void testConstructor() {
+        ArrayList<Card> testHand = new ArrayList<Card>();
+        assertEquals(testHand, testDealer.getHand());
+        assertEquals(208, testDealer.getCombinedShoe().size());
+    }
 }

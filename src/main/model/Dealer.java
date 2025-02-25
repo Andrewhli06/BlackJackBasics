@@ -5,14 +5,12 @@ import java.util.ArrayList;
 public class Dealer {
     private int totalHandValue;
     private ArrayList<Card> hand;
-    private Shoe shoe;
     private ArrayList<Card> combinedShoe;
 
     // EFFECTS: constructs a dealer with given shoe, and no current hand
     public Dealer(Shoe s) {
-        shoe = s;
         hand = new ArrayList<Card>();
-        combineShoe();
+        combineShoe(s);
     }
 
     // EFFECTS: deals next card in shoe to player
@@ -22,6 +20,18 @@ public class Dealer {
 
     // EFFECTS: deals next card in shoe to self
     public void dealToSelf() {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: combines all the decks in the shoe
+    public void combineShoe(Shoe s) {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: resets hand for next round
+    public void resetHand() {
 
     }
 
@@ -43,9 +53,8 @@ public class Dealer {
         return null;
     }
 
-    // MODIFIES: this
-    // EFFECTS: combines all the decks in the shoe
-    public void combineShoe() {
-        
+    // getter
+    public ArrayList<Card> getCombinedShoe() {
+        return null;
     }
 }
