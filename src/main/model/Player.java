@@ -120,13 +120,13 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: adds a card to player's hand
     public void addCardToHand(Card c) {
-        // STUB
+        hand.add(c);
     }
 
     // MODIFIES: this
     // EFFECTS: resets player hand for next round
     public void resetHand() {
-        // STUB
+        hand = new ArrayList<Card>();
     }
 
     // REQUIRES: amount <= bankrollTotal

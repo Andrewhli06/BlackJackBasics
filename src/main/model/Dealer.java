@@ -18,7 +18,8 @@ public class Dealer {
 
     // EFFECTS: deals next card in shoe to player
     public void dealToPlayer() {
-
+        player.addCardToHand(combinedShoe.get(combinedShoe.size() - 1));
+        combinedShoe.remove(combinedShoe.size() - 1);
     }
 
     // EFFECTS: deals next card in shoe to self
