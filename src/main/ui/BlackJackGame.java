@@ -69,7 +69,6 @@ public class BlackJackGame {
 
     // EFFECTS: initializes game components:
     public void init() {
-        gameDealer = new Dealer();
         input = new Scanner(System.in);
         MINIMUM_SHOE_SIZE = 1;
         input.useDelimiter("\r?\n|\r");
@@ -83,6 +82,7 @@ public class BlackJackGame {
 
         if (amount > 0) {
             dealerShoe = new Shoe(amount);
+            gameDealer = new Dealer(dealerShoe);
         } else {
             System.out.println("That is not a valid amount of decks to play BlackJack with...");
         }
@@ -91,8 +91,7 @@ public class BlackJackGame {
     // EFFECTS: add a deck to the dealer shoe
     public void addDeck() {
         dealerShoe.addDeck();
-        System.out
-                .println("Successfully added a deck! There are now " + dealerShoe.getShoeDecks().size() + " decks in play!");
+        System.out.println("Successfully added a deck! There are now " + dealerShoe.getShoeDecks().size() + " decks in play!");
 
     }
 
@@ -100,8 +99,7 @@ public class BlackJackGame {
     public void removeDeck() {
         if (dealerShoe.getShoeDecks().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
-            System.out.println(
-                    "Successfully removed a deck! There are now " + dealerShoe.getShoeDecks().size() + " decks in play!");
+            System.out.println("Successfully removed a deck! There are now " + dealerShoe.getShoeDecks().size() + " decks in play!");
         } else {
             System.out.println("Can't play BlackJack with less than " + dealerShoe.getShoeDecks().size() + " deck(s)...");
         }
