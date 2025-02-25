@@ -92,22 +92,22 @@ public class BlackJackGame {
     public void addDeck() {
         dealerShoe.addDeck();
         System.out
-                .println("Successfully added a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+                .println("Successfully added a deck! There are now " + dealerShoe.getShoeDecks().size() + " decks in play!");
 
     }
 
     // EFFECTS: remove a deck to the dealer shoe
     public void removeDeck() {
-        if (dealerShoe.getShoe().size() > MINIMUM_SHOE_SIZE) {
+        if (dealerShoe.getShoeDecks().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
             System.out.println(
-                    "Successfully removed a deck! There are now " + dealerShoe.getShoe().size() + " decks in play!");
+                    "Successfully removed a deck! There are now " + dealerShoe.getShoeDecks().size() + " decks in play!");
         } else {
-            System.out.println("Can't play BlackJack with less than " + dealerShoe.getShoe().size() + " deck(s)...");
+            System.out.println("Can't play BlackJack with less than " + dealerShoe.getShoeDecks().size() + " deck(s)...");
         }
 
     }
-    
+
     // getter
     public Shoe getShoe() {
         return dealerShoe;
