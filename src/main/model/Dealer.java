@@ -13,6 +13,7 @@ public class Dealer {
         hand = new ArrayList<Card>();
         combinedShoe = new ArrayList<Card>();
         combineShoe(s);
+        totalHandValue = 0;
         player = p;
     }
 
@@ -31,7 +32,7 @@ public class Dealer {
     // MODIFIES: this
     // EFFECTS: combines all the decks in the shoe
     public void combineShoe(Shoe s) {
-        for (Deck d: s.getDecks()) {
+        for (Deck d : s.getDecks()) {
             combinedShoe.addAll(d.getCards());
         }
     }
@@ -46,7 +47,14 @@ public class Dealer {
     // MODIFIES: this
     // EFFECTS: sums up total hand value
     public int getTotalHandBlackJackValue() {
-        return 0;
+        if (!hand.isEmpty()) {
+            for (Card c : hand) {
+                totalHandValue += c.getBlackJackValue();
+            }
+            return totalHandValue;
+        }
+        totalHandValue = 0;
+        return totalHandValue;
     }
 
     // getter

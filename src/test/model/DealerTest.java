@@ -3,6 +3,7 @@ package model;
 import static org.junit.Assert.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -92,5 +93,19 @@ public class DealerTest {
         testDealer.resetHand();
         assertEquals(0, testDealer.getHand().size());
         assertEquals(204, testDealer.getCombinedShoe().size());  
+    }
+
+    @Test
+    void testGetTotalHandBlackJackValue() {
+        Card c1 = new Card("Spades", "3");
+        Card c2 = new Card("Hearts", "K");
+        Card c3 = new Card("Clubs", "4");
+        Card c4 = new Card("Diamonds", "J");
+        Collections.addAll(testDealer.getHand(), c1, c2, c3);
+        assertEquals(17, testDealer.getTotalHandBlackJackValue());
+        testDealer.resetHand();
+        assertEquals(0, testDealer.getTotalHandBlackJackValue());
+        Collections.addAll(testDealer.getHand(), c2, c4);
+        assertEquals(20, testDealer.getTotalHandBlackJackValue());
     }
 }
