@@ -28,4 +28,9 @@ public class Card {
     public String getFaceValue() {
         return "";
     }
+
+    // getter
+    public String getSuit() {
+        return "";
+    }
 }
