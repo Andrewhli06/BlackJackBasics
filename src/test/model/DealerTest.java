@@ -108,4 +108,20 @@ public class DealerTest {
         Collections.addAll(testDealer.getHand(), c2, c4);
         assertEquals(20, testDealer.getTotalHandBlackJackValue());
     }
+
+    @Test
+    void testGetHandFaceValues() {
+        Card c1 = new Card("Spades", "5");
+        Card c2 = new Card("Clubs", "A");
+        Card c3 = new Card("Hearts", "Q");
+        ArrayList<String> testOutput = new ArrayList<String>();
+        Collections.addAll(testOutput, "5", "A", "Q");
+        Collections.addAll(testDealer.getHand(), c1, c2, c3);
+        assertEquals(testOutput, testDealer.getHandFaceValues());
+        testDealer.resetHand();
+        testOutput = new ArrayList<String>();
+        assertEquals(testOutput, testDealer.getHandFaceValues());
+
+        
+    }
 }

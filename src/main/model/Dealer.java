@@ -7,11 +7,13 @@ public class Dealer {
     private ArrayList<Card> hand;
     private ArrayList<Card> combinedShoe;
     private Player player;
+    private ArrayList<String> faceValues;
 
     // EFFECTS: constructs a dealer with given shoe, and no current hand
     public Dealer(Shoe s, Player p) {
         hand = new ArrayList<Card>();
         combinedShoe = new ArrayList<Card>();
+        faceValues = new ArrayList<String>();
         combineShoe(s);
         totalHandValue = 0;
         player = p;
@@ -65,7 +67,15 @@ public class Dealer {
     // getter
     // EFFECTS: converts hand to face values of cards for user purposes
     public ArrayList<String> getHandFaceValues() {
-        return null;
+        if (!hand.isEmpty()) {
+            for (Card c: hand) {
+                faceValues.add(c.getFaceValue());
+            }
+            return faceValues;
+        }
+        faceValues = new ArrayList<String>();
+        return faceValues;
+
     }
 
     // getter
