@@ -21,16 +21,23 @@ public class Card {
     // getter
     // EFFECTS: converts face value to black jack value
     public int getBlackJackValue() {
-        return 0;
+        if (faceCards.contains(faceValue)) {
+            return 10;
+        } 
+        else if (faceValue.equals("A")) { // still need to implement choice for 1 or 11
+            return 11;
+        } else {
+            return Integer.parseInt(faceValue);
+        }
     }
 
     // getter
     public String getFaceValue() {
-        return "";
+        return faceValue;
     }
 
     // getter
     public String getSuit() {
-        return "";
+        return suit;
     }
 }
