@@ -17,9 +17,4 @@ public class DeckTest {
     void testConstructor() {
         assertEquals(52, testDeck.getCards().size());
     }
-
-    @Test
-    void testShuffle() {
-
-    }
 }
