@@ -17,7 +17,7 @@ public class BlackJackApp {
     // MODIFIES: this
     // EFFECTS: processes user input
     private void runBlackJackApp() {
-        boolean keepRunning = false;
+        boolean keepRunning = true;
         String userInput = null;
         String userName = null;
         Integer startingBalance = null;
