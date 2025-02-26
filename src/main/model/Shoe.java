@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class Shoe {
     private ArrayList<Deck> decks;
+    
     // REQUIRES: decks > 0
     public Shoe(int decks) {
         this.decks = new ArrayList<Deck>();

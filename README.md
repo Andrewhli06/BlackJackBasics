@@ -6,7 +6,8 @@ As an avid BlackJack and card counting enjoyer, I wanted to make a BlackJack app
 
 User Stories Phase 0:
 - As a user, I want to be able to see my bankroll (what chips the user has)
-- As a user, I want to be able to add or remove chips from my bankroll (deposit, withdraw)
+- As a user, I want to be able to add chips to my bankroll (deposit)
+- As a user, I want to be able to remove chips from my bankroll (withdraw)
 - As a user, I want to be able to add or remove decks from the dealer's shoe
 - As a user, I want to be able to increase and decrease my bet size
 - As a user, I want to be able to reset my statistics

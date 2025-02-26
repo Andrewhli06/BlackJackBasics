@@ -23,8 +23,7 @@ public class Card {
     public int getBlackJackValue() {
         if (faceCards.contains(faceValue)) {
             return 10;
-        } 
-        else if (faceValue.equals("A")) { // still need to implement choice for 1 or 11
+        } else if (faceValue.equals("A")) { // still need to implement choice for 1 or 11
             return 11;
         } else {
             return Integer.parseInt(faceValue);

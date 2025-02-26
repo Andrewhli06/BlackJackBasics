@@ -72,6 +72,7 @@ public class BankrollTest {
         assertTrue(testBankroll.getChipValues().isEmpty());
     }
 
+    @SuppressWarnings("methodlength")
     @Test
     void testRemoveChipMultipleTimes() {
         Chip c1 = new Chip(5);

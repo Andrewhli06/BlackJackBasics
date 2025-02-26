@@ -52,6 +52,7 @@ public class BlackJackApp {
 
     // MODIFIES: this
     // EFFECTS: allocates user input
+    @SuppressWarnings("methodlength")
     private void processInput(String userInput) {
         switch (userInput) {
             case "d":
