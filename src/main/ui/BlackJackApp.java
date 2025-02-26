@@ -12,30 +12,17 @@ public class BlackJackApp {
 
     public BlackJackApp() {
         runBlackJackApp();
-        input = new Scanner(System.in);
-        input.useDelimiter("\r?\n|\r");
     }
 
     // MODIFIES: this
     // EFFECTS: processes user input
     private void runBlackJackApp() {
         boolean keepRunning = false;
-        boolean keepAsking = true;
         String userInput = null;
         String userName = null;
         Integer startingBalance = null;
 
-        while (keepAsking) {
-            displayUserQuestions();
-            userName = input.nextLine();
-            startingBalance = input.nextInt();
-            if (!startingBalance.equals(null)) {
-                keepAsking = false;
-                keepRunning = true;
-            }
-        }
-
-        initPlayer(userName, startingBalance.intValue());
+        init();
 
         while (keepRunning) {
             displayMenu();
@@ -48,12 +35,6 @@ public class BlackJackApp {
                 processInput(userInput);
             }
         }
-    }
-
-    // EFFECTS: displays questions for user to create player
-    private void displayUserQuestions() {
-        System.out.println("\nPlease enter your desired name: ");
-        System.out.println("\nPlease enter your starting balance: ");
     }
 
     // EFFECTS: displays a menu of options for the user
@@ -143,7 +124,9 @@ public class BlackJackApp {
 
     // MODIFIES: this
     // EFFECTS: initializes player
-    private void initPlayer(String name, int balance) {
-        player = new Player(name, balance);
+    private void init() {
+        player = new Player("user", 0);
+        input = new Scanner(System.in);
+        input.useDelimiter("\r?\n|\r");
     }
 }
