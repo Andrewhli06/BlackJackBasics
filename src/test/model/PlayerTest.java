@@ -211,4 +211,20 @@ class PlayerTest {
         testPlayer.resetHand();
         assertEquals(0, testPlayer.getHand().size());
     }
+
+    @Test
+    void testGetHandFaceValues() {
+        Card c1 = new Card("Hearts", "K");
+        Card c2 = new Card("Spades", "2");
+        Card c3 = new Card("Diamonds", "5");
+        ArrayList<String> testOutput = new ArrayList<String>();
+        Collections.addAll(testOutput, "K", "2", "5");
+        testPlayer.addCardToHand(c1);
+        testPlayer.addCardToHand(c2);
+        testPlayer.addCardToHand(c3);
+        assertEquals(testOutput, testPlayer.getHandFaceValues());
+        testPlayer.resetHand();
+        testOutput = new ArrayList<String>();
+        assertEquals(testOutput, testPlayer.getHandFaceValues());
+    }
 }

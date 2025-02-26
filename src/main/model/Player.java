@@ -17,6 +17,7 @@ public class Player {
     private ArrayList<Card> hand;
     private int betSize;
     private int bankrollTotal;
+    private ArrayList<String> faceValues;
 
     // EFFECTS: constructs a player with given name, bankroll, and chipStacks with
     // chips appropriate to amount
@@ -27,6 +28,8 @@ public class Player {
         this.name = name;
         bankroll = new Bankroll();
         chipStacks = new HashMap<String, Integer>();
+        hand = new ArrayList<Card>();
+        faceValues = new ArrayList<String>();
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
@@ -35,7 +38,6 @@ public class Player {
         totalWithdrawn = 0;
         totalEarnings = 0;
         stance = "idle";
-        hand = new ArrayList<Card>();
         betSize = 0;
     }
 
@@ -64,7 +66,7 @@ public class Player {
     public void manualWithdraw(int amount) {
         totalWithdrawn += amount;
         bankrollTotal -= amount;
-        int originalAmount = amount;
+       // int originalAmount = amount;
         int bankrollSize = bankroll.getChips().size();
         Collections.reverse(bankroll.getChips());
         for (int i = bankrollSize - 1; i >= 0; i--) {
@@ -182,7 +184,7 @@ public class Player {
 
     // getter
     // EFFECTS: converts hand to face values of cards for user purposes
-    public ArrayList<String> getHandValues() {
+    public ArrayList<String> getHandFaceValues() {
         return null;
     }
 
