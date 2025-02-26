@@ -36,6 +36,9 @@ public class BlackJackGame {
 
             if (userInput.equals("q")) {
                 keepRunning = false;
+            } else if (userInput.equals("p")) {
+                keepRunning = false;
+                playGame();
             } else {
                 processInput(userInput);
             }
@@ -64,9 +67,6 @@ public class BlackJackGame {
                 break;
             case "r":
                 removeDeck();
-                break;
-            case "p":
-                // stub
                 break;
             default:
                 System.out.println("Selection not valid...");
@@ -99,8 +99,7 @@ public class BlackJackGame {
     // EFFECTS: add a deck to the dealer shoe
     public void addDeck() {
         dealerShoe.addDeck();
-        System.out.println(
-                "Successfully added a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
+        System.out.println("Successfully added a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
 
     }
 
@@ -108,8 +107,7 @@ public class BlackJackGame {
     public void removeDeck() {
         if (dealerShoe.getDecks().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
-            System.out.println(
-                    "Successfully removed a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
+            System.out.println("Successfully removed a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
         } else {
             System.out.println("Can't play BlackJack with less than " + dealerShoe.getDecks().size() + " deck(s)...");
         }
