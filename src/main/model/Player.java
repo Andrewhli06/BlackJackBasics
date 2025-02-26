@@ -18,6 +18,7 @@ public class Player {
     private int betSize;
     private int bankrollTotal;
     private ArrayList<String> faceValues;
+    private int totalHandValue;
 
     // EFFECTS: constructs a player with given name, bankroll, and chipStacks with
     // chips appropriate to amount
@@ -38,6 +39,7 @@ public class Player {
         totalWithdrawn = 0;
         totalEarnings = 0;
         stance = "idle";
+        totalHandValue = 0;
         betSize = 0;
     }
 
@@ -119,6 +121,26 @@ public class Player {
     //     // STUB
     // }
 
+    // getter
+    // EFFECTS: converts hand to face values of cards for user purposes
+    public ArrayList<String> getHandFaceValues() {
+        if (!hand.isEmpty()) {
+            for (Card c: hand) {
+                faceValues.add(c.getFaceValue());
+            }
+            return faceValues;
+        }
+        faceValues = new ArrayList<String>();
+        return faceValues;
+    }
+
+    // getter
+    // MODIFIES: this
+    // EFFECTS: sums up total hand value
+    public int getTotalHandValue() {
+        return 0;
+    }
+
     // MODIFIES: this
     // EFFECTS: adds a card to player's hand
     public void addCardToHand(Card c) {
@@ -180,19 +202,6 @@ public class Player {
     // getter
     public ArrayList<Card> getHand() {
         return hand;
-    }
-
-    // getter
-    // EFFECTS: converts hand to face values of cards for user purposes
-    public ArrayList<String> getHandFaceValues() {
-        if (!hand.isEmpty()) {
-            for (Card c: hand) {
-                faceValues.add(c.getFaceValue());
-            }
-            return faceValues;
-        }
-        faceValues = new ArrayList<String>();
-        return faceValues;
     }
 
     // getter
