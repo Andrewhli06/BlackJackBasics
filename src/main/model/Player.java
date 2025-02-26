@@ -138,7 +138,14 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: sums up total hand value
     public int getTotalHandValue() {
-        return 0;
+        if (!hand.isEmpty()) {
+            for (Card c : hand) {
+                totalHandValue += c.getBlackJackValue();
+            }
+            return totalHandValue;
+        }
+        totalHandValue = 0;
+        return totalHandValue;
     }
 
     // MODIFIES: this
