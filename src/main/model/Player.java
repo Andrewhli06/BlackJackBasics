@@ -185,7 +185,14 @@ public class Player {
     // getter
     // EFFECTS: converts hand to face values of cards for user purposes
     public ArrayList<String> getHandFaceValues() {
-        return null;
+        if (!hand.isEmpty()) {
+            for (Card c: hand) {
+                faceValues.add(c.getFaceValue());
+            }
+            return faceValues;
+        }
+        faceValues = new ArrayList<String>();
+        return faceValues;
     }
 
     // getter
