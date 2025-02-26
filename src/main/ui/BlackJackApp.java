@@ -91,7 +91,7 @@ public class BlackJackApp {
         int amount = input.nextInt();
         if (amount >= 0) {
             player.deposit(amount);
-            System.out.println("Succesfully deposited " + amount + "!");
+            System.out.println("Successfully deposited " + amount + "!");
         } else {
             System.out.println("An error occurred when trying to deposit " + amount + "$");
         }

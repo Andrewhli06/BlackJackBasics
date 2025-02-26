@@ -90,6 +90,7 @@ public class BlackJackGame {
         if (amount > 0) {
             dealerShoe = new Shoe(amount);
             gameDealer = new Dealer(dealerShoe, player);
+            System.out.println("Successfully added " + amount + " decks!");
         } else {
             System.out.println("That is not a valid amount of decks to play BlackJack with...");
         }
