@@ -14,6 +14,7 @@ public class BlackJackGame {
     private Scanner input;
     private static int MINIMUM_SHOE_SIZE;
     private Player player;
+    private Player gamePlayer;
     private boolean isPlaying;
     private static int DEALER_MAX;
 
@@ -50,8 +51,9 @@ public class BlackJackGame {
 
     // EFFECTS: starts the game for the user and allows user to play blackjack
     private void playGame() {
-        gameDealer = new Dealer(dealerShoe, player);
+        gameDealer = new Dealer(dealerShoe, gamePlayer);
         System.out.println("Let's Play BlackJack!");
+        gameDealer.dealToSelf();
 
         String userInput = null;
 
@@ -84,7 +86,7 @@ public class BlackJackGame {
     // EFFECTS: displays cards on table as well as user options
     private void displayBlackJack() {
         System.out.println("\nDealer's hand: " + gameDealer.getHandFaceValues());
-        System.out.println("\nYour hand: " + player.getHandFaceValues());
+        System.out.println("\nYour hand: " + gamePlayer.getHandFaceValues());
         System.out.println("\th -> hit");
         System.out.println("\ts -> stand");
         System.out.println("\tq -> quit");
@@ -121,6 +123,7 @@ public class BlackJackGame {
 
     // EFFECTS: initializes game components:
     public void init() {
+        gamePlayer = new Player("test", 0);
         input = new Scanner(System.in);
         MINIMUM_SHOE_SIZE = 1;
         isPlaying = false;

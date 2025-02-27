@@ -13,7 +13,6 @@ public class Player {
     private int totalDeposited;
     private int totalWithdrawn;
     private int totalEarnings;
-    private String stance;
     private ArrayList<Card> hand;
     private int betSize;
     private int bankrollTotal;
@@ -124,6 +123,7 @@ public class Player {
     // EFFECTS: converts hand to face values of cards for user purposes
     public ArrayList<String> getHandFaceValues() {
         if (!hand.isEmpty()) {
+            faceValues = new ArrayList<String>();
             for (Card c: hand) {
                 faceValues.add(c.getFaceValue());
             }
@@ -138,6 +138,7 @@ public class Player {
     // EFFECTS: sums up total hand value
     public int getTotalHandValue() {
         if (!hand.isEmpty()) {
+            totalHandValue = 0;
             for (Card c : hand) {
                 totalHandValue += c.getBlackJackValue();
             }

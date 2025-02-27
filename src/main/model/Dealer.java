@@ -50,6 +50,7 @@ public class Dealer {
     // EFFECTS: sums up total hand value
     public int getTotalHandBlackJackValue() {
         if (!hand.isEmpty()) {
+            totalHandValue = 0;
             for (Card c : hand) {
                 totalHandValue += c.getBlackJackValue();
             }
@@ -68,6 +69,7 @@ public class Dealer {
     // EFFECTS: converts hand to face values of cards for user purposes
     public ArrayList<String> getHandFaceValues() {
         if (!hand.isEmpty()) {
+            faceValues = new ArrayList<String>();
             for (Card c: hand) {
                 faceValues.add(c.getFaceValue());
             }
