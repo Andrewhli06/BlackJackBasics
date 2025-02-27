@@ -30,6 +30,7 @@ public class BlackJackApp {
             userInput = userInput.toLowerCase();
 
             if (userInput.equals("q")) {
+                System.out.println("Thanks for playing!");
                 keepRunning = false;
             } else {
                 processInput(userInput);
