@@ -34,7 +34,6 @@ class PlayerTest {
         assertEquals(467, testPlayer.getTotalDeposited());
         assertEquals(0, testPlayer.getTotalWithdrawn());
         assertEquals(0, testPlayer.getTotalEarnings());
-        assertEquals("idle", testPlayer.getStance());
         // assertTrue(testPlayer.getHand().isEmpty());
         assertEquals(11, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());

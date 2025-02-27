@@ -38,7 +38,6 @@ public class Player {
         deposit(amount);
         totalWithdrawn = 0;
         totalEarnings = 0;
-        stance = "idle";
         totalHandValue = 0;
         betSize = 0;
     }
@@ -209,11 +208,6 @@ public class Player {
     // getter
     public ArrayList<Card> getHand() {
         return hand;
-    }
-
-    // getter
-    public String getStance() {
-        return stance;
     }
 
     // getter

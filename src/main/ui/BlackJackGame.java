@@ -14,6 +14,8 @@ public class BlackJackGame {
     private Scanner input;
     private static int MINIMUM_SHOE_SIZE;
     private Player player;
+    private boolean isPlaying;
+    private static int DEALER_MAX;
 
     // EFFECTS: runs blackjack game
     public BlackJackGame(Player p) {
@@ -38,11 +40,54 @@ public class BlackJackGame {
                 keepRunning = false;
             } else if (userInput.equals("p")) {
                 keepRunning = false;
+                isPlaying = true;
                 playGame();
             } else {
                 processInput(userInput);
             }
         }
+    }
+
+    // EFFECTS: starts the game for the user and allows user to play blackjack
+    private void playGame() {
+        gameDealer = new Dealer(dealerShoe, player);
+        System.out.println("Let's Play BlackJack!");
+
+        String userInput = null;
+
+        while (isPlaying) {
+            displayBlackJack();
+            userInput = input.next();
+            userInput = userInput.toLowerCase();
+
+            switch (userInput) {
+                case "q":
+                    isPlaying = false;
+                    break;
+                case "h":
+                    // player.hit();
+                    gameDealer.dealToPlayer();
+                    break;
+                case "s":
+                    // player.stand();
+                    while (gameDealer.getTotalHandBlackJackValue() <= DEALER_MAX) {
+                        gameDealer.dealToSelf();
+                    }
+                    break;
+                default:
+                    System.out.println("Selection not valid...");
+                    break;
+            }
+        }
+    }
+
+    // EFFECTS: displays cards on table as well as user options
+    private void displayBlackJack() {
+        System.out.println("\nDealer's hand: " + gameDealer.getHandFaceValues());
+        System.out.println("\nYour hand: " + player.getHandFaceValues());
+        System.out.println("\th -> hit");
+        System.out.println("\ts -> stand");
+        System.out.println("\tq -> quit");
     }
 
     // EFFECTS: displays all pregame options to user
@@ -78,6 +123,8 @@ public class BlackJackGame {
     public void init() {
         input = new Scanner(System.in);
         MINIMUM_SHOE_SIZE = 1;
+        isPlaying = false;
+        DEALER_MAX = 17;
         input.useDelimiter("\r?\n|\r");
     }
 
@@ -89,7 +136,6 @@ public class BlackJackGame {
 
         if (amount > 0) {
             dealerShoe = new Shoe(amount);
-            gameDealer = new Dealer(dealerShoe, player);
             System.out.println("Successfully added " + amount + " decks!");
         } else {
             System.out.println("That is not a valid amount of decks to play BlackJack with...");
@@ -99,7 +145,8 @@ public class BlackJackGame {
     // EFFECTS: add a deck to the dealer shoe
     public void addDeck() {
         dealerShoe.addDeck();
-        System.out.println("Successfully added a deck! There are now "+dealerShoe.getDecks().size()+" decks in play!");
+        System.out.println(
+                "Successfully added a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
 
     }
 
@@ -107,7 +154,8 @@ public class BlackJackGame {
     public void removeDeck() {
         if (dealerShoe.getDecks().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
-            System.out.println("Successfully removed a deck! There are now "+dealerShoe.getDecks().size()+" decks in play!");
+            System.out.println(
+                    "Successfully removed a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
         } else {
             System.out.println("Can't play BlackJack with less than " + dealerShoe.getDecks().size() + " deck(s)...");
         }
