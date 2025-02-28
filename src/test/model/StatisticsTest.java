@@ -6,14 +6,23 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class StatisticsTest {
     private Statistics testStats;
+    private StringBuilder testStatsPrint;
 
     @BeforeEach
     void runBefore() {
         testStats = new Statistics();
+        testStatsPrint = new StringBuilder();
+        testStatsPrint.append("Here are your statistics:\n");
+        testStatsPrint.append("Times you've hit: " + testStats.getHitCount() + "\t");
+        testStatsPrint.append("Times you've stood: " + testStats.getStandCount() + "\t");
+        testStatsPrint.append("Amount you've deposited: " + testStats.getTotalDeposited() + "\t");
+        testStatsPrint.append("Amount you've withdrawn: " + testStats.getTotalWithdrawn() + "\t");
+        testStatsPrint.append("Amount you've earned: coming soon!");
         assertEquals(0, testStats.getHitCount());
         assertEquals(0, testStats.getStandCount());
         assertEquals(0, testStats.getTotalDeposited());
         assertEquals(0, testStats.getTotalWithdrawn());
+        assertEquals(testStatsPrint.toString(), testStats.getStatistics());
     }
 
     @Test

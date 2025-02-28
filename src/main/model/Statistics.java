@@ -9,9 +9,17 @@ public class Statistics {
     private int totalWithdrawn;
     private int totalEarnings;
     private ArrayList<Integer> betSizes;
+    private StringBuilder statistics;
 
     // EFFECTS: creates empty player statistics
     public Statistics() {
+        statistics = new StringBuilder();
+        statistics.append("Here are your statistics:\n");
+        statistics.append("Times you've hit: " + hitCount + "\t");
+        statistics.append("Times you've stood: " + standCount + "\t");
+        statistics.append("Amount you've deposited: " + totalDeposited + "\t");
+        statistics.append("Amount you've withdrawn: " + totalWithdrawn + "\t");
+        statistics.append("Amount you've earned: coming soon!");
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
@@ -48,6 +56,18 @@ public class Statistics {
     // private void addtoTotalEarnings(int amount) {
 
     // }
+
+    // getter
+    // MODIFIES: this
+    // EFFECTS: prints out a list of all player statistics
+    public void printStatistics() {
+        System.out.println(statistics.toString());
+    }
+
+    // getter
+    public String getStatistics() {
+        return statistics.toString();
+    }
 
     // getter
     public int getHitCount() {
