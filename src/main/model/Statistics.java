@@ -2,7 +2,11 @@ package model;
 
 import java.util.ArrayList;
 
-public class Statistics {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Statistics implements Writable { 
     private int hitCount;
     private int standCount;
     private int totalDeposited;
@@ -77,6 +81,11 @@ public class Statistics {
     // getter
     public int getTotalWithdrawn() {
         return totalWithdrawn;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
     }   
 
     // getter
