@@ -1,0 +1,46 @@
+package persistence;
+
+import static org.junit.Assert.*;
+
+import java.io.IOException;
+
+import org.junit.Test;
+
+import model.Statistics;
+
+// Source: CPSC 210 JsonSerializationDemo Class
+public class JsonWriterTest {
+
+    @Test
+    void testWriterInvalidFile() {
+        try {
+            Statistics stats = new Statistics();
+            JsonWriter jw = new JsonWriter("./data/randomillegalfile.json");
+            jw.open();
+            fail("IOException was expected");
+        } catch (IOException e) {
+            // test passes
+        }
+    }
+
+    @Test
+    void testWriterDefaultStatistics() {
+        try {
+            Statistics stats = new Statistics();
+            JsonWriter jw = new JsonWriter("./data/testWriterDefaultStatistics.json");
+            jw.open();
+            jw.write(stats);
+            jw.close();
+
+            JsonReader jr = new JsonReader("./data/testWriterDefaultStatistics.json");
+            stats = jr.read();
+            assertEquals(0, stats.getHitCount());
+            assertEquals(0, stats.getStandCount());
+            assertEquals(0, stats.getTotalDeposited());
+            assertEquals(0, stats.getTotalWithdrawn());
+            // assertEquals(0, stats.getTotalEarnings());
+        } catch (IOException e) {
+            fail("Exception should not be thrown");
+        }
+    }
+}

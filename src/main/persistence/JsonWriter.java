@@ -1,11 +1,12 @@
 package persistence;
 import org.json.JSONObject;
 
+import model.Statistics;
 
 import java.io.*;
 
 // TODO: switch all comments to fit this application
-// Represents a writer that writes JSON representation of workroom to file
+// Represents a writer that writes JSON representation of player data to file
 // Source: CPSC 210 JsonSerializationDemo
 //         Frameworks largely modified for this application
 public class JsonWriter {
@@ -26,9 +27,9 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: writes JSON representation of workroom to file
-    public void write(WorkRoom wr) {
-        JSONObject json = wr.toJson();
+    // EFFECTS: writes JSON representation of player data to file
+    public void write(Statistics s) {
+        JSONObject json = s.toJson();
         saveToFile(json.toString(TAB));
     }
 
