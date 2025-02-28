@@ -11,12 +11,14 @@ import org.junit.jupiter.api.BeforeEach;
 
 class PlayerTest {
     private Player testPlayer;
+    private Statistics testStats;
     private ArrayList<Integer> testGetBankrollOutput;
     private HashMap<String, Integer> testGetChipStacksOutput;
 
     @BeforeEach
     void runBefore() {
-        testPlayer = new Player("andrew", 467);
+        testStats = new Statistics();
+        testPlayer = new Player("andrew", 467, testStats);
         testGetBankrollOutput = new ArrayList<>();
         Collections.addAll(testGetBankrollOutput, 100, 100, 100, 100, 25, 25, 5, 5, 5, 1, 1);
         testGetChipStacksOutput = new HashMap<>();

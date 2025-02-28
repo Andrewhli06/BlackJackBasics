@@ -76,7 +76,7 @@ public class BlackJackGame {
                     if (player.getTotalHandValue() <= PLAYER_MAX) {
                         gameDealer.dealToPlayer();
                     }
-                    // TODO: indicate if player busts
+                    // TODO: indicate if player busts, if they bust, automatically stand
                     break;
                 case "s":
                     // player.stand();
@@ -108,7 +108,7 @@ public class BlackJackGame {
         System.out.println("\td -> how many decks in shoe?");
         System.out.println("\ta -> add deck to shoe");
         System.out.println("\tr -> remove deck from shoe");
-        System.out.println("\tp -> ready to play! coming soon!");
+        System.out.println("\tp -> ready to play!");
         System.out.println("\tq -> quit");
     }
 

@@ -8,33 +8,28 @@ public class Player {
     private String name;
     private Bankroll bankroll;
     private HashMap<String, Integer> chipStacks;
-    private int hitCount;
-    private int standCount;
-    private int totalDeposited;
-    private int totalWithdrawn;
-    private int totalEarnings;
     private ArrayList<Card> hand;
     private int betSize;
     private int bankrollTotal;
     private ArrayList<String> faceValues;
     private int totalHandValue;
+    private Statistics playerStatistics;
 
     // EFFECTS: constructs a player with given name, bankroll, and chipStacks with
     // chips appropriate to amount
     // no hitCount, standCount, or associated statistics
     // empty hand
     // idle stance
-    public Player(String name, int amount) {
+    public Player(String name, int amount, Statistics stats) {
         this.name = name;
+        playerStatistics = stats;
         bankroll = new Bankroll();
         chipStacks = new HashMap<String, Integer>();
         hand = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
-        hitCount = 0;
-        standCount = 0;
+        deposit(amount);
         totalDeposited = 0;
         bankrollTotal = 0;
-        deposit(amount);
         totalWithdrawn = 0;
         totalEarnings = 0;
         totalHandValue = 0;

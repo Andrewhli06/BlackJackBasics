@@ -3,12 +3,14 @@ package ui;
 import java.util.Scanner;
 
 import model.Player;
+import model.Statistics;
 
 // Source: CPSC 210 Teller App Starter
 //         Frameworks inspired by the TellerApp Class
 public class BlackJackApp {
     private Scanner input;
     private Player player;
+    private Statistics playerStats;
 
     public BlackJackApp() {
         runBlackJackApp();
@@ -127,7 +129,8 @@ public class BlackJackApp {
     // MODIFIES: this
     // EFFECTS: initializes player
     private void init() {
-        player = new Player("user", 0);
+        playerStats = new Statistics();
+        player = new Player("user", 0, playerStats);
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }
