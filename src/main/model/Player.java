@@ -27,10 +27,10 @@ public class Player {
         chipStacks = new HashMap<String, Integer>();
         hand = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
-        deposit(amount);
         bankrollTotal = 0;
         totalHandValue = 0;
         betSize = 0;
+        deposit(amount);
     }
 
     // REQUIRES: amount >= 0

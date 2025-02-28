@@ -31,9 +31,10 @@ class PlayerTest {
     @Test
     void testConstructor() {
         assertEquals("andrew", testPlayer.getName());
-        // assertTrue(testPlayer.getHand().isEmpty());
+        assertTrue(testPlayer.getHand().isEmpty());
         assertEquals(11, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
+        assertEquals(467, testPlayer.getBankrollTotal());
         // assertEquals(4, testPlayer.getChipStacks().size());
         // assertEquals(testGetChipStacksOutput, testPlayer.getChipStacks());
     }
@@ -142,7 +143,7 @@ class PlayerTest {
     @Test
     void testGetBankRoll() {
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
-        // should also test get bankroll after deposit and withdraw
+        // TODO: should also test get bankroll after deposit and withdraw
     }
 
     @Test 
