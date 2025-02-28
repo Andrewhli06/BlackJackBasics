@@ -66,17 +66,17 @@ public class StatisticsTest {
 
     @Test
     void testAddToTotalWithdrawnOnce() {
-        testStats.addtoTotalDeposited(50);
+        testStats.addtoTotalWithdrawn(50);
         assertEquals(50, testStats.getTotalWithdrawn());
     }
 
     @Test
     void testAddToTotalWithdrawnMultipleTimes() {
-        testStats.addtoTotalDeposited(50);
+        testStats.addtoTotalWithdrawn(50);
         assertEquals(50, testStats.getTotalWithdrawn());
-        testStats.addtoTotalDeposited(70);
+        testStats.addtoTotalWithdrawn(70);
         assertEquals(120, testStats.getTotalWithdrawn());
-        testStats.addtoTotalDeposited(90);
+        testStats.addtoTotalWithdrawn(90);
         assertEquals(210, testStats.getTotalWithdrawn());
     }
 }
