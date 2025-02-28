@@ -10,25 +10,73 @@ public class StatisticsTest {
     @BeforeEach
     void runBefore() {
         testStats = new Statistics();
+        assertEquals(0, testStats.getHitCount());
+        assertEquals(0, testStats.getStandCount());
+        assertEquals(0, testStats.getTotalDeposited());
+        assertEquals(0, testStats.getTotalWithdrawn());
     }
 
     @Test
-    void testAddToHitCount() {
-        
+    void testAddToHitCountOnce() {
+        testStats.addtoHitCount();
+        assertEquals(1, testStats.getHitCount());
     }
 
     @Test
-    void testAddToStandCount() {
-        
+    void testAddToHitCountMultipleTimes() {
+        testStats.addtoHitCount();
+        assertEquals(1, testStats.getHitCount());
+        testStats.addtoHitCount();
+        assertEquals(2, testStats.getHitCount());
+        testStats.addtoHitCount();
+        assertEquals(3, testStats.getHitCount());
     }
 
     @Test
-    void testAddToTotalDeposited() {
-        
+    void testAddToStandCountOnce() {
+        testStats.addtoStandCount();
+        assertEquals(1, testStats.getStandCount());
+    }
+    
+    @Test
+    void testAddToStandCountMultipleTimes() {
+        testStats.addtoStandCount();
+        assertEquals(1, testStats.getStandCount());
+        testStats.addtoStandCount();
+        assertEquals(2, testStats.getStandCount());
+        testStats.addtoStandCount();
+        assertEquals(3, testStats.getStandCount());        
     }
 
     @Test
-    void testAddToTotalWithdrawn() {
-        
+    void testAddToTotalDepositedOnce() {
+        testStats.addtoTotalDeposited(100);
+        assertEquals(100, testStats.getTotalDeposited());
+    }
+
+    @Test
+    void testAddToTotalDepositedMultipleTimes() {
+        testStats.addtoTotalDeposited(100);
+        assertEquals(100, testStats.getTotalDeposited());
+        testStats.addtoTotalDeposited(230);
+        assertEquals(330, testStats.getTotalDeposited());
+        testStats.addtoTotalDeposited(320);
+        assertEquals(650, testStats.getTotalDeposited());
+    }
+
+    @Test
+    void testAddToTotalWithdrawnOnce() {
+        testStats.addtoTotalDeposited(50);
+        assertEquals(50, testStats.getTotalWithdrawn());
+    }
+
+    @Test
+    void testAddToTotalWithdrawnMultipleTimes() {
+        testStats.addtoTotalDeposited(50);
+        assertEquals(50, testStats.getTotalWithdrawn());
+        testStats.addtoTotalDeposited(70);
+        assertEquals(120, testStats.getTotalWithdrawn());
+        testStats.addtoTotalDeposited(90);
+        assertEquals(210, testStats.getTotalWithdrawn());
     }
 }

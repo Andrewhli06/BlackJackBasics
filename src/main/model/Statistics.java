@@ -21,25 +21,25 @@ public class Statistics {
 
     // MODIFIES: this
     // EFFECTS: adds 1 to hitCount
-    private void addtoHitCount() {
+    public void addtoHitCount() {
 
     }
 
     // MODIFIES: this
     // EFFECTS: adds 1 to standCount
-    private void addtoStandCount() {
+    public void addtoStandCount() {
 
     }
 
     // MODIFIES: this
     // EFFECTS: adds amount to totalDeposited
-    private void addtoTotalDeposited(int amount) {
+    public void addtoTotalDeposited(int amount) {
 
     }
 
     // MODIFIES: this
     // EFFECTS: adds amount to totalWithdrawn
-    private void addtoTotalWithdrawn(int amount) {
+    public void addtoTotalWithdrawn(int amount) {
 
     }
 
@@ -50,27 +50,27 @@ public class Statistics {
     // }
 
     // getter
-    private int getHitCount() {
+    public int getHitCount() {
         return 0;
     }
 
     // getter
-    private int getStandCount() {
+    public int getStandCount() {
         return 0;
     }
 
     // getter
-    private int getTotalDeposited() {
+    public int getTotalDeposited() {
         return 0;
     }
 
     // getter
-    private int getTotalWithdrawn() {
+    public int getTotalWithdrawn() {
         return 0;
     }   
 
     // getter
-    // private int getTotalEarnings() {
+    // public int getTotalEarnings() {
     //     return 0;
     // }
 }
