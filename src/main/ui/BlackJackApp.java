@@ -47,7 +47,7 @@ public class BlackJackApp {
         System.out.println("\tw -> withdraw");
         System.out.println("\tp -> play");
         System.out.println("\tb -> check bankroll");
-        System.out.println("\ts -> stats: coming soon!");
+        System.out.println("\ts -> stats");
         System.out.println("\tu -> profile: coming soon!");
         System.out.println("\tc -> settings: coming soon!");
         System.out.println("\tq -> quit");
@@ -71,8 +71,7 @@ public class BlackJackApp {
                 checkBankroll();
                 break;
             case "s":
-                // stat method
-                System.out.println("Selection coming soon!");
+                checkStats();
                 break;
             case "u":
                 // profile method
@@ -86,6 +85,11 @@ public class BlackJackApp {
                 System.out.println("Selection not valid...");
                 break;
         }
+    }
+
+    // EFFECTS: gets player stats
+    private void checkStats() {
+        player.getStats().printStatistics();
     }
 
     // MODIFIES: this
