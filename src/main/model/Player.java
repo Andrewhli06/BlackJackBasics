@@ -28,10 +28,7 @@ public class Player {
         hand = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
         deposit(amount);
-        totalDeposited = 0;
         bankrollTotal = 0;
-        totalWithdrawn = 0;
-        totalEarnings = 0;
         totalHandValue = 0;
         betSize = 0;
     }
