@@ -72,19 +72,20 @@ public class BlackJackGame {
                     isPlaying = false;
                     break;
                 case "h":
-                    // player.hit();
                     if (player.getTotalHandValue() <= PLAYER_MAX) {
+                        player.hit();
                         gameDealer.dealToPlayer();
                     }
                     // TODO: indicate if player busts, if they bust, automatically stand
                     break;
                 case "s":
-                    // player.stand();
+                    player.stand();
                     while (gameDealer.getTotalHandBlackJackValue() <= DEALER_MAX) {
                         gameDealer.dealToSelf();
                     }
                     // TODO: add a compare hands method if player stands before bust
                     // TODO: either reset hands here, or in "start game" method
+                    // TODO: make sure user cannot stand multiple times in a row (implement boolean-related if statement)
                     break;
                 default:
                     System.out.println("Selection not valid...");
@@ -132,7 +133,7 @@ public class BlackJackGame {
     }
 
     // EFFECTS: initializes game components:
-    public void init() {
+    private void init() {
         input = new Scanner(System.in);
         MINIMUM_SHOE_SIZE = 1;
         isPlaying = false;
@@ -156,7 +157,7 @@ public class BlackJackGame {
     }
 
     // EFFECTS: add a deck to the dealer shoe
-    public void addDeck() {
+    private void addDeck() {
         dealerShoe.addDeck();
         System.out.println(
                 "Successfully added a deck! There are now " + dealerShoe.getDecks().size() + " decks in play!");
@@ -164,7 +165,7 @@ public class BlackJackGame {
     }
 
     // EFFECTS: remove a deck to the dealer shoe
-    public void removeDeck() {
+    private void removeDeck() {
         if (dealerShoe.getDecks().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
             System.out.println(
@@ -175,6 +176,7 @@ public class BlackJackGame {
 
     }
 
+    // TODO: I believe that this getter is useless
     // getter
     public Shoe getShoe() {
         return dealerShoe;
