@@ -60,11 +60,6 @@ public class Statistics {
     }
 
     // getter
-    public String getStatistics() {
-        return statistics.toString();
-    }
-
-    // getter
     public int getHitCount() {
         return hitCount;
     }
