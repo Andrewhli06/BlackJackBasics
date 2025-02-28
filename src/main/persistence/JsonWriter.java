@@ -7,7 +7,7 @@ import java.io.*;
 // TODO: switch all comments to fit this application
 // Represents a writer that writes JSON representation of workroom to file
 // Source: CPSC 210 JsonSerializationDemo
-//         Frameworks largely modified for this application's use
+//         Frameworks largely modified for this application
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;

@@ -1,18 +1,27 @@
 package ui;
 
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import model.Player;
 import model.Statistics;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
-// Source: CPSC 210 Teller App Starter
-//         Frameworks inspired by the TellerApp Class
+// Source: CPSC 210 Teller App Starter, CPSC 210 JsonSerializationDemo
+//         Frameworks inspired by the TellerApp Class, WorkRoomApp Class
 public class BlackJackApp {
     private Scanner input;
     private Player player;
     private Statistics playerStats;
+    private static final String JSON_STORE = "./data/statistics.json";
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     public BlackJackApp() {
+        init();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runBlackJackApp();
     }
 
@@ -23,8 +32,6 @@ public class BlackJackApp {
         String userInput = null;
         String userName = null;
         Integer startingBalance = null;
-
-        init();
 
         while (keepRunning) {
             displayMenu();
@@ -47,7 +54,9 @@ public class BlackJackApp {
         System.out.println("\tw -> withdraw");
         System.out.println("\tp -> play");
         System.out.println("\tb -> check bankroll");
-        System.out.println("\ts -> stats");
+        System.out.println("\tt -> stats");
+        System.out.println("\ts -> save stats");
+        System.out.println("\tl -> load stats");
         System.out.println("\tu -> profile: coming soon!");
         System.out.println("\tc -> settings: coming soon!");
         System.out.println("\tq -> quit");
@@ -70,8 +79,14 @@ public class BlackJackApp {
             case "b":
                 checkBankroll();
                 break;
-            case "s":
+            case "t":
                 checkStats();
+                break;
+            case "s":
+                save();
+                break;
+            case "l":
+                load();
                 break;
             case "u":
                 // profile method
@@ -84,6 +99,29 @@ public class BlackJackApp {
             default:
                 System.out.println("Selection not valid...");
                 break;
+        }
+    }  
+
+    // EFFECTS: saves player data
+    private void save() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(playerStats);
+            jsonWriter.close();
+            System.out.println("Successfully saved!");
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occured when trying to save...");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads player data
+    private void load() {
+        try {
+            playerStats = jsonReader.read();
+            System.out.println("Successfully loaded!");
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occured when trying to load...");
         }
     }
 
@@ -128,7 +166,6 @@ public class BlackJackApp {
     private void playBlackJack() {
         new BlackJackGame(player);
     }
-        
 
     // MODIFIES: this
     // EFFECTS: initializes player

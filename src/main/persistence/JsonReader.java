@@ -11,7 +11,7 @@ import org.json.*;
 // TODO: switch all comments to fit this application
 // Represents a reader that reads workroom from JSON data stored in file
 // Source: CPSC 210 JsonSerializationDemo
-//         Frameworks largely modified for this application's use
+//         Frameworks largely modified for this application
 public class JsonReader {
     private String source;
 
