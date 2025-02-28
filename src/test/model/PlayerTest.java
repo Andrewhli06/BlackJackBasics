@@ -31,11 +31,6 @@ class PlayerTest {
     @Test
     void testConstructor() {
         assertEquals("andrew", testPlayer.getName());
-        assertEquals(0, testPlayer.getHitCount());
-        assertEquals(0, testPlayer.getStandCount());
-        assertEquals(467, testPlayer.getTotalDeposited());
-        assertEquals(0, testPlayer.getTotalWithdrawn());
-        assertEquals(0, testPlayer.getTotalEarnings());
         // assertTrue(testPlayer.getHand().isEmpty());
         assertEquals(11, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
@@ -45,13 +40,11 @@ class PlayerTest {
 
     @Test
     void testDepositOnce() {
-        assertEquals(467, testPlayer.getTotalDeposited());
         testPlayer.deposit(33);
         Collections.addAll(testGetBankrollOutput, 25, 5, 1, 1, 1);
         // testGetChipStacksOutput.merge("green", 1, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
-        assertEquals(500, testPlayer.getTotalDeposited());
         assertEquals(16, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         assertEquals(500, testPlayer.getBankrollTotal());
@@ -61,13 +54,11 @@ class PlayerTest {
 
     @Test
     void testDepositMultipleTimes() {
-        assertEquals(467, testPlayer.getTotalDeposited());
         testPlayer.deposit(83);
         Collections.addAll(testGetBankrollOutput, 25, 25, 25, 5, 1, 1, 1);
         // testGetChipStacksOutput.merge("green", 3, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("red", 1, (a, b) -> a + b);
         // testGetChipStacksOutput.merge("white", 3, (a, b) -> a + b);
-        assertEquals(550, testPlayer.getTotalDeposited());
         assertEquals(18, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         assertEquals(550, testPlayer.getBankrollTotal());
@@ -78,7 +69,6 @@ class PlayerTest {
         Collections.addAll(testGetBankrollOutput, 1000, 500);
         // testGetChipStacksOutput.put("maroon", 1);
         // testGetChipStacksOutput.put("purple", 1);
-        assertEquals(2050, testPlayer.getTotalDeposited());
         assertEquals(20, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         assertEquals(2050, testPlayer.getBankrollTotal());
@@ -88,7 +78,6 @@ class PlayerTest {
         testPlayer.deposit(4);
         Collections.addAll(testGetBankrollOutput, 1, 1, 1, 1);
         // testGetChipStacksOutput.merge("white", 4, (a, b) -> a + b);
-        assertEquals(2054, testPlayer.getTotalDeposited());
         assertEquals(24, testPlayer.getBankroll().size());
         assertEquals(testGetBankrollOutput, testPlayer.getBankroll());
         assertEquals(2054, testPlayer.getBankrollTotal());
@@ -98,7 +87,6 @@ class PlayerTest {
 
     @Test
     void testManualWithdrawOnceSimple() {
-        assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(100);
         testGetBankrollOutput.remove(0);
         assertEquals(10, testPlayer.getBankroll().size());
@@ -108,7 +96,6 @@ class PlayerTest {
 
     @Test
     void testManualWithdrawMultipleTimesSimple() {
-        assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(200);
         testGetBankrollOutput.subList(0, 2).clear();
         assertEquals(9, testPlayer.getBankroll().size());
@@ -128,7 +115,6 @@ class PlayerTest {
 
     @Test
     void testManualWithdrawOnceComplex() {
-        assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(105);
         testGetBankrollOutput.remove(0);
         testGetBankrollOutput.remove(6);
@@ -139,7 +125,6 @@ class PlayerTest {
 
     @Test
     void testManualWithdrawMultipleTimesComplex() {
-        assertEquals(0, testPlayer.getTotalWithdrawn());
         testPlayer.manualWithdraw(125);
         testGetBankrollOutput.remove(0);
         testGetBankrollOutput.remove(4);

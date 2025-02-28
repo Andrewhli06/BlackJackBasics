@@ -39,7 +39,7 @@ public class Player {
     public void deposit(int amount) {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
-        totalDeposited += amount;
+        playerStatistics.addtoTotalDeposited(amount);
         bankrollTotal += amount;
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
@@ -56,7 +56,7 @@ public class Player {
     // chips appears in bankroll
     // else prompts the user to split
     public void manualWithdraw(int amount) {
-        totalWithdrawn += amount;
+        playerStatistics.addtoTotalWithdrawn(amount);
         bankrollTotal -= amount;
        // int originalAmount = amount;
         int bankrollSize = bankroll.getChips().size();
@@ -174,31 +174,6 @@ public class Player {
     // }
 
     // getter
-    public int getHitCount() {
-        return hitCount;
-    }
-
-    // getter
-    public int getStandCount() {
-        return standCount;
-    }
-
-    // getter
-    public int getTotalDeposited() {
-        return totalDeposited;
-    }
-
-    // getter
-    public int getTotalWithdrawn() {
-        return totalWithdrawn;
-    }
-
-    // getter
-    public int getTotalEarnings() {
-        return totalEarnings;
-    }
-
-    // getter
     public ArrayList<Card> getHand() {
         return hand;
     }
@@ -211,6 +186,11 @@ public class Player {
     // getter
     public int getBetSize() {
         return betSize;
+    }
+
+    // getter
+    public Statistics getStats() {
+        return playerStatistics;
     }
 
 }
