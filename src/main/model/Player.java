@@ -90,22 +90,18 @@ public class Player {
     //     // STUB
     // }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    // public void hit() {
-    //     // STUB
-    // }
 
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    // public void stand() {
-    //     // STUB
-    // }
+    // EFFECTS: adds to player hit statistic
+    public void hit() {
+        
+    }
 
-    // REQUIRES:
-    // MODIFIES:
+    // EFFECTS: adds to player stand statistic
+    public void stand() {
+        // STUB
+    }
+
+    // MODIFIES: this
     // EFFECTS:
     // public void resetStatistics() {
     //     // STUB

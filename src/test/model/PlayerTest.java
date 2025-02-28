@@ -226,4 +226,40 @@ class PlayerTest {
         testPlayer.resetHand();
         assertEquals(0, testPlayer.getTotalHandValue());
     }
+
+    @Test
+    void testHitOnce() {
+        assertEquals(0, testPlayer.getStats().getHitCount());
+        testPlayer.hit();
+        assertEquals(1, testPlayer.getStats().getHitCount());
+    }
+
+    @Test
+    void testHitMultipleTimes() {
+        assertEquals(0, testPlayer.getStats().getHitCount());
+        testPlayer.hit();
+        assertEquals(1, testPlayer.getStats().getHitCount());
+        testPlayer.hit();
+        assertEquals(2, testPlayer.getStats().getHitCount());
+        testPlayer.hit();
+        assertEquals(3, testPlayer.getStats().getHitCount());
+    }
+
+    @Test
+    void testStandOnce() {
+        assertEquals(0, testPlayer.getStats().getStandCount());
+        testPlayer.stand();
+        assertEquals(1, testPlayer.getStats().getStandCount());
+    }
+
+    @Test
+    void testStandMultipleTimes() {
+        assertEquals(0, testPlayer.getStats().getStandCount());
+        testPlayer.stand();
+        assertEquals(1, testPlayer.getStats().getStandCount());
+        testPlayer.stand();
+        assertEquals(2, testPlayer.getStats().getStandCount());
+        testPlayer.stand();
+        assertEquals(3, testPlayer.getStats().getStandCount());
+    }
 }
