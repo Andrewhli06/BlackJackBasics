@@ -51,7 +51,7 @@ public class Statistics {
 
     // EFFECTS: prints out a list of all player statistics
     public void printStatistics() {
-        System.out.println("Here are your statistics:\n");
+        System.out.println("\nHere are your statistics:");
         System.out.println("\tTimes you've hit: " + hitCount);
         System.out.println("\tTimes you've stood: " + standCount);
         System.out.println("\tAmount you've deposited: " + totalDeposited);
