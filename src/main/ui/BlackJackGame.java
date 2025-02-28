@@ -16,6 +16,7 @@ public class BlackJackGame {
     private Player player;
     private boolean isPlaying;
     private static int DEALER_MAX;
+    private static int PLAYER_MAX;
 
     // EFFECTS: runs blackjack game
     public BlackJackGame(Player p) {
@@ -39,6 +40,7 @@ public class BlackJackGame {
             if (userInput.equals("q")) {
                 keepRunning = false;
             } else if (userInput.equals("p")) {
+                // TODO: add a check if player has selected amount of decks (throw exception)
                 keepRunning = false;
                 isPlaying = true;
                 playGame();
@@ -52,7 +54,11 @@ public class BlackJackGame {
     private void playGame() {
         gameDealer = new Dealer(dealerShoe, player);
         System.out.println("Let's Play BlackJack!");
+
+        // TODO: make the following steps into a "start game" method
         gameDealer.dealToSelf();
+        // TODO: need to deal to dealer but have a concealed card
+        gameDealer.dealToPlayer();
 
         String userInput = null;
 
@@ -67,13 +73,18 @@ public class BlackJackGame {
                     break;
                 case "h":
                     // player.hit();
-                    gameDealer.dealToPlayer();
+                    if (player.getTotalHandValue() <= PLAYER_MAX) {
+                        gameDealer.dealToPlayer();
+                    }
+                    // TODO: indicate if player busts
                     break;
                 case "s":
                     // player.stand();
                     while (gameDealer.getTotalHandBlackJackValue() <= DEALER_MAX) {
                         gameDealer.dealToSelf();
                     }
+                    // TODO: add a compare hands method if player stands before bust
+                    // TODO: either reset hands here, or in "start game" method
                     break;
                 default:
                     System.out.println("Selection not valid...");
@@ -126,6 +137,7 @@ public class BlackJackGame {
         MINIMUM_SHOE_SIZE = 1;
         isPlaying = false;
         DEALER_MAX = 17;
+        PLAYER_MAX = 21;
         input.useDelimiter("\r?\n|\r");
     }
 
