@@ -85,7 +85,13 @@ public class Statistics implements Writable {
 
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("hitCount", hitCount);
+        json.put("standCount", standCount);
+        json.put("totalDeposited", totalDeposited);
+        json.put("totalWithdrawn", totalWithdrawn);
+        // json.put("totalEarnings", totalEarnings);
+        return json;
     }   
 
     // getter
