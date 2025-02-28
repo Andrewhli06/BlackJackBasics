@@ -6,7 +6,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-public class Statistics implements Writable { 
+public class Statistics implements Writable {
     private int hitCount;
     private int standCount;
     private int totalDeposited;
@@ -83,6 +83,36 @@ public class Statistics implements Writable {
         return totalWithdrawn;
     }
 
+    // getter
+    // public int getTotalEarnings() {
+        // return 0;
+    // }
+
+    // setter
+    public void setHitCount(int amount) {
+        hitCount = amount;
+    }
+
+    // setter
+    public void setStandCount(int amount) {
+        standCount = amount;
+    }
+
+    // setter
+    public void setTotalDeposited(int amount) {
+        totalDeposited = amount;
+    }
+
+    // setter
+    public void setTotalWithdrawn(int amount) {
+        totalWithdrawn = amount; 
+    }
+
+    // setter
+    // public void setTotalEarnings(int amount) {
+        // stub
+    // }
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -92,10 +122,5 @@ public class Statistics implements Writable {
         json.put("totalWithdrawn", totalWithdrawn);
         // json.put("totalEarnings", totalEarnings);
         return json;
-    }   
-
-    // getter
-    // public int getTotalEarnings() {
-    //     return 0;
-    // }
+    }
 }
