@@ -13,11 +13,11 @@ public class StatisticsTest {
         testStats = new Statistics();
         testStatsPrint = new StringBuilder();
         testStatsPrint.append("Here are your statistics:\n");
-        testStatsPrint.append("Times you've hit: " + testStats.getHitCount() + "\t");
-        testStatsPrint.append("Times you've stood: " + testStats.getStandCount() + "\t");
-        testStatsPrint.append("Amount you've deposited: " + testStats.getTotalDeposited() + "\t");
-        testStatsPrint.append("Amount you've withdrawn: " + testStats.getTotalWithdrawn() + "\t");
-        testStatsPrint.append("Amount you've earned: coming soon!");
+        testStatsPrint.append("\tTimes you've hit: " + testStats.getHitCount());
+        testStatsPrint.append("\tTimes you've stood: " + testStats.getStandCount());
+        testStatsPrint.append("\tAmount you've deposited: " + testStats.getTotalDeposited());
+        testStatsPrint.append("\tAmount you've withdrawn: " + testStats.getTotalWithdrawn());
+        testStatsPrint.append("\tAmount you've earned: coming soon!");
         assertEquals(0, testStats.getHitCount());
         assertEquals(0, testStats.getStandCount());
         assertEquals(0, testStats.getTotalDeposited());

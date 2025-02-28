@@ -15,11 +15,11 @@ public class Statistics {
     public Statistics() {
         statistics = new StringBuilder();
         statistics.append("Here are your statistics:\n");
-        statistics.append("Times you've hit: " + hitCount + "\t");
-        statistics.append("Times you've stood: " + standCount + "\t");
-        statistics.append("Amount you've deposited: " + totalDeposited + "\t");
-        statistics.append("Amount you've withdrawn: " + totalWithdrawn + "\t");
-        statistics.append("Amount you've earned: coming soon!");
+        statistics.append("\tTimes you've hit: " + hitCount);
+        statistics.append("\tTimes you've stood: " + standCount);
+        statistics.append("\tAmount you've deposited: " + totalDeposited);
+        statistics.append("\tAmount you've withdrawn: " + totalWithdrawn);
+        statistics.append("\tAmount you've earned: coming soon!");
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
