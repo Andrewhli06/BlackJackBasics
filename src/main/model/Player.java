@@ -93,12 +93,12 @@ public class Player {
 
     // EFFECTS: adds to player hit statistic
     public void hit() {
-        
+        playerStatistics.addtoHitCount();
     }
 
     // EFFECTS: adds to player stand statistic
     public void stand() {
-        // STUB
+        playerStatistics.addtoStandCount();
     }
 
     // MODIFIES: this
