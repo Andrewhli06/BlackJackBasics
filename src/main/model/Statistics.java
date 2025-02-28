@@ -48,4 +48,29 @@ public class Statistics {
     // private void addtoTotalEarnings(int amount) {
 
     // }
+
+    // getter
+    private int getHitCount() {
+        return 0;
+    }
+
+    // getter
+    private int getStandCount() {
+        return 0;
+    }
+
+    // getter
+    private int getTotalDeposited() {
+        return 0;
+    }
+
+    // getter
+    private int getTotalWithdrawn() {
+        return 0;
+    }   
+
+    // getter
+    // private int getTotalEarnings() {
+    //     return 0;
+    // }
 }
