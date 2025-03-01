@@ -11,15 +11,17 @@ public class Statistics implements Writable {
     private int standCount;
     private int totalDeposited;
     private int totalWithdrawn;
+    private int bankroll;
     // private int totalEarnings;
     // private ArrayList<Integer> betSizes;
 
     // EFFECTS: creates empty player statistics
-    public Statistics() {
+    public Statistics(int amount) {
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
         totalWithdrawn = 0;
+        bankroll = amount;
         // totalEarnings = 0;
     }
 
@@ -99,6 +101,11 @@ public class Statistics implements Writable {
     }
 
     // setter
+    public void setBankroll(int amount) {
+        bankroll = amount;
+    }
+
+    // setter
     // public void setTotalEarnings(int amount) {
         // stub
     // }
@@ -110,6 +117,7 @@ public class Statistics implements Writable {
         json.put("standCount", standCount);
         json.put("totalDeposited", totalDeposited);
         json.put("totalWithdrawn", totalWithdrawn);
+        json.put("bankroll", bankroll);
         // json.put("totalEarnings", totalEarnings);
         return json;
     }
