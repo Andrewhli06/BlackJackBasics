@@ -1,6 +1,7 @@
 package ui;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import model.Player;
@@ -120,7 +121,7 @@ public class BlackJackApp {
         try {
             playerStats = jsonReader.read();
             System.out.println("Successfully loaded!");
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             System.out.println("An error occured when trying to load...");
         }
     }

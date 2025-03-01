@@ -8,6 +8,8 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+import model.Statistics;
+
 // TODO: switch all comments to fit this application
 // Represents a reader that reads workroom from JSON data stored in file
 // Source: CPSC 210 JsonSerializationDemo
@@ -20,12 +22,12 @@ public class JsonReader {
         this.source = source;
     }
 
-    // EFFECTS: reads workroom from file and returns it;
+    // EFFECTS: reads player data from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public WorkRoom read() throws IOException {
+    public Statistics read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseWorkRoom(jsonObject);
+        return parseStatistics(jsonObject);
     }
 
     // EFFECTS: reads source file as string and returns it
@@ -39,31 +41,20 @@ public class JsonReader {
         return contentBuilder.toString();
     }
 
-    // EFFECTS: parses workroom from JSON object and returns it
-    private WorkRoom parseWorkRoom(JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        WorkRoom wr = new WorkRoom(name);
-        addThingies(wr, jsonObject);
-        return wr;
+    // EFFECTS: parses player data from JSON object and returns it
+    private Statistics parseStatistics(JSONObject jsonObject) {
+        Statistics stats = new Statistics();
+        updateStatistics(stats, jsonObject);
+        return stats;
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
-    private void addThingies(WorkRoom wr, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("thingies");
-        for (Object json : jsonArray) {
-            JSONObject nextThingy = (JSONObject) json;
-            addThingy(wr, nextThingy);
-        }
-    }
-
-    // MODIFIES: wr
-    // EFFECTS: parses thingy from JSON object and adds it to workroom
-    private void addThingy(WorkRoom wr, JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        Category category = Category.valueOf(jsonObject.getString("category"));
-        Thingy thingy = new Thingy(name, category);
-        wr.addThingy(thingy);
+    // MODIFIES: stats
+    // EFFECTS: adds all read player data to stats
+    private void updateStatistics(Statistics stats, JSONObject jsonObject) {
+        stats.setHitCount(jsonObject.getInt("hitCount"));
+        stats.setStandCount(jsonObject.getInt("standCount"));
+        stats.setTotalDeposited(jsonObject.getInt("totalDeposited"));
+        stats.setTotalWithdrawn(jsonObject.getInt("totalWithdrawn"));
     }
 }
 

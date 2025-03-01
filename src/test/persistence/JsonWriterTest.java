@@ -4,8 +4,7 @@ import static org.junit.Assert.*;
 
 import java.io.IOException;
 
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import model.Statistics;
 
 // Source: CPSC 210 JsonSerializationDemo Class
@@ -15,7 +14,7 @@ public class JsonWriterTest {
     void testWriterInvalidFile() {
         try {
             Statistics stats = new Statistics();
-            JsonWriter jw = new JsonWriter("./data/randomillegalfile.json");
+            JsonWriter jw = new JsonWriter("./data/random\0illegalfile.json");
             jw.open();
             fail("IOException was expected");
         } catch (IOException e) {
