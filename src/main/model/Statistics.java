@@ -11,8 +11,8 @@ public class Statistics implements Writable {
     private int standCount;
     private int totalDeposited;
     private int totalWithdrawn;
-    private int totalEarnings;
-    private ArrayList<Integer> betSizes;
+    // private int totalEarnings;
+    // private ArrayList<Integer> betSizes;
 
     // EFFECTS: creates empty player statistics
     public Statistics() {
@@ -20,7 +20,7 @@ public class Statistics implements Writable {
         standCount = 0;
         totalDeposited = 0;
         totalWithdrawn = 0;
-        totalEarnings = 0;
+        // totalEarnings = 0;
     }
 
     // MODIFIES: this
@@ -113,4 +113,5 @@ public class Statistics implements Writable {
         // json.put("totalEarnings", totalEarnings);
         return json;
     }
+    
 }

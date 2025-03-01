@@ -14,15 +14,10 @@ import persistence.JsonWriter;
 public class BlackJackApp {
     private Scanner input;
     private Player player;
-    private Statistics playerStats;
-    private static final String JSON_STORE = "./data/statistics.json";
-    private JsonReader jsonReader;
-    private JsonWriter jsonWriter;
+    
 
-    public BlackJackApp() {
-        init();
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
+    public BlackJackApp(Statistics stats, String userName, int startingBalance) {
+        init(stats, userName, startingBalance);
         runBlackJackApp();
     }
 
@@ -31,8 +26,6 @@ public class BlackJackApp {
     private void runBlackJackApp() {
         boolean keepRunning = true;
         String userInput = null;
-        String userName = null;
-        Integer startingBalance = null;
 
         while (keepRunning) {
             displayMenu();
@@ -55,9 +48,7 @@ public class BlackJackApp {
         System.out.println("\tw -> withdraw");
         System.out.println("\tp -> play");
         System.out.println("\tb -> check bankroll");
-        System.out.println("\tt -> stats");
-        System.out.println("\ts -> save stats");
-        System.out.println("\tl -> load stats");
+        System.out.println("\ts -> stats");
         System.out.println("\tu -> profile: coming soon!");
         System.out.println("\tc -> settings: coming soon!");
         System.out.println("\tq -> quit");
@@ -83,12 +74,6 @@ public class BlackJackApp {
             case "t":
                 checkStats();
                 break;
-            case "s":
-                save();
-                break;
-            case "l":
-                load();
-                break;
             case "u":
                 // profile method
                 System.out.println("Selection coming soon!");
@@ -102,30 +87,6 @@ public class BlackJackApp {
                 break;
         }
     }  
-
-    // EFFECTS: saves player data
-    private void save() {
-        try {
-            jsonWriter.open();
-            jsonWriter.write(playerStats);
-            jsonWriter.close();
-            System.out.println("Successfully saved!");
-        } catch (FileNotFoundException e) {
-            System.out.println("An error occured when trying to save...");
-        }
-    }
-
-    // MODIFIES: this
-    // EFFECTS: loads player data
-    private void load() {
-        Statistics stats = player.getStats();
-        try {
-            stats = jsonReader.read();
-            System.out.println("Successfully loaded!");
-        } catch (IOException e) {
-            System.out.println("An error occured when trying to load...");
-        }
-    }
 
     // EFFECTS: prints out a list of all player statistics
     private void checkStats() {
@@ -177,9 +138,8 @@ public class BlackJackApp {
 
     // MODIFIES: this
     // EFFECTS: initializes player
-    private void init() {
-        playerStats = new Statistics();
-        player = new Player("user", 0, playerStats);
+    private void init(Statistics stats, String userName, Integer startingBalance) {
+        player = new Player(userName, startingBalance, stats);
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }
