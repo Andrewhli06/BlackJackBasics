@@ -71,7 +71,7 @@ public class BlackJackApp {
             case "b":
                 checkBankroll();
                 break;
-            case "t":
+            case "s":
                 checkStats();
                 break;
             case "u":

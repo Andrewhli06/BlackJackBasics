@@ -20,6 +20,7 @@ public class UserOptions {
     private JsonWriter jsonWriter;
 
     public UserOptions() {
+        System.out.println("Welcome to BlackJack Basics!");
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         runOptions();
@@ -47,7 +48,6 @@ public class UserOptions {
 
     // EFFECTS: displays options for the user
     private void displayOptions() {
-        System.out.println("Welcome to BlackJack Basics!");
         System.out.println("\nPlease select from:");
         System.out.println("\tn -> choose username!");
         System.out.println("\tb -> choose starting balance!");
@@ -84,20 +84,25 @@ public class UserOptions {
     // MODIFIES: this
     // EFFECTS: allows user to choose name
     private void chooseName() {
+        System.out.println("What should we call you?");
         String name = input.next();
         playerName = name;
+        System.out.println("What a fantastic name! Nice to meet you " + playerName + "!");
     }
 
     // MODIFIES: this
     // EFFECTS: allows user to choose starting balance
     private void chooseBalance() {
+        System.out.println("How much money would you like to gamble with?");
         int amount = input.nextInt();
         playerBalance = amount;  
+        System.out.println("Wow! You're rich! Here's " + playerBalance + "$ in chips to play with!");
     }
 
     // EFFECTS: takes user to pregame menu
     private void playBlackJack() {
         new BlackJackApp(playerStats, playerName, playerBalance);
+        playerBalance = 0;
     }
 
     // EFFECTS: saves player data
