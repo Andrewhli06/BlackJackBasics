@@ -23,15 +23,15 @@ public class JsonWriterTest {
     }
 
     @Test
-    void testWriterDefaultStatistics() {
+    void testWriterDefaultPlayerData() {
         try {
             PlayerData data = new PlayerData();
-            JsonWriter jw = new JsonWriter("./data/testWriterDefaultStatistics.json");
+            JsonWriter jw = new JsonWriter("./data/testWriterDefaultPlayerData.json");
             jw.open();
             jw.write(data);
             jw.close();
 
-            JsonReader jr = new JsonReader("./data/testWriterDefaultStatistics.json");
+            JsonReader jr = new JsonReader("./data/testWriterDefaultPlayerData.json");
             data = jr.read();
             assertEquals(0, data.getHitCount());
             assertEquals(0, data.getStandCount());
@@ -45,7 +45,7 @@ public class JsonWriterTest {
     }
 
     @Test
-    void testWriterGeneralStatistics() {
+    void testWriterGeneralPlayerData() {
         try {
             int testBankroll = 200;
             PlayerData data = new PlayerData();
@@ -54,12 +54,12 @@ public class JsonWriterTest {
             data.setTotalDeposited(123);
             data.setTotalWithdrawn(321);
             data.setBankroll(testBankroll);
-            JsonWriter jw = new JsonWriter("./data/testWriterGeneralStatistics.json");
+            JsonWriter jw = new JsonWriter("./data/testWriterGeneralPlayerData.json");
             jw.open();
             jw.write(data);
             jw.close();
 
-            JsonReader jr = new JsonReader("./data/testWriterGeneralStatistics.json");
+            JsonReader jr = new JsonReader("./data/testWriterGeneralPlayerData.json");
             data = jr.read();
             assertEquals(12, data.getHitCount());
             assertEquals(21, data.getStandCount());

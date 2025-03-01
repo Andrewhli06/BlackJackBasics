@@ -15,7 +15,7 @@ public class UserOptions {
     private PlayerData playerData;
     private String playerName;
     private int playerBalance;
-    private static final String JSON_STORE = "./data/statistics.json";
+    private static final String JSON_STORE = "./data/playerData.json";
     private JsonReader jsonReader;
     private JsonWriter jsonWriter;
 

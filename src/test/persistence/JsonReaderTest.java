@@ -23,8 +23,8 @@ public class JsonReaderTest {
     }
 
     @Test
-    void readDefaultStatistics() {
-        JsonReader jr = new JsonReader("./data/testReaderDefaultStatistics.json");
+    void readDefaultPlayerData() {
+        JsonReader jr = new JsonReader("./data/testReaderDefaultPlayerData.json");
         try {
             PlayerData data = jr.read();
             assertEquals(0, data.getHitCount());
@@ -40,8 +40,8 @@ public class JsonReaderTest {
     }
 
     @Test
-    void readGeneralStatistics() {
-        JsonReader jr = new JsonReader("./data/testReaderGeneralStatistics.json");
+    void readGeneralPlayerData() {
+        JsonReader jr = new JsonReader("./data/testReaderGeneralPlayerData.json");
         try {
             PlayerData data = jr.read();
             assertEquals(11, data.getHitCount());
