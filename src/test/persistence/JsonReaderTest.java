@@ -37,4 +37,20 @@ public class JsonReaderTest {
         }
 
     }
+
+    @Test
+    void readGeneralStatistics() {
+        JsonReader jr = new JsonReader("./data/testReaderGeneralStatistics.json");
+        try {
+            Statistics stats = jr.read();
+            assertEquals(11, stats.getHitCount());
+            assertEquals(12, stats.getStandCount());
+            assertEquals(13, stats.getTotalDeposited());
+            assertEquals(14, stats.getTotalWithdrawn());
+            // assertEquals(0, stats.getTotalEarnings());
+        } catch (IOException e) {
+            fail("Exception should not be thrown");
+        }
+
+    }
 }
