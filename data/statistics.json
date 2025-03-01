@@ -1,6 +1,7 @@
 {
-    "totalWithdrawn": 0,
-    "standCount": 1,
-    "hitCount": 2,
-    "totalDeposited": 258
+    "totalWithdrawn": 56,
+    "standCount": 2,
+    "hitCount": 4,
+    "totalDeposited": 258,
+    "bankroll": 202
 }
