@@ -1,6 +1,6 @@
 {
-    "totalWithdrawn": 0,
-    "standCount": 0,
     "hitCount": 0,
-    "totalDeposited": 0
+    "standCount": 0,
+    "totalDeposited": 0,
+    "totalWithdrawn": 0
 }

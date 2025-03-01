@@ -118,8 +118,9 @@ public class BlackJackApp {
     // MODIFIES: this
     // EFFECTS: loads player data
     private void load() {
+        Statistics stats = player.getStats();
         try {
-            playerStats = jsonReader.read();
+            stats = jsonReader.read();
             System.out.println("Successfully loaded!");
         } catch (IOException e) {
             System.out.println("An error occured when trying to load...");

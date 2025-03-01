@@ -42,4 +42,29 @@ public class JsonWriterTest {
             fail("Exception should not be thrown");
         }
     }
+
+    @Test
+    void testWriterGeneralStatistics() {
+        try {
+            Statistics stats = new Statistics();
+            stats.setHitCount(12);
+            stats.setStandCount(21);
+            stats.setTotalDeposited(123);
+            stats.setTotalWithdrawn(321);
+            JsonWriter jw = new JsonWriter("./data/testWriterGeneralStatistics.json");
+            jw.open();
+            jw.write(stats);
+            jw.close();
+
+            JsonReader jr = new JsonReader("./data/testWriterGeneralStatistics.json");
+            stats = jr.read();
+            assertEquals(12, stats.getHitCount());
+            assertEquals(21, stats.getStandCount());
+            assertEquals(123, stats.getTotalDeposited());
+            assertEquals(321, stats.getTotalWithdrawn());
+            // assertEquals(0, stats.getTotalEarnings());
+        } catch (IOException e) {
+            fail("Exception should not be thrown");
+        }
+    }
 }
