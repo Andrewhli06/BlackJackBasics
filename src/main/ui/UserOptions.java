@@ -4,7 +4,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
-import model.Statistics;
+import model.PlayerData;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -12,7 +12,7 @@ import persistence.JsonWriter;
 //         Frameworks inspired by the TellerApp Class, WorkRoomApp Class
 public class UserOptions {
     private Scanner input;
-    private Statistics playerStats;
+    private PlayerData playerData;
     private String playerName;
     private int playerBalance;
     private static final String JSON_STORE = "./data/statistics.json";
@@ -101,7 +101,7 @@ public class UserOptions {
 
     // EFFECTS: takes user to pregame menu
     private void playBlackJack() {
-        new BlackJackApp(playerStats, playerName, playerBalance);
+        new BlackJackApp(playerData, playerName, playerBalance);
         playerBalance = 0;
     }
 
@@ -109,7 +109,7 @@ public class UserOptions {
     private void save() {
         try {
             jsonWriter.open();
-            jsonWriter.write(playerStats);
+            jsonWriter.write(playerData);
             jsonWriter.close();
             System.out.println("Successfully saved!");
         } catch (FileNotFoundException e) {
@@ -121,7 +121,7 @@ public class UserOptions {
     // EFFECTS: loads player data
     private void load() {
         try {
-            playerStats = jsonReader.read();
+            playerData = jsonReader.read();
             System.out.println("Successfully loaded!");
         } catch (IOException e) {
             System.out.println("An error occured when trying to load...");
@@ -133,7 +133,7 @@ public class UserOptions {
     private void init() {
         playerName = "user";
         playerBalance = 0;
-        playerStats = new Statistics();
+        playerData = new PlayerData();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }

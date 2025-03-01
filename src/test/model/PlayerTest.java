@@ -11,14 +11,14 @@ import org.junit.jupiter.api.BeforeEach;
 
 class PlayerTest {
     private Player testPlayer;
-    private Statistics testStats;
+    private PlayerData testPlayerData;
     private ArrayList<Integer> testGetBankrollOutput;
     private HashMap<String, Integer> testGetChipStacksOutput;
 
     @BeforeEach
     void runBefore() {
-        testStats = new Statistics();
-        testPlayer = new Player("andrew", 467, testStats);
+        testPlayerData = new PlayerData();
+        testPlayer = new Player("andrew", 467, testPlayerData);
         testGetBankrollOutput = new ArrayList<>();
         Collections.addAll(testGetBankrollOutput, 100, 100, 100, 100, 25, 25, 5, 5, 5, 1, 1);
         testGetChipStacksOutput = new HashMap<>();
@@ -230,37 +230,37 @@ class PlayerTest {
 
     @Test
     void testHitOnce() {
-        assertEquals(0, testPlayer.getStats().getHitCount());
+        assertEquals(0, testPlayer.getData().getHitCount());
         testPlayer.hit();
-        assertEquals(1, testPlayer.getStats().getHitCount());
+        assertEquals(1, testPlayer.getData().getHitCount());
     }
 
     @Test
     void testHitMultipleTimes() {
-        assertEquals(0, testPlayer.getStats().getHitCount());
+        assertEquals(0, testPlayer.getData().getHitCount());
         testPlayer.hit();
-        assertEquals(1, testPlayer.getStats().getHitCount());
+        assertEquals(1, testPlayer.getData().getHitCount());
         testPlayer.hit();
-        assertEquals(2, testPlayer.getStats().getHitCount());
+        assertEquals(2, testPlayer.getData().getHitCount());
         testPlayer.hit();
-        assertEquals(3, testPlayer.getStats().getHitCount());
+        assertEquals(3, testPlayer.getData().getHitCount());
     }
 
     @Test
     void testStandOnce() {
-        assertEquals(0, testPlayer.getStats().getStandCount());
+        assertEquals(0, testPlayer.getData().getStandCount());
         testPlayer.stand();
-        assertEquals(1, testPlayer.getStats().getStandCount());
+        assertEquals(1, testPlayer.getData().getStandCount());
     }
 
     @Test
     void testStandMultipleTimes() {
-        assertEquals(0, testPlayer.getStats().getStandCount());
+        assertEquals(0, testPlayer.getData().getStandCount());
         testPlayer.stand();
-        assertEquals(1, testPlayer.getStats().getStandCount());
+        assertEquals(1, testPlayer.getData().getStandCount());
         testPlayer.stand();
-        assertEquals(2, testPlayer.getStats().getStandCount());
+        assertEquals(2, testPlayer.getData().getStandCount());
         testPlayer.stand();
-        assertEquals(3, testPlayer.getStats().getStandCount());
+        assertEquals(3, testPlayer.getData().getStandCount());
     }
 }

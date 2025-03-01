@@ -12,16 +12,16 @@ public class Player {
     private int betSize;
     private ArrayList<String> faceValues;
     private int totalHandValue;
-    private Statistics playerStatistics;
+    private PlayerData playerData;
 
     // EFFECTS: constructs a player with given name, bankroll, and chipStacks with
     // chips appropriate to amount
     // no hitCount, standCount, or associated statistics
     // empty hand
     // idle stance
-    public Player(String name, int amount, Statistics stats) {
+    public Player(String name, int amount, PlayerData data) {
         this.name = name;
-        playerStatistics = stats;
+        playerData = data;
         bankroll = new Bankroll();
         chipStacks = new HashMap<String, Integer>();
         hand = new ArrayList<Card>();
@@ -37,8 +37,8 @@ public class Player {
     public void deposit(int amount) {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
-        playerStatistics.addToTotalDeposited(amount);
-        playerStatistics.addToBankroll(amount);
+        playerData.addToTotalDeposited(amount);
+        playerData.addToBankroll(amount);
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
                 bankroll.addChip(new Chip(possibleValues.get(i)));
@@ -54,8 +54,8 @@ public class Player {
     // chips appears in bankroll
     // else prompts the user to split
     public void manualWithdraw(int amount) {
-        playerStatistics.addToTotalWithdrawn(amount);
-        playerStatistics.removeFromBankroll(amount);
+        playerData.addToTotalWithdrawn(amount);
+        playerData.removeFromBankroll(amount);
        // int originalAmount = amount;
         int bankrollSize = bankroll.getChips().size();
         Collections.reverse(bankroll.getChips());
@@ -91,12 +91,12 @@ public class Player {
 
     // EFFECTS: adds to player hit statistic
     public void hit() {
-        playerStatistics.addToHitCount();
+        playerData.addToHitCount();
     }
 
     // EFFECTS: adds to player stand statistic
     public void stand() {
-        playerStatistics.addToStandCount();
+        playerData.addToStandCount();
     }
 
     // MODIFIES: this
@@ -159,7 +159,7 @@ public class Player {
 
     // getter
     public int getBankrollTotal() {
-        return playerStatistics.getBankroll();
+        return playerData.getBankroll();
     }
 
     // getter
@@ -183,8 +183,8 @@ public class Player {
     }
 
     // getter
-    public Statistics getStats() {
-        return playerStatistics;
+    public PlayerData getData() {
+        return playerData;
     }
 
 }

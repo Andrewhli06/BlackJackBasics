@@ -5,7 +5,7 @@ import static org.junit.Assert.*;
 import java.io.IOException;
 
 import org.junit.jupiter.api.Test;
-import model.Statistics;
+import model.PlayerData;
 
 // Source: CPSC 210 JsonSerializationDemo Class
 public class JsonWriterTest {
@@ -13,7 +13,7 @@ public class JsonWriterTest {
     @Test
     void testWriterInvalidFile() {
         try {
-            Statistics stats = new Statistics();
+            PlayerData data = new PlayerData();
             JsonWriter jw = new JsonWriter("./data/random\0illegalfile.json");
             jw.open();
             fail("IOException was expected");
@@ -25,19 +25,19 @@ public class JsonWriterTest {
     @Test
     void testWriterDefaultStatistics() {
         try {
-            Statistics stats = new Statistics();
+            PlayerData data = new PlayerData();
             JsonWriter jw = new JsonWriter("./data/testWriterDefaultStatistics.json");
             jw.open();
-            jw.write(stats);
+            jw.write(data);
             jw.close();
 
             JsonReader jr = new JsonReader("./data/testWriterDefaultStatistics.json");
-            stats = jr.read();
-            assertEquals(0, stats.getHitCount());
-            assertEquals(0, stats.getStandCount());
-            assertEquals(0, stats.getTotalDeposited());
-            assertEquals(0, stats.getTotalWithdrawn());
-            assertEquals(0, stats.getBankroll());
+            data = jr.read();
+            assertEquals(0, data.getHitCount());
+            assertEquals(0, data.getStandCount());
+            assertEquals(0, data.getTotalDeposited());
+            assertEquals(0, data.getTotalWithdrawn());
+            assertEquals(0, data.getBankroll());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
@@ -48,24 +48,24 @@ public class JsonWriterTest {
     void testWriterGeneralStatistics() {
         try {
             int testBankroll = 200;
-            Statistics stats = new Statistics();
-            stats.setHitCount(12);
-            stats.setStandCount(21);
-            stats.setTotalDeposited(123);
-            stats.setTotalWithdrawn(321);
-            stats.setBankroll(testBankroll);
+            PlayerData data = new PlayerData();
+            data.setHitCount(12);
+            data.setStandCount(21);
+            data.setTotalDeposited(123);
+            data.setTotalWithdrawn(321);
+            data.setBankroll(testBankroll);
             JsonWriter jw = new JsonWriter("./data/testWriterGeneralStatistics.json");
             jw.open();
-            jw.write(stats);
+            jw.write(data);
             jw.close();
 
             JsonReader jr = new JsonReader("./data/testWriterGeneralStatistics.json");
-            stats = jr.read();
-            assertEquals(12, stats.getHitCount());
-            assertEquals(21, stats.getStandCount());
-            assertEquals(123, stats.getTotalDeposited());
-            assertEquals(321, stats.getTotalWithdrawn());
-            assertEquals(testBankroll, stats.getBankroll());
+            data = jr.read();
+            assertEquals(12, data.getHitCount());
+            assertEquals(21, data.getStandCount());
+            assertEquals(123, data.getTotalDeposited());
+            assertEquals(321, data.getTotalWithdrawn());
+            assertEquals(testBankroll, data.getBankroll());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");

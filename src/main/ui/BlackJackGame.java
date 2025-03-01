@@ -85,7 +85,8 @@ public class BlackJackGame {
                     }
                     // TODO: add a compare hands method if player stands before bust
                     // TODO: either reset hands here, or in "start game" method
-                    // TODO: make sure user cannot stand multiple times in a row (implement boolean-related if statement)
+                    // TODO: make sure user cannot stand multiple times in a row (implement
+                    // boolean-related if statement)
                     break;
                 default:
                     System.out.println("Selection not valid...");
@@ -174,11 +175,5 @@ public class BlackJackGame {
             System.out.println("Can't play BlackJack with less than " + dealerShoe.getDecks().size() + " deck(s)...");
         }
 
-    }
-
-    // TODO: I believe that this getter is useless
-    // getter
-    public Shoe getShoe() {
-        return dealerShoe;
     }
 }

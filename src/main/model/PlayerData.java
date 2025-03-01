@@ -6,9 +6,8 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-// TODO: refactor this class to be called "PlayerData"
 // TODO: allow user to save more data: bankroll (chips), name, etc.
-public class Statistics implements Writable {
+public class PlayerData implements Writable {
     private int hitCount;
     private int standCount;
     private int totalDeposited;
@@ -18,7 +17,7 @@ public class Statistics implements Writable {
     // private ArrayList<Integer> betSizes;
 
     // EFFECTS: creates empty player statistics
-    public Statistics() {
+    public PlayerData() {
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;

@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import model.Player;
-import model.Statistics;
+import model.PlayerData;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -16,8 +16,8 @@ public class BlackJackApp {
     private Player player;
     
 
-    public BlackJackApp(Statistics stats, String userName, int startingBalance) {
-        init(stats, userName, startingBalance);
+    public BlackJackApp(PlayerData data, String userName, int startingBalance) {
+        init(data, userName, startingBalance);
         runBlackJackApp();
     }
 
@@ -90,7 +90,7 @@ public class BlackJackApp {
 
     // EFFECTS: prints out a list of all player statistics
     private void checkStats() {
-        Statistics stats = player.getStats();
+        PlayerData stats = player.getData();
         System.out.println("\nHere are your statistics:");
         System.out.println("\tTimes you've hit: " + stats.getHitCount());
         System.out.println("\tTimes you've stood: " + stats.getStandCount());
@@ -138,8 +138,8 @@ public class BlackJackApp {
 
     // MODIFIES: this
     // EFFECTS: initializes player
-    private void init(Statistics stats, String userName, Integer startingBalance) {
-        player = new Player(userName, startingBalance, stats);
+    private void init(PlayerData data, String userName, Integer startingBalance) {
+        player = new Player(userName, startingBalance, data);
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }

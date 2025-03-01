@@ -6,7 +6,7 @@ import java.io.IOException;
 
 import org.junit.jupiter.api.Test;
 
-import model.Statistics;
+import model.PlayerData;
 
 // Source: CPSC 210 JsonSerializationDemo Class
 public class JsonReaderTest {
@@ -15,7 +15,7 @@ public class JsonReaderTest {
     void testReaderInvalidFile() {
         JsonReader jr = new JsonReader("./data/randomIllegalFile.json");
         try {
-            Statistics stats = jr.read();
+            PlayerData data = jr.read();
             fail("Should have thrown IOException");
         } catch (IOException e) {
             // test passes
@@ -26,12 +26,12 @@ public class JsonReaderTest {
     void readDefaultStatistics() {
         JsonReader jr = new JsonReader("./data/testReaderDefaultStatistics.json");
         try {
-            Statistics stats = jr.read();
-            assertEquals(0, stats.getHitCount());
-            assertEquals(0, stats.getStandCount());
-            assertEquals(0, stats.getTotalDeposited());
-            assertEquals(0, stats.getTotalWithdrawn());
-            assertEquals(0, stats.getBankroll());
+            PlayerData data = jr.read();
+            assertEquals(0, data.getHitCount());
+            assertEquals(0, data.getStandCount());
+            assertEquals(0, data.getTotalDeposited());
+            assertEquals(0, data.getTotalWithdrawn());
+            assertEquals(0, data.getBankroll());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
@@ -43,12 +43,12 @@ public class JsonReaderTest {
     void readGeneralStatistics() {
         JsonReader jr = new JsonReader("./data/testReaderGeneralStatistics.json");
         try {
-            Statistics stats = jr.read();
-            assertEquals(11, stats.getHitCount());
-            assertEquals(12, stats.getStandCount());
-            assertEquals(13, stats.getTotalDeposited());
-            assertEquals(14, stats.getTotalWithdrawn());
-            assertEquals(15, stats.getBankroll());
+            PlayerData data = jr.read();
+            assertEquals(11, data.getHitCount());
+            assertEquals(12, data.getStandCount());
+            assertEquals(13, data.getTotalDeposited());
+            assertEquals(14, data.getTotalWithdrawn());
+            assertEquals(15, data.getBankroll());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");

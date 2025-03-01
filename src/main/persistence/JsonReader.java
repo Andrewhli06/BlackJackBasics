@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
-import model.Statistics;
+import model.PlayerData;
 
 // TODO: switch all comments to fit this application
 // Represents a reader that reads workroom from JSON data stored in file
@@ -24,7 +24,7 @@ public class JsonReader {
 
     // EFFECTS: reads player data from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Statistics read() throws IOException {
+    public PlayerData read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseStatistics(jsonObject);
@@ -42,20 +42,20 @@ public class JsonReader {
     }
 
     // EFFECTS: parses player data from JSON object and returns it
-    private Statistics parseStatistics(JSONObject jsonObject) {
-        Statistics stats = new Statistics();
-        updateStatistics(stats, jsonObject);
-        return stats;
+    private PlayerData parseStatistics(JSONObject jsonObject) {
+        PlayerData data = new PlayerData();
+        updateStatistics(data, jsonObject);
+        return data;
     }
 
-    // MODIFIES: stats
-    // EFFECTS: adds all read player data to stats
-    private void updateStatistics(Statistics stats, JSONObject jsonObject) {
-        stats.setHitCount(jsonObject.getInt("hitCount"));
-        stats.setStandCount(jsonObject.getInt("standCount"));
-        stats.setTotalDeposited(jsonObject.getInt("totalDeposited"));
-        stats.setTotalWithdrawn(jsonObject.getInt("totalWithdrawn"));
-        stats.setBankroll(jsonObject.getInt("bankroll"));
+    // MODIFIES: data
+    // EFFECTS: adds all read player data to data
+    private void updateStatistics(PlayerData data, JSONObject jsonObject) {
+        data.setHitCount(jsonObject.getInt("hitCount"));
+        data.setStandCount(jsonObject.getInt("standCount"));
+        data.setTotalDeposited(jsonObject.getInt("totalDeposited"));
+        data.setTotalWithdrawn(jsonObject.getInt("totalWithdrawn"));
+        data.setBankroll(jsonObject.getInt("bankroll"));
     }
 }
 
