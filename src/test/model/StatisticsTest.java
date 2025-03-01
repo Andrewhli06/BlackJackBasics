@@ -79,9 +79,4 @@ public class StatisticsTest {
         testStats.addtoTotalWithdrawn(90);
         assertEquals(210, testStats.getTotalWithdrawn());
     }
-
-    @Test
-    void testToJson() {
-        
-    }
 }

@@ -126,9 +126,15 @@ public class BlackJackApp {
         }
     }
 
-    // EFFECTS: gets player stats
+    // EFFECTS: prints out a list of all player statistics
     private void checkStats() {
-        player.getStats().printStatistics();
+        Statistics stats = player.getStats();
+        System.out.println("\nHere are your statistics:");
+        System.out.println("\tTimes you've hit: " + stats.getHitCount());
+        System.out.println("\tTimes you've stood: " + stats.getStandCount());
+        System.out.println("\tAmount you've deposited: " + stats.getTotalDeposited());
+        System.out.println("\tAmount you've withdrawn: " + stats.getTotalWithdrawn());
+        System.out.println("\tAmount you've earned: coming soon!");
     }
 
     // MODIFIES: this

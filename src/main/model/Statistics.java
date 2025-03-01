@@ -53,16 +53,6 @@ public class Statistics implements Writable {
 
     // }
 
-    // EFFECTS: prints out a list of all player statistics
-    public void printStatistics() {
-        System.out.println("\nHere are your statistics:");
-        System.out.println("\tTimes you've hit: " + hitCount);
-        System.out.println("\tTimes you've stood: " + standCount);
-        System.out.println("\tAmount you've deposited: " + totalDeposited);
-        System.out.println("\tAmount you've withdrawn: " + totalWithdrawn);
-        System.out.println("\tAmount you've earned: coming soon!");
-    }
-
     // getter
     public int getHitCount() {
         return hitCount;
