@@ -16,44 +16,57 @@ public class Statistics implements Writable {
     // private ArrayList<Integer> betSizes;
 
     // EFFECTS: creates empty player statistics
-    public Statistics(int amount) {
+    public Statistics() {
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
         totalWithdrawn = 0;
-        bankroll = amount;
+        bankroll = 0;
         // totalEarnings = 0;
     }
 
     // MODIFIES: this
     // EFFECTS: adds 1 to hitCount
-    public void addtoHitCount() {
+    public void addToHitCount() {
         hitCount++;
     }
 
     // MODIFIES: this
     // EFFECTS: adds 1 to standCount
-    public void addtoStandCount() {
+    public void addToStandCount() {
         standCount++;
     }
 
     // MODIFIES: this
     // EFFECTS: adds amount to totalDeposited
-    public void addtoTotalDeposited(int amount) {
+    public void addToTotalDeposited(int amount) {
         totalDeposited += amount;
     }
 
     // MODIFIES: this
     // EFFECTS: adds amount to totalWithdrawn
-    public void addtoTotalWithdrawn(int amount) {
+    public void addToTotalWithdrawn(int amount) {
         totalWithdrawn += amount;
     }
+
+    // MODIFIES: this
+    // EFFECTS: adds amount to bankroll
+    public void addToBankroll(int amount) {
+        bankroll += amount;
+    }
+
 
     // MODIFIES: this
     // EFFECTS: adds amount to totalEarnings
     // private void addtoTotalEarnings(int amount) {
 
     // }
+
+    // MODIFIES: this
+    // EFFECTS: removes amount to bankroll
+    public void removeFromBankroll(int amount) {
+        bankroll -= amount;
+    }
 
     // getter
     public int getHitCount() {
@@ -73,6 +86,11 @@ public class Statistics implements Writable {
     // getter
     public int getTotalWithdrawn() {
         return totalWithdrawn;
+    }
+
+    // getter
+    public int getBankroll() {
+        return bankroll;
     }
 
     // getter

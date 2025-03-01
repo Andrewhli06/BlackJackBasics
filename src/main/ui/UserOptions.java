@@ -129,7 +129,7 @@ public class UserOptions {
     }
 
     // MODIFIES: this
-    // EFFECTS: initializes input scanner
+    // EFFECTS: initializes fields
     private void init() {
         playerName = "user";
         playerBalance = 0;
