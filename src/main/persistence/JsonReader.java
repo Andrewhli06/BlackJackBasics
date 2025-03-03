@@ -10,7 +10,6 @@ import org.json.*;
 
 import model.PlayerData;
 
-// TODO: switch all comments to fit this application
 // Represents a reader that reads workroom from JSON data stored in file
 // Source: CPSC 210 JsonSerializationDemo
 //         Frameworks largely modified for this application

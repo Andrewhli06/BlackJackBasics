@@ -1,13 +1,9 @@
 package ui;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.Scanner;
 
 import model.Player;
 import model.PlayerData;
-import persistence.JsonReader;
-import persistence.JsonWriter;
 
 // Source: CPSC 210 Teller App Starter, CPSC 210 JsonSerializationDemo
 //         Frameworks inspired by the TellerApp Class, WorkRoomApp Class

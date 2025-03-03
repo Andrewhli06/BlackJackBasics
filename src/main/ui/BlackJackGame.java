@@ -50,7 +50,9 @@ public class BlackJackGame {
         }
     }
 
+    // TODO: ask TA if this suppresswarnings label is fine
     // EFFECTS: starts the game for the user and allows user to play blackjack
+    @SuppressWarnings("methodlength")
     private void playGame() {
         gameDealer = new Dealer(dealerShoe, player);
         System.out.println("Let's Play BlackJack!");

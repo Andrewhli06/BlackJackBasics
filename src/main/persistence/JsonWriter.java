@@ -1,11 +1,11 @@
 package persistence;
+
 import org.json.JSONObject;
 
 import model.PlayerData;
 
 import java.io.*;
 
-// TODO: switch all comments to fit this application
 // Represents a writer that writes JSON representation of player data to file
 // Source: CPSC 210 JsonSerializationDemo
 //         Frameworks largely modified for this application
