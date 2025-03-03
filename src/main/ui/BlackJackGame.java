@@ -58,9 +58,10 @@ public class BlackJackGame {
         System.out.println("Let's Play BlackJack!");
 
         // TODO: make the following steps into a "start game" method
-        gameDealer.dealToSelf();
-        // TODO: need to deal to dealer but have a concealed card
         gameDealer.dealToPlayer();
+        gameDealer.dealToSelf();
+        gameDealer.dealToPlayer();
+        // TODO: need to deal to dealer but have a concealed card
 
         String userInput = null;
 
