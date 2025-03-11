@@ -31,7 +31,7 @@ public class JsonReaderTest {
             assertEquals(0, data.getStandCount());
             assertEquals(0, data.getTotalDeposited());
             assertEquals(0, data.getTotalWithdrawn());
-            assertEquals(0, data.getBankroll());
+            assertEquals(0, data.getBankrollValue());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
@@ -48,7 +48,7 @@ public class JsonReaderTest {
             assertEquals(12, data.getStandCount());
             assertEquals(13, data.getTotalDeposited());
             assertEquals(14, data.getTotalWithdrawn());
-            assertEquals(15, data.getBankroll());
+            assertEquals(15, data.getBankrollValue());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");

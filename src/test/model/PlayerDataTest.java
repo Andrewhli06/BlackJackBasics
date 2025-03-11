@@ -14,7 +14,7 @@ public class PlayerDataTest {
         assertEquals(0, testPlayerData.getStandCount());
         assertEquals(0, testPlayerData.getTotalDeposited());
         assertEquals(0, testPlayerData.getTotalWithdrawn());
-        assertEquals(0, testPlayerData.getBankroll());
+        assertEquals(0, testPlayerData.getBankrollValue());
     }
 
     @Test
@@ -84,36 +84,36 @@ public class PlayerDataTest {
     @Test
     void testAddToBankrollOnce() {
         testPlayerData.addToBankroll(200);
-        assertEquals(200, testPlayerData.getBankroll());
+        assertEquals(200, testPlayerData.getBankrollValue());
     }
 
     @Test
     void testAddToBankrollMultipleTimes() {
         testPlayerData.addToBankroll(200);
-        assertEquals(200, testPlayerData.getBankroll());
+        assertEquals(200, testPlayerData.getBankrollValue());
         testPlayerData.addToBankroll(120);
-        assertEquals(320, testPlayerData.getBankroll());
+        assertEquals(320, testPlayerData.getBankrollValue());
         testPlayerData.addToBankroll(10);
-        assertEquals(330, testPlayerData.getBankroll());
+        assertEquals(330, testPlayerData.getBankrollValue());
     }
 
     @Test
     void testRemoveFromBankrollOnce() {
         testPlayerData.addToBankroll(200);
-        assertEquals(200, testPlayerData.getBankroll());
+        assertEquals(200, testPlayerData.getBankrollValue());
         testPlayerData.removeFromBankroll(100);
-        assertEquals(100, testPlayerData.getBankroll());
+        assertEquals(100, testPlayerData.getBankrollValue());
     }
 
     @Test
     void testRemoveFromBankrollMultipleTimes() {
         testPlayerData.addToBankroll(200);
-        assertEquals(200, testPlayerData.getBankroll());
+        assertEquals(200, testPlayerData.getBankrollValue());
         testPlayerData.removeFromBankroll(100);
-        assertEquals(100, testPlayerData.getBankroll());
+        assertEquals(100, testPlayerData.getBankrollValue());
         testPlayerData.removeFromBankroll(50);
-        assertEquals(50, testPlayerData.getBankroll());
+        assertEquals(50, testPlayerData.getBankrollValue());
         testPlayerData.removeFromBankroll(15);
-        assertEquals(35, testPlayerData.getBankroll());
+        assertEquals(35, testPlayerData.getBankrollValue());
     }
 }

@@ -12,7 +12,8 @@ public class PlayerData implements Writable {
     private int standCount;
     private int totalDeposited;
     private int totalWithdrawn;
-    private int bankroll;
+    private int bankrollValue;
+    private Bankroll bankroll;
     // private int totalEarnings;
     // private ArrayList<Integer> betSizes;
 
@@ -22,7 +23,8 @@ public class PlayerData implements Writable {
         standCount = 0;
         totalDeposited = 0;
         totalWithdrawn = 0;
-        bankroll = 0;
+        bankrollValue = 0;
+        bankroll = new Bankroll();
         // totalEarnings = 0;
     }
 
@@ -53,7 +55,7 @@ public class PlayerData implements Writable {
     // MODIFIES: this
     // EFFECTS: adds amount to bankroll
     public void addToBankroll(int amount) {
-        bankroll += amount;
+        bankrollValue += amount;
     }
 
 
@@ -66,7 +68,7 @@ public class PlayerData implements Writable {
     // MODIFIES: this
     // EFFECTS: removes amount to bankroll
     public void removeFromBankroll(int amount) {
-        bankroll -= amount;
+        bankrollValue -= amount;
     }
 
     // getter
@@ -90,8 +92,8 @@ public class PlayerData implements Writable {
     }
 
     // getter
-    public int getBankroll() {
-        return bankroll;
+    public int getBankrollValue() {
+        return bankrollValue;
     }
 
     // getter
@@ -120,8 +122,8 @@ public class PlayerData implements Writable {
     }
 
     // setter
-    public void setBankroll(int amount) {
-        bankroll = amount;
+    public void setBankrollValue(int amount) {
+        bankrollValue = amount;
     }
 
     // setter
@@ -136,7 +138,7 @@ public class PlayerData implements Writable {
         json.put("standCount", standCount);
         json.put("totalDeposited", totalDeposited);
         json.put("totalWithdrawn", totalWithdrawn);
-        json.put("bankroll", bankroll);
+        json.put("bankroll", bankrollValue);
         // json.put("totalEarnings", totalEarnings);
         return json;
     }

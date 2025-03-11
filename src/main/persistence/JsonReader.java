@@ -54,7 +54,7 @@ public class JsonReader {
         data.setStandCount(jsonObject.getInt("standCount"));
         data.setTotalDeposited(jsonObject.getInt("totalDeposited"));
         data.setTotalWithdrawn(jsonObject.getInt("totalWithdrawn"));
-        data.setBankroll(jsonObject.getInt("bankroll"));
+        data.setBankrollValue(jsonObject.getInt("bankroll"));
     }
 }
 

@@ -7,7 +7,6 @@ import java.util.HashMap;
 public class Player {
     private String name;
     private Bankroll bankroll;
-    private HashMap<String, Integer> chipStacks;
     private ArrayList<Card> hand;
     private int betSize;
     private ArrayList<String> faceValues;
@@ -23,7 +22,6 @@ public class Player {
         this.name = name;
         playerData = data;
         bankroll = new Bankroll();
-        chipStacks = new HashMap<String, Integer>();
         hand = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
         totalHandValue = 0;
@@ -42,7 +40,6 @@ public class Player {
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
                 bankroll.addChip(new Chip(possibleValues.get(i)));
-                // addToChipStacks(new Chip(possibleValues.get(i)));
                 amount -= possibleValues.get(i);
             }
         }
@@ -62,7 +59,6 @@ public class Player {
         for (int i = bankrollSize - 1; i >= 0; i--) {
             if (amount - bankroll.getChips().get(i).getValue() >= 0) {
                 amount -= bankroll.getChips().get(i).getValue();
-                   // removeFromChipStacks(...)
                 bankroll.removeChip(bankroll.getChips().get(i));
             }
         }
@@ -73,20 +69,6 @@ public class Player {
         // }
 
     }
-
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    // public void addToChipStacks(Chip c) {
-    //     // STUB
-    // }
-
-    // REQUIRES:
-    // MODIFIES:
-    // EFFECTS:
-    // public void removeFromChipStacks(Chip c) {
-    //     // STUB
-    // }
 
 
     // EFFECTS: adds to player hit statistic
@@ -159,13 +141,8 @@ public class Player {
 
     // getter
     public int getBankrollTotal() {
-        return playerData.getBankroll();
+        return playerData.getBankrollValue();
     }
-
-    // getter
-    // public HashMap<String, Integer> getChipStacks() {
-    //     return null;
-    // }
 
     // getter
     public ArrayList<Card> getHand() {

@@ -37,7 +37,7 @@ public class JsonWriterTest {
             assertEquals(0, data.getStandCount());
             assertEquals(0, data.getTotalDeposited());
             assertEquals(0, data.getTotalWithdrawn());
-            assertEquals(0, data.getBankroll());
+            assertEquals(0, data.getBankrollValue());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
@@ -53,7 +53,7 @@ public class JsonWriterTest {
             data.setStandCount(21);
             data.setTotalDeposited(123);
             data.setTotalWithdrawn(321);
-            data.setBankroll(testBankroll);
+            data.setBankrollValue(testBankroll);
             JsonWriter jw = new JsonWriter("./data/testWriterGeneralPlayerData.json");
             jw.open();
             jw.write(data);
@@ -65,7 +65,7 @@ public class JsonWriterTest {
             assertEquals(21, data.getStandCount());
             assertEquals(123, data.getTotalDeposited());
             assertEquals(321, data.getTotalWithdrawn());
-            assertEquals(testBankroll, data.getBankroll());
+            assertEquals(testBankroll, data.getBankrollValue());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
