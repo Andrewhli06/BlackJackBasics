@@ -83,37 +83,37 @@ public class PlayerDataTest {
 
     @Test
     void testAddToBankrollOnce() {
-        testPlayerData.addToBankroll(200);
+        testPlayerData.addToBankrollValue(200);
         assertEquals(200, testPlayerData.getBankrollValue());
     }
 
     @Test
     void testAddToBankrollMultipleTimes() {
-        testPlayerData.addToBankroll(200);
+        testPlayerData.addToBankrollValue(200);
         assertEquals(200, testPlayerData.getBankrollValue());
-        testPlayerData.addToBankroll(120);
+        testPlayerData.addToBankrollValue(120);
         assertEquals(320, testPlayerData.getBankrollValue());
-        testPlayerData.addToBankroll(10);
+        testPlayerData.addToBankrollValue(10);
         assertEquals(330, testPlayerData.getBankrollValue());
     }
 
     @Test
     void testRemoveFromBankrollOnce() {
-        testPlayerData.addToBankroll(200);
+        testPlayerData.addToBankrollValue(200);
         assertEquals(200, testPlayerData.getBankrollValue());
-        testPlayerData.removeFromBankroll(100);
+        testPlayerData.removeFromBankrollValue(100);
         assertEquals(100, testPlayerData.getBankrollValue());
     }
 
     @Test
     void testRemoveFromBankrollMultipleTimes() {
-        testPlayerData.addToBankroll(200);
+        testPlayerData.addToBankrollValue(200);
         assertEquals(200, testPlayerData.getBankrollValue());
-        testPlayerData.removeFromBankroll(100);
+        testPlayerData.removeFromBankrollValue(100);
         assertEquals(100, testPlayerData.getBankrollValue());
-        testPlayerData.removeFromBankroll(50);
+        testPlayerData.removeFromBankrollValue(50);
         assertEquals(50, testPlayerData.getBankrollValue());
-        testPlayerData.removeFromBankroll(15);
+        testPlayerData.removeFromBankrollValue(15);
         assertEquals(35, testPlayerData.getBankrollValue());
     }
 }

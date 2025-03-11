@@ -29,6 +29,18 @@ public class PlayerData implements Writable {
     }
 
     // MODIFIES: this
+    // EFFECTS: adds chip to bankroll
+    public void addChipToBankroll(Chip c) {
+        // stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes chip to bankroll
+    public void removesChipFromBankroll(Chip c) {
+        // stub
+    }
+
+    // MODIFIES: this
     // EFFECTS: adds 1 to hitCount
     public void addToHitCount() {
         hitCount++;
@@ -54,7 +66,7 @@ public class PlayerData implements Writable {
 
     // MODIFIES: this
     // EFFECTS: adds amount to bankroll
-    public void addToBankroll(int amount) {
+    public void addToBankrollValue(int amount) {
         bankrollValue += amount;
     }
 
@@ -67,7 +79,7 @@ public class PlayerData implements Writable {
 
     // MODIFIES: this
     // EFFECTS: removes amount to bankroll
-    public void removeFromBankroll(int amount) {
+    public void removeFromBankrollValue(int amount) {
         bankrollValue -= amount;
     }
 
@@ -94,6 +106,16 @@ public class PlayerData implements Writable {
     // getter
     public int getBankrollValue() {
         return bankrollValue;
+    }
+
+    // getter
+    public ArrayList<Chip> getBankrollChips() {
+        return bankroll.getChips();
+    }
+
+    // getter
+    public ArrayList<Integer> getBankrollChipValues() {
+        return bankroll.getChipValues();
     }
 
     // getter
@@ -139,6 +161,7 @@ public class PlayerData implements Writable {
         json.put("totalDeposited", totalDeposited);
         json.put("totalWithdrawn", totalWithdrawn);
         json.put("bankroll", bankrollValue);
+        json.put("bankroll chips", getBankrollChipValues());
         // json.put("totalEarnings", totalEarnings);
         return json;
     }

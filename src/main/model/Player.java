@@ -13,8 +13,7 @@ public class Player {
     private int totalHandValue;
     private PlayerData playerData;
 
-    // EFFECTS: constructs a player with given name, bankroll, and chipStacks with
-    // chips appropriate to amount
+    // EFFECTS: constructs a player with given name, bankroll with chips appropriate to amount
     // no hitCount, standCount, or associated statistics
     // empty hand
     // idle stance
@@ -36,7 +35,7 @@ public class Player {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
         playerData.addToTotalDeposited(amount);
-        playerData.addToBankroll(amount);
+        playerData.addToBankrollValue(amount);
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
                 bankroll.addChip(new Chip(possibleValues.get(i)));
@@ -52,7 +51,7 @@ public class Player {
     // else prompts the user to split
     public void manualWithdraw(int amount) {
         playerData.addToTotalWithdrawn(amount);
-        playerData.removeFromBankroll(amount);
+        playerData.removeFromBankrollValue(amount);
        // int originalAmount = amount;
         int bankrollSize = bankroll.getChips().size();
         Collections.reverse(bankroll.getChips());
