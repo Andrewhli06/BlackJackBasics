@@ -149,6 +149,11 @@ public class PlayerData implements Writable {
     }
 
     // setter
+    public void setBankroll(ArrayList<Chip> chips) {
+        bankroll.setChips(chips);
+    }
+
+    // setter
     // public void setTotalEarnings(int amount) {
         // stub
     // }
@@ -161,7 +166,7 @@ public class PlayerData implements Writable {
         json.put("totalDeposited", totalDeposited);
         json.put("totalWithdrawn", totalWithdrawn);
         json.put("bankroll", bankrollValue);
-        json.put("bankroll chips", getBankrollChipValues());
+        json.put("bankroll chips", getBankrollChips());
         // json.put("totalEarnings", totalEarnings);
         return json;
     }
