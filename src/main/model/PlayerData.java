@@ -36,7 +36,7 @@ public class PlayerData implements Writable {
 
     // MODIFIES: this
     // EFFECTS: removes chip to bankroll
-    public void removesChipFromBankroll(Chip c) {
+    public void removeChipFromBankroll(Chip c) {
         // stub
     }
 

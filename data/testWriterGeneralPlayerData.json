@@ -3,5 +3,6 @@
     "standCount": 21,
     "hitCount": 12,
     "totalDeposited": 123,
-    "bankroll": 200
+    "bankroll": 200,
+    "bankroll chips": []
 }

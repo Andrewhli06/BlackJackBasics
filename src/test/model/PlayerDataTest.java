@@ -2,19 +2,94 @@ package model;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.Assert.*;
+
+import java.util.ArrayList;
+
 import org.junit.jupiter.api.BeforeEach;
 
 public class PlayerDataTest {
     private PlayerData testPlayerData;
+    private ArrayList<Chip> testChips;
+    private ArrayList<Integer> testChipValues;
+    private Chip testChip1;
+    private Chip testChip2;
+    private Chip testChip3;
+    private Chip testChip4;
+
 
     @BeforeEach
     void runBefore() {
         testPlayerData = new PlayerData();
+        testChipValues = new ArrayList<>();
+        testChips = new ArrayList<>();
+        testChip1 = new Chip(25);
+        testChip2 = new Chip(1);
+        testChip3 = new Chip(1000);
+        testChip4 = new Chip(5);
         assertEquals(0, testPlayerData.getHitCount());
         assertEquals(0, testPlayerData.getStandCount());
         assertEquals(0, testPlayerData.getTotalDeposited());
         assertEquals(0, testPlayerData.getTotalWithdrawn());
         assertEquals(0, testPlayerData.getBankrollValue());
+        assertTrue(testPlayerData.getBankrollChips().isEmpty());
+    }
+
+    @Test
+    void testAddChipToBankrollOnce() {
+        testChips.add(testChip1);
+        testChipValues.add(testChip1.getValue());
+        testPlayerData.addChipToBankroll(testChip1);
+        assertEquals(testChips, testPlayerData.getBankrollChips());
+        assertEquals(testChipValues, testPlayerData.getBankrollChipValues());
+    }
+
+    @Test
+    void testAddchipToBankrollMultipleTimes() {
+        testChips.add(testChip1);
+        testChips.add(testChip2);
+        testChips.add(testChip3);
+        testChips.add(testChip4);
+        testChipValues.add(testChip1.getValue());
+        testChipValues.add(testChip2.getValue());
+        testChipValues.add(testChip3.getValue());
+        testChipValues.add(testChip4.getValue());
+        testPlayerData.addChipToBankroll(testChip1);
+        testPlayerData.addChipToBankroll(testChip2);
+        testPlayerData.addChipToBankroll(testChip3);
+        testPlayerData.addChipToBankroll(testChip4);
+        assertEquals(testChips, testPlayerData.getBankrollChips());
+        assertEquals(testChipValues, testPlayerData.getBankrollChipValues());
+    }
+
+    @Test
+    void testRemoveChipFromBankrollOnce() {
+        testChips.add(testChip1);
+        testPlayerData.addChipToBankroll(testChip1);
+        assertEquals(testChips, testPlayerData.getBankrollChips());
+
+        testPlayerData.removeChipFromBankroll(testChip1);
+        assertTrue(testPlayerData.getBankrollChips().isEmpty());
+        assertTrue(testPlayerData.getBankrollChipValues().isEmpty());
+    }
+
+    @Test
+    void testRemoveChipFromBankrollMultipleTimes() {
+        testChips.add(testChip2);
+        testChips.add(testChip3);
+        testChips.add(testChip4);
+        testPlayerData.addChipToBankroll(testChip1);
+        testPlayerData.addChipToBankroll(testChip2);
+        testPlayerData.addChipToBankroll(testChip3);
+        testPlayerData.addChipToBankroll(testChip4);
+        testPlayerData.removeChipFromBankroll(testChip1);
+        assertEquals(testChips, testPlayerData.getBankrollChips());
+        testPlayerData.removeChipFromBankroll(testChip2);
+        testChips.remove(testChip2);
+        assertEquals(testChips, testPlayerData.getBankrollChips());
+        testPlayerData.removeChipFromBankroll(testChip3);
+        testChips.remove(testChip3);
+        assertEquals(testChips, testPlayerData.getBankrollChips());
+        
     }
 
     @Test
