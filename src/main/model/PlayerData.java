@@ -31,13 +31,13 @@ public class PlayerData implements Writable {
     // MODIFIES: this
     // EFFECTS: adds chip to bankroll
     public void addChipToBankroll(Chip c) {
-        // stub
+        bankroll.addChip(c);
     }
 
     // MODIFIES: this
     // EFFECTS: removes chip to bankroll
     public void removeChipFromBankroll(Chip c) {
-        // stub
+        bankroll.removeChip(c);
     }
 
     // MODIFIES: this

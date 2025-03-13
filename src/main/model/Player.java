@@ -2,11 +2,9 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 
 public class Player {
     private String name;
-    private Bankroll bankroll;
     private ArrayList<Card> hand;
     private int betSize;
     private ArrayList<String> faceValues;
@@ -20,7 +18,6 @@ public class Player {
     public Player(String name, int amount, PlayerData data) {
         this.name = name;
         playerData = data;
-        bankroll = new Bankroll();
         hand = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
         totalHandValue = 0;
@@ -38,12 +35,13 @@ public class Player {
         playerData.addToBankrollValue(amount);
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
-                bankroll.addChip(new Chip(possibleValues.get(i)));
+                playerData.addChipToBankroll(new Chip(possibleValues.get(i)));
                 amount -= possibleValues.get(i);
             }
         }
     }
 
+    // TODO: change the long .method.method.method thing
     // REQUIRES: amount >= 0
     // MODIFIES: this
     // EFFECTS: removes amount (in chips) from bankroll only if exact amount in
@@ -53,15 +51,15 @@ public class Player {
         playerData.addToTotalWithdrawn(amount);
         playerData.removeFromBankrollValue(amount);
        // int originalAmount = amount;
-        int bankrollSize = bankroll.getChips().size();
-        Collections.reverse(bankroll.getChips());
+        int bankrollSize = playerData.getBankrollChips().size();
+        Collections.reverse(playerData.getBankrollChips());
         for (int i = bankrollSize - 1; i >= 0; i--) {
-            if (amount - bankroll.getChips().get(i).getValue() >= 0) {
-                amount -= bankroll.getChips().get(i).getValue();
-                bankroll.removeChip(bankroll.getChips().get(i));
+            if (amount - playerData.getBankrollChips().get(i).getValue() >= 0) {
+                amount -= playerData.getBankrollChips().get(i).getValue();
+                playerData.removeChipFromBankroll(playerData.getBankrollChips().get(i));
             }
         }
-        Collections.reverse(bankroll.getChips());
+        Collections.reverse(playerData.getBankrollChips());
         // if exact amount does not appear in bankroll...
         // if (amount != 0) {
         //     System.out.println("Sorry! We are unable to split chips at the moment!");
@@ -135,7 +133,7 @@ public class Player {
 
     // getter
     public ArrayList<Integer> getBankroll() {
-        return bankroll.getChipValues();
+        return playerData.getBankrollChipValues();
     }
 
     // getter
