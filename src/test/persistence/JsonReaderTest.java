@@ -3,9 +3,12 @@ package persistence;
 import static org.junit.Assert.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
+import model.Chip;
 import model.PlayerData;
 
 // Source: CPSC 210 JsonSerializationDemo Class
@@ -27,11 +30,13 @@ public class JsonReaderTest {
         JsonReader jr = new JsonReader("./data/testReaderDefaultPlayerData.json");
         try {
             PlayerData data = jr.read();
+            ArrayList<Chip> testParseOutput = new ArrayList<>();
             assertEquals(0, data.getHitCount());
             assertEquals(0, data.getStandCount());
             assertEquals(0, data.getTotalDeposited());
             assertEquals(0, data.getTotalWithdrawn());
             assertEquals(0, data.getBankrollValue());
+            assertEquals(testParseOutput, data.getBankrollChips());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
@@ -44,11 +49,14 @@ public class JsonReaderTest {
         JsonReader jr = new JsonReader("./data/testReaderGeneralPlayerData.json");
         try {
             PlayerData data = jr.read();
+            ArrayList<Chip> testParseOutput = new ArrayList<>();
+            Collections.addAll(testParseOutput, new Chip(1), new Chip(25), new Chip(100));
             assertEquals(11, data.getHitCount());
             assertEquals(12, data.getStandCount());
             assertEquals(13, data.getTotalDeposited());
             assertEquals(14, data.getTotalWithdrawn());
             assertEquals(15, data.getBankrollValue());
+            assertEquals(testParseOutput, data.getBankrollChips());
             // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");

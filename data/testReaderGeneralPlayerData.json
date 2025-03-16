@@ -3,5 +3,16 @@
     "standCount": 12,
     "totalDeposited": 13,
     "totalWithdrawn": 14,
-    "bankroll": 15
+    "bankroll": 15,
+    "bankroll chips": [
+        {
+            "chip": 1
+        }, 
+        {
+            "chip": 25
+        },
+        {
+            "chip": 100
+        }
+    ]
 }

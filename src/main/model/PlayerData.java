@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -166,8 +167,17 @@ public class PlayerData implements Writable {
         json.put("totalDeposited", totalDeposited);
         json.put("totalWithdrawn", totalWithdrawn);
         json.put("bankroll", bankrollValue);
-        json.put("bankroll chips", getBankrollChips());
+        json.put("bankroll chips", addChipsToJSON());
         // json.put("totalEarnings", totalEarnings);
+        return json;
+    }
+
+    private JSONArray addChipsToJSON() {
+        JSONArray json = new JSONArray();
+        for (Chip c: getBankrollChips()) {
+            JSONObject jsonChip = new JSONObject();
+            json.put(jsonChip.put("chip", c.getValue()));
+        }
         return json;
     }
     

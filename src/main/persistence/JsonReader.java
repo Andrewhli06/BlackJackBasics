@@ -4,10 +4,12 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.stream.Stream;
 
 import org.json.*;
 
+import model.Chip;
 import model.PlayerData;
 
 // Represents a reader that reads workroom from JSON data stored in file
@@ -26,7 +28,7 @@ public class JsonReader {
     public PlayerData read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseStatistics(jsonObject);
+        return parsePlayerData(jsonObject);
     }
 
     // EFFECTS: reads source file as string and returns it
@@ -41,20 +43,33 @@ public class JsonReader {
     }
 
     // EFFECTS: parses player data from JSON object and returns it
-    private PlayerData parseStatistics(JSONObject jsonObject) {
+    private PlayerData parsePlayerData(JSONObject jsonObject) {
         PlayerData data = new PlayerData();
-        updateStatistics(data, jsonObject);
+        updatePlayerData(data, jsonObject);
         return data;
     }
 
     // MODIFIES: data
     // EFFECTS: adds all read player data to data
-    private void updateStatistics(PlayerData data, JSONObject jsonObject) {
+    private void updatePlayerData(PlayerData data, JSONObject jsonObject) {
         data.setHitCount(jsonObject.getInt("hitCount"));
         data.setStandCount(jsonObject.getInt("standCount"));
         data.setTotalDeposited(jsonObject.getInt("totalDeposited"));
         data.setTotalWithdrawn(jsonObject.getInt("totalWithdrawn"));
         data.setBankrollValue(jsonObject.getInt("bankroll"));
+        ArrayList<Chip> chips = parseJsonChips(jsonObject.getJSONArray("bankroll chips"));
+        data.setBankroll(chips);
+    }
+
+    // EFFECTS: parses chips from JSONArray and returns it
+    private ArrayList<Chip> parseJsonChips(JSONArray jsonArray) {
+        ArrayList<Chip> chips = new ArrayList<Chip>();
+        for (Object json: jsonArray) {
+            JSONObject nextChip = (JSONObject) json;
+            int value = nextChip.getInt("chip");
+            chips.add(new Chip(value)); 
+        }
+        return chips;
     }
 }
 
