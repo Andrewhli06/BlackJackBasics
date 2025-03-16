@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 import org.json.*;
 
 import model.Chip;
+import model.GameData;
 import model.PlayerData;
 
 // Represents a reader that reads workroom from JSON data stored in file
@@ -23,9 +24,23 @@ public class JsonReader {
         this.source = source;
     }
 
+    // EFFECTS: reads game data from file and returns it;
+    // throws IOException if an error occurs reading data from file
+    public GameData readGameData() throws IOException {
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseGameData(jsonObject);
+    }
+
+    // EFFECTS: parses game data from JSON object and returns it
+    private GameData parseGameData(JSONObject jsonObject) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'parseGameData'");
+    }
+
     // EFFECTS: reads player data from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public PlayerData read() throws IOException {
+    public PlayerData readPlayerData() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parsePlayerData(jsonObject);
@@ -64,12 +79,11 @@ public class JsonReader {
     // EFFECTS: parses chips from JSONArray and returns it
     private ArrayList<Chip> parseJsonChips(JSONArray jsonArray) {
         ArrayList<Chip> chips = new ArrayList<Chip>();
-        for (Object json: jsonArray) {
+        for (Object json : jsonArray) {
             JSONObject nextChip = (JSONObject) json;
             int value = nextChip.getInt("chip");
-            chips.add(new Chip(value)); 
+            chips.add(new Chip(value));
         }
         return chips;
     }
 }
-

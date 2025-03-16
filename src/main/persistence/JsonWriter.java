@@ -28,7 +28,7 @@ public class JsonWriter {
 
     // MODIFIES: this
     // EFFECTS: writes JSON representation of player data to file
-    public void write(PlayerData d) {
+    public void write(Writable d) {
         JSONObject json = d.toJson();
         saveToFile(json.toString(TAB));
     }

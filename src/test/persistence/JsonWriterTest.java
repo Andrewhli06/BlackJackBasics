@@ -32,7 +32,7 @@ public class JsonWriterTest {
             jw.close();
 
             JsonReader jr = new JsonReader("./data/testWriterDefaultPlayerData.json");
-            data = jr.read();
+            data = jr.readPlayerData();
             assertEquals(0, data.getHitCount());
             assertEquals(0, data.getStandCount());
             assertEquals(0, data.getTotalDeposited());
@@ -60,7 +60,7 @@ public class JsonWriterTest {
             jw.close();
 
             JsonReader jr = new JsonReader("./data/testWriterGeneralPlayerData.json");
-            data = jr.read();
+            data = jr.readPlayerData();
             assertEquals(12, data.getHitCount());
             assertEquals(21, data.getStandCount());
             assertEquals(123, data.getTotalDeposited());

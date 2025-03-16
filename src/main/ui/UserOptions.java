@@ -17,15 +17,25 @@ public class UserOptions {
     private GameData gameData;
     private String playerName;
     private int playerBalance;
-    private static final String JSON_STORE = "./data/playerData.json";
-    private JsonReader jsonReader;
-    private JsonWriter jsonWriter;
+    private static final String JSON_STORE_PLAYER = "./data/playerData.json";
+    private static final String JSON_STORE_GAME = "./data/gameData.json";
+    private JsonReader playerDataReader;
+    private JsonWriter playerDataWriter;
+    private JsonReader gameDataReader;
+    private JsonWriter gameDataWriter;
 
     public UserOptions() {
         System.out.println("Welcome to BlackJack Basics!");
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
+        initJson();
         runOptions();
+    }
+
+    // EFFECTS: initializes json components
+    private void initJson() {
+        playerDataWriter = new JsonWriter(JSON_STORE_PLAYER);
+        playerDataReader = new JsonReader(JSON_STORE_PLAYER);
+        gameDataWriter = new JsonWriter(JSON_STORE_GAME);
+        gameDataReader = new JsonReader(JSON_STORE_GAME);
     }
 
     private void runOptions() {
@@ -104,15 +114,19 @@ public class UserOptions {
     // EFFECTS: takes user to pregame menu
     private void playBlackJack() {
         new BlackJackApp(playerData, gameData, playerName, playerBalance);
+        // TODO: this line below should be useless
         playerBalance = 0;
     }
 
     // EFFECTS: saves player data
     private void save() {
         try {
-            jsonWriter.open();
-            jsonWriter.write(playerData);
-            jsonWriter.close();
+            playerDataWriter.open();
+            playerDataWriter.write(playerData);
+            playerDataWriter.close();
+            gameDataWriter.open();
+            gameDataWriter.write(gameData);
+            gameDataWriter.close();
             System.out.println("Successfully saved!");
         } catch (FileNotFoundException e) {
             System.out.println("An error occured when trying to save...");
@@ -123,7 +137,8 @@ public class UserOptions {
     // EFFECTS: loads player data
     private void load() {
         try {
-            playerData = jsonReader.read();
+            playerData = playerDataReader.readPlayerData();
+            gameData = gameDataReader.readGameData();
             System.out.println("Successfully loaded!");
         } catch (IOException e) {
             System.out.println("An error occured when trying to load...");

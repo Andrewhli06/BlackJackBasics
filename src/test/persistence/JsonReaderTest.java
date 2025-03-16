@@ -18,7 +18,7 @@ public class JsonReaderTest {
     void testReaderInvalidFile() {
         JsonReader jr = new JsonReader("./data/randomIllegalFile.json");
         try {
-            PlayerData data = jr.read();
+            PlayerData data = jr.readPlayerData();
             fail("Should have thrown IOException");
         } catch (IOException e) {
             // test passes
@@ -29,7 +29,7 @@ public class JsonReaderTest {
     void readDefaultPlayerData() {
         JsonReader jr = new JsonReader("./data/testReaderDefaultPlayerData.json");
         try {
-            PlayerData data = jr.read();
+            PlayerData data = jr.readPlayerData();
             ArrayList<Chip> testParseOutput = new ArrayList<>();
             assertEquals(0, data.getHitCount());
             assertEquals(0, data.getStandCount());
@@ -48,7 +48,7 @@ public class JsonReaderTest {
     void readGeneralPlayerData() {
         JsonReader jr = new JsonReader("./data/testReaderGeneralPlayerData.json");
         try {
-            PlayerData data = jr.read();
+            PlayerData data = jr.readPlayerData();
             ArrayList<Chip> testParseOutput = new ArrayList<>();
             Collections.addAll(testParseOutput, new Chip(1), new Chip(25), new Chip(100));
             assertEquals(11, data.getHitCount());
