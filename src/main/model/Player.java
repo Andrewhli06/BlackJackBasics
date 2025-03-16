@@ -10,12 +10,13 @@ public class Player {
     private ArrayList<String> faceValues;
     private int totalHandValue;
     private PlayerData playerData;
+    private GameData gameData;
 
     // EFFECTS: constructs a player with given name, bankroll with chips appropriate to amount
     // no hitCount, standCount, or associated statistics
     // empty hand
     // idle stance
-    public Player(String name, int amount, PlayerData data) {
+    public Player(String name, int amount, PlayerData data, GameData gameData) {
         this.name = name;
         playerData = data;
         hand = new ArrayList<Card>();

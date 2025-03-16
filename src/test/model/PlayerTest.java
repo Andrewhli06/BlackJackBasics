@@ -14,11 +14,13 @@ class PlayerTest {
     private PlayerData testPlayerData;
     private ArrayList<Integer> testGetBankrollOutput;
     private HashMap<String, Integer> testGetChipStacksOutput;
+    private GameData testGameData;
 
     @BeforeEach
     void runBefore() {
         testPlayerData = new PlayerData();
-        testPlayer = new Player("andrew", 467, testPlayerData);
+        testGameData = new GameData();
+        testPlayer = new Player("andrew", 467, testPlayerData, testGameData);
         testGetBankrollOutput = new ArrayList<>();
         Collections.addAll(testGetBankrollOutput, 100, 100, 100, 100, 25, 25, 5, 5, 5, 1, 1);
         testGetChipStacksOutput = new HashMap<>();

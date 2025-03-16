@@ -8,9 +8,10 @@ public class Dealer {
     private ArrayList<Card> combinedShoe;
     private Player player;
     private ArrayList<String> faceValues;
+    private GameData gameData;
 
     // EFFECTS: constructs a dealer with given shoe, and no current hand
-    public Dealer(Shoe s, Player p) {
+    public Dealer(Shoe s, Player p, GameData gameData) {
         hand = new ArrayList<Card>();
         combinedShoe = new ArrayList<Card>();
         faceValues = new ArrayList<String>();

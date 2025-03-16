@@ -3,6 +3,7 @@ package ui;
 import java.util.Scanner;
 
 import model.Dealer;
+import model.GameData;
 import model.Player;
 import model.Shoe;
 
@@ -15,11 +16,12 @@ public class BlackJackGame {
     private static int MINIMUM_SHOE_SIZE;
     private Player player;
     private boolean isPlaying;
+    private GameData gameData;
     private static int DEALER_MAX;
     private static int PLAYER_MAX;
 
     // EFFECTS: runs blackjack game
-    public BlackJackGame(Player p) {
+    public BlackJackGame(Player p, GameData gameData) {
         player = p;
         runBlackJack();
     }
@@ -54,7 +56,7 @@ public class BlackJackGame {
     // EFFECTS: starts the game for the user and allows user to play blackjack
     @SuppressWarnings("methodlength")
     private void playGame() {
-        gameDealer = new Dealer(dealerShoe, player);
+        gameDealer = new Dealer(dealerShoe, player, gameData);
         System.out.println("Let's Play BlackJack!");
 
         // TODO: make the following steps into a "start game" method

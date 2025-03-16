@@ -13,13 +13,15 @@ public class DealerTest {
     private Shoe testShoe;
     private Player testPlayer;
     private PlayerData testPlayerData;
+    private GameData testGameData;
 
     @BeforeEach
     void runBefore() {
         testShoe = new Shoe(4);
         testPlayerData = new PlayerData();
-        testPlayer = new Player("alonso", 25, testPlayerData);
-        testDealer = new Dealer(testShoe, testPlayer);
+        testGameData = new GameData();
+        testPlayer = new Player("alonso", 25, testPlayerData, testGameData);
+        testDealer = new Dealer(testShoe, testPlayer, testGameData);
     }
 
     @Test

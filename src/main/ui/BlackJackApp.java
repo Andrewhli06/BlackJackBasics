@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 
+import model.GameData;
 import model.Player;
 import model.PlayerData;
 
@@ -10,10 +11,11 @@ import model.PlayerData;
 public class BlackJackApp {
     private Scanner input;
     private Player player;
+    private GameData gameData;
     
 
-    public BlackJackApp(PlayerData data, String userName, int startingBalance) {
-        init(data, userName, startingBalance);
+    public BlackJackApp(PlayerData data, GameData gameData, String userName, int startingBalance) {
+        init(data, gameData, userName, startingBalance);
         runBlackJackApp();
     }
 
@@ -129,13 +131,13 @@ public class BlackJackApp {
 
     // EFFECTS: allows user to play the blackjack game
     private void playBlackJack() {
-        new BlackJackGame(player);
+        new BlackJackGame(player, gameData);
     }
 
     // MODIFIES: this
     // EFFECTS: initializes player
-    private void init(PlayerData data, String userName, Integer startingBalance) {
-        player = new Player(userName, startingBalance, data);
+    private void init(PlayerData data, GameData gameData, String userName, Integer startingBalance) {
+        player = new Player(userName, startingBalance, data, gameData);
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }

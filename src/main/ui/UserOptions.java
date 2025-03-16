@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import model.PlayerData;
+import model.GameData;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -13,6 +14,7 @@ import persistence.JsonWriter;
 public class UserOptions {
     private Scanner input;
     private PlayerData playerData;
+    private GameData gameData;
     private String playerName;
     private int playerBalance;
     private static final String JSON_STORE = "./data/playerData.json";
@@ -101,7 +103,7 @@ public class UserOptions {
 
     // EFFECTS: takes user to pregame menu
     private void playBlackJack() {
-        new BlackJackApp(playerData, playerName, playerBalance);
+        new BlackJackApp(playerData, gameData, playerName, playerBalance);
         playerBalance = 0;
     }
 
@@ -134,6 +136,7 @@ public class UserOptions {
         playerName = "user";
         playerBalance = 0;
         playerData = new PlayerData();
+        gameData = new GameData();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
     }
