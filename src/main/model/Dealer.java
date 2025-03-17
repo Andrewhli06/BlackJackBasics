@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class Dealer {
     private int totalHandValue;
-    private ArrayList<Card> hand;
     private ArrayList<Card> combinedShoe;
     private Player player;
     private ArrayList<String> faceValues;
@@ -13,7 +12,6 @@ public class Dealer {
     // EFFECTS: constructs a dealer with given shoe, and no current hand
     public Dealer(Shoe s, Player p, GameData gameData) {
         this.gameData = gameData;
-        hand = this.gameData.getDealerHand();
         combinedShoe = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
         combineShoe(s);
@@ -29,7 +27,7 @@ public class Dealer {
 
     // EFFECTS: deals next card in shoe to self
     public void dealToSelf() {
-        hand.add(combinedShoe.get(combinedShoe.size() - 1));
+        gameData.addCardToDealerHand(combinedShoe.get(combinedShoe.size() - 1));
         combinedShoe.remove(combinedShoe.size() - 1);
     }
 
@@ -51,6 +49,7 @@ public class Dealer {
     // MODIFIES: this
     // EFFECTS: sums up total hand value
     public int getTotalHandBlackJackValue() {
+        ArrayList<Card> hand = gameData.getDealerHand();
         if (!hand.isEmpty()) {
             totalHandValue = 0;
             for (Card c : hand) {
@@ -70,6 +69,7 @@ public class Dealer {
     // getter
     // EFFECTS: converts hand to face values of cards for user purposes
     public ArrayList<String> getHandFaceValues() {
+        ArrayList<Card> hand = gameData.getDealerHand();
         if (!hand.isEmpty()) {
             faceValues = new ArrayList<String>();
             for (Card c: hand) {

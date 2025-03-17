@@ -5,7 +5,6 @@ import java.util.Collections;
 
 public class Player {
     private String name;
-    private ArrayList<Card> hand;
     private int betSize;
     private ArrayList<String> faceValues;
     private int totalHandValue;
@@ -20,7 +19,6 @@ public class Player {
         this.name = name;
         playerData = data;
         this.gameData = gameData;
-        hand = this.gameData.getPlayerHand();
         faceValues = new ArrayList<String>();
         totalHandValue = 0;
         betSize = 0;
@@ -89,6 +87,7 @@ public class Player {
     // getter
     // EFFECTS: converts hand to face values of cards for user purposes
     public ArrayList<String> getHandFaceValues() {
+        ArrayList<Card> hand = gameData.getPlayerHand();
         if (!hand.isEmpty()) {
             faceValues = new ArrayList<String>();
             for (Card c: hand) {
@@ -104,6 +103,7 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: sums up total hand value
     public int getTotalHandValue() {
+        ArrayList<Card> hand = gameData.getPlayerHand();
         if (!hand.isEmpty()) {
             totalHandValue = 0;
             for (Card c : hand) {
