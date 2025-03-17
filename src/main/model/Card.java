@@ -23,7 +23,7 @@ public class Card {
     public int getBlackJackValue() {
         if (faceCards.contains(faceValue)) {
             return 10;
-        } else if (faceValue.equals("A")) { // still need to implement choice for 1 or 11
+        } else if (faceValue.equals("A")) { // TODO: still need to implement choice for 1 or 11
             return 11;
         } else {
             return Integer.parseInt(faceValue);
@@ -38,5 +38,36 @@ public class Card {
     // getter
     public String getSuit() {
         return suit;
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((suit == null) ? 0 : suit.hashCode());
+        result = prime * result + ((faceValue == null) ? 0 : faceValue.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Card other = (Card) obj;
+        if (suit == null) {
+            if (other.suit != null)
+                return false;
+        } else if (!suit.equals(other.suit))
+            return false;
+        if (faceValue == null) {
+            if (other.faceValue != null)
+                return false;
+        } else if (!faceValue.equals(other.faceValue))
+            return false;
+        return true;
     }
 }

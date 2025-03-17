@@ -8,7 +8,9 @@ import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
+import model.Card;
 import model.Chip;
+import model.GameData;
 import model.PlayerData;
 
 // Source: CPSC 210 JsonSerializationDemo Class
@@ -26,7 +28,7 @@ public class JsonReaderTest {
     }
 
     @Test
-    void readDefaultPlayerData() {
+    void testReaderDefaultPlayerData() {
         JsonReader jr = new JsonReader("./data/testReaderDefaultPlayerData.json");
         try {
             PlayerData data = jr.readPlayerData();
@@ -38,7 +40,7 @@ public class JsonReaderTest {
             assertEquals(0, data.getTotalWithdrawn());
             assertEquals(0, data.getBankrollValue());
             assertEquals(testParseOutput, data.getBankrollChips());
-            // assertEquals(0, stats.getTotalEarnings());
+            // assertEquals(0, data.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
         }
@@ -46,7 +48,7 @@ public class JsonReaderTest {
     }
 
     @Test
-    void readGeneralPlayerData() {
+    void testReaderGeneralPlayerData() {
         JsonReader jr = new JsonReader("./data/testReaderGeneralPlayerData.json");
         try {
             PlayerData data = jr.readPlayerData();
@@ -59,10 +61,42 @@ public class JsonReaderTest {
             assertEquals(14, data.getTotalWithdrawn());
             assertEquals(15, data.getBankrollValue());
             assertEquals(testParseOutput, data.getBankrollChips());
-            // assertEquals(0, stats.getTotalEarnings());
         } catch (IOException e) {
             fail("Exception should not be thrown");
         }
 
+    }
+
+    @Test
+    void testReaderDefaultGameData() {
+        JsonReader jr = new JsonReader("./data/testReaderDefaultGameData.json");
+        try {
+            GameData data = jr.readGameData();
+            ArrayList<Card> testParseOutput = new ArrayList<>();
+            assertEquals(testParseOutput, data.getDealerHand());
+            assertEquals(testParseOutput, data.getDealerHand());
+        } catch (IOException e) {
+            fail("Exception should not be thrown");
+        }
+    }
+
+    @Test
+    void testReaderGeneralGameData() {
+        JsonReader jr = new JsonReader("./data/testReaderGeneralGameData.json");
+        try {
+            GameData data = jr.readGameData();
+            Card testCard1 = new Card("Hearts", "A");
+            Card testCard2 = new Card("Diamonds", "K");
+            Card testCard3 = new Card("Clubs", "3");
+            Card testCard4 = new Card("Spades", "2");
+            ArrayList<Card> testDealerParse = new ArrayList<>();
+            ArrayList<Card> testPlayerParse = new ArrayList<>();
+            Collections.addAll(testDealerParse, testCard1, testCard2);
+            Collections.addAll(testPlayerParse, testCard3, testCard4);
+            assertTrue(testDealerParse.equals(data.getDealerHand()));
+            assertEquals(testPlayerParse, data.getPlayerHand());
+        } catch (IOException e) {
+            fail("Exception should not be thrown");
+        }
     }
 }

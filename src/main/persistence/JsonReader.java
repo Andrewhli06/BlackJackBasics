@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+import model.Card;
 import model.Chip;
 import model.GameData;
 import model.PlayerData;
@@ -30,12 +31,6 @@ public class JsonReader {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseGameData(jsonObject);
-    }
-
-    // EFFECTS: parses game data from JSON object and returns it
-    private GameData parseGameData(JSONObject jsonObject) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'parseGameData'");
     }
 
     // EFFECTS: reads player data from file and returns it;
@@ -64,6 +59,34 @@ public class JsonReader {
         return data;
     }
 
+    // EFFECTS: parses game data from JSON object and returns it
+    private GameData parseGameData(JSONObject jsonObject) {
+        GameData data = new GameData();
+        updateGameData(data, jsonObject);
+        return data;
+    }
+
+    // MODIFIES: data
+    // EFFECTS: adds all read game data to data
+    private void updateGameData(GameData data, JSONObject jsonObject) {
+        ArrayList<Card> dealerHand = parseJsonCards(jsonObject.getJSONArray("dealer's hand"));
+        ArrayList<Card> playerHand = parseJsonCards(jsonObject.getJSONArray("player's hand"));
+        data.setDealerHand(dealerHand);
+        data.setPlayerHand(playerHand);
+    }
+
+    // EFFECTS: parses cards from JSONArray and returns it as an array of cards
+    private ArrayList<Card> parseJsonCards(JSONArray jsonArray) {
+        ArrayList<Card> hand = new ArrayList<Card>();
+        for (Object json: jsonArray) {
+            JSONObject nextCard = (JSONObject) json;
+            String suit = nextCard.getString("suit");
+            String faceValue = nextCard.getString("face value");
+            hand.add(new Card(suit, faceValue));
+        }
+        return hand;
+    }
+
     // MODIFIES: data
     // EFFECTS: adds all read player data to data
     private void updatePlayerData(PlayerData data, JSONObject jsonObject) {
@@ -77,7 +100,7 @@ public class JsonReader {
         data.setBankroll(chips);
     }
 
-    // EFFECTS: parses chips from JSONArray and returns it
+    // EFFECTS: parses chips from JSONArray and returns it as an array of chips
     private ArrayList<Chip> parseJsonChips(JSONArray jsonArray) {
         ArrayList<Chip> chips = new ArrayList<Chip>();
         for (Object json : jsonArray) {

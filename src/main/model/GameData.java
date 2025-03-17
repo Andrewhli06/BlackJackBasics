@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -65,8 +66,20 @@ public class GameData implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        // add stuff to json object
+        json.put("dealer's hand", addCardsToJson(dealerHand));
+        json.put("player's hand", addCardsToJson(playerHand));
         return json;
+    }
+
+    private JSONArray addCardsToJson(ArrayList<Card> cards) {
+        JSONArray jsonArray = new JSONArray();
+        for (Card c: cards) {
+            JSONObject jsonCard = new JSONObject();
+            jsonCard.put("suit", c.getSuit());
+            jsonCard.put("face value", c.getFaceValue());
+            jsonArray.put(jsonCard);
+        }
+        return jsonArray;
     }
 
 }

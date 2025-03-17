@@ -1,0 +1,14 @@
+{
+    "dealer's hand": [
+        {"suit": "Hearts",
+        "face value": "A"},
+        {"suit": "Diamonds",
+        "face value": "K"}
+    ],
+    "player's hand": [
+        {"suit": "Clubs",
+        "face value": "3"},
+        {"suit": "Spades",
+        "face value": "2"}
+    ]
+}
