@@ -118,7 +118,7 @@ public class UserOptions {
         playerBalance = 0;
     }
 
-    // EFFECTS: saves player data
+    // EFFECTS: saves data
     private void save() {
         try {
             playerDataWriter.open();
@@ -134,7 +134,7 @@ public class UserOptions {
     }
 
     // MODIFIES: this
-    // EFFECTS: loads player data
+    // EFFECTS: loads data
     private void load() {
         try {
             playerData = playerDataReader.readPlayerData();

@@ -16,6 +16,30 @@ public class GameData implements Writable {
         dealerHand = new ArrayList<Card>();
     }
 
+    public void addCardToPlayerHand(Card c) {
+        // stub
+    }
+
+    public void addCardToDealerHand(Card c) {
+        // stub
+    }
+
+    public void setPlayerHand(ArrayList<Card> hand) {
+        // stub
+    }
+
+    public void setDealerHand(ArrayList<Card> hand) {
+        // stub
+    }
+
+    public void resetPlayerHand() {
+        // stub
+    }
+
+    public void resetDealerHand() {
+        // stub
+    }
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
