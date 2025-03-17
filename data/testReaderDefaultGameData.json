@@ -1,4 +1,214 @@
 {
     "dealer's hand": [],
-    "player's hand": []
+    "player's hand": [],
+    "cards in shoe": [
+        {
+            "suit": "Spades",
+            "face value": "A"
+        },
+        {
+            "suit": "Spades",
+            "face value": "2"
+        },
+        {
+            "suit": "Spades",
+            "face value": "3"
+        },
+        {
+            "suit": "Spades",
+            "face value": "4"
+        },
+        {
+            "suit": "Spades",
+            "face value": "5"
+        },
+        {
+            "suit": "Spades",
+            "face value": "6"
+        },
+        {
+            "suit": "Spades",
+            "face value": "7"
+        },
+        {
+            "suit": "Spades",
+            "face value": "8"
+        },
+        {
+            "suit": "Spades",
+            "face value": "9"
+        },
+        {
+            "suit": "Spades",
+            "face value": "10"
+        },
+        {
+            "suit": "Spades",
+            "face value": "J"
+        },
+        {
+            "suit": "Spades",
+            "face value": "Q"
+        },
+        {
+            "suit": "Spades",
+            "face value": "K"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "A"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "2"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "3"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "4"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "5"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "6"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "7"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "8"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "9"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "10"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "J"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "Q"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "K"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "A"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "2"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "3"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "4"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "5"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "6"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "7"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "8"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "9"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "10"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "J"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "Q"
+        },
+        {
+            "suit": "Hearts",
+            "face value": "K"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "A"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "2"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "3"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "4"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "5"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "6"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "7"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "8"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "9"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "10"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "J"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "Q"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "K"
+        }
+    ]
 }

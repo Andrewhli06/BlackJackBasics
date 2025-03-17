@@ -71,8 +71,10 @@ public class JsonReader {
     private void updateGameData(GameData data, JSONObject jsonObject) {
         ArrayList<Card> dealerHand = parseJsonCards(jsonObject.getJSONArray("dealer's hand"));
         ArrayList<Card> playerHand = parseJsonCards(jsonObject.getJSONArray("player's hand"));
+        ArrayList<Card> currentCards = parseJsonCards(jsonObject.getJSONArray("cards in shoe"));
         data.setDealerHand(dealerHand);
         data.setPlayerHand(playerHand);
+        data.setCombinedShoe(currentCards);
     }
 
     // EFFECTS: parses cards from JSONArray and returns it as an array of cards

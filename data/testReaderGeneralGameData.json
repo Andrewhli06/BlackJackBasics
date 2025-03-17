@@ -10,5 +10,15 @@
         "face value": "3"},
         {"suit": "Spades",
         "face value": "2"}
+    ],
+    "cards in shoe": [
+        {"suit": "Hearts",
+        "face value": "A"},
+        {"suit": "Diamonds",
+        "face value": "K"},
+        {"suit": "Clubs",
+        "face value": "3"},
+        {"suit": "Spades",
+        "face value": "2"}
     ]
 }

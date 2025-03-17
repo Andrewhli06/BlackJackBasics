@@ -10,13 +10,16 @@ import persistence.Writable;
 public class GameData implements Writable {
     private ArrayList<Card> playerHand;
     private ArrayList<Card> dealerHand;
+    private Shoe shoe;
+    private ArrayList<Card> combinedShoe;
+    private static final int DEFAULT_SHOE_DECKS = 1;
 
     // EFFECTS: creates empty game data
     public GameData() {
-        // stub: something to do with shoe cards, dealer hand, player hand, as well as
-        // dealer object information
         playerHand = new ArrayList<Card>();
         dealerHand = new ArrayList<Card>();
+        shoe = new Shoe(DEFAULT_SHOE_DECKS);
+        combineShoe(shoe);
     }
 
     // MODIFIES: this
@@ -43,6 +46,20 @@ public class GameData implements Writable {
         dealerHand = new ArrayList<Card>();
     }
 
+    // MODIFIES: this
+    // EFFECTS: combines all the decks in the shoe
+    public void combineShoe(Shoe s) {
+        combinedShoe = new ArrayList<Card>();
+        for (Deck d : s.getDecks()) {
+            combinedShoe.addAll(d.getCards());
+        }
+    }
+
+    // getter
+    public ArrayList<Card> getCombinedShoe() {
+        return combinedShoe;
+    }
+
     // getter
     public ArrayList<Card> getPlayerHand() {
         return playerHand;
@@ -63,17 +80,29 @@ public class GameData implements Writable {
         dealerHand = hand;
     }
 
+    // setter
+    public void setShoe(Shoe shoe) {
+        this.shoe = shoe;
+        combineShoe(this.shoe);
+    }
+
+    // setter
+    public void setCombinedShoe(ArrayList<Card> cards) {
+        combinedShoe = cards;
+    }
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("dealer's hand", addCardsToJson(dealerHand));
         json.put("player's hand", addCardsToJson(playerHand));
+        json.put("cards in shoe", addCardsToJson(combinedShoe));
         return json;
     }
 
     private JSONArray addCardsToJson(ArrayList<Card> cards) {
         JSONArray jsonArray = new JSONArray();
-        for (Card c: cards) {
+        for (Card c : cards) {
             JSONObject jsonCard = new JSONObject();
             jsonCard.put("suit", c.getSuit());
             jsonCard.put("face value", c.getFaceValue());

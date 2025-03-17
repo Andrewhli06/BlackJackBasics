@@ -9,6 +9,24 @@
             "face value": "A"
         }
     ],
+    "cards in shoe": [
+        {
+            "suit": "Hearts",
+            "face value": "Q"
+        },
+        {
+            "suit": "Spades",
+            "face value": "A"
+        },
+        {
+            "suit": "Clubs",
+            "face value": "3"
+        },
+        {
+            "suit": "Diamonds",
+            "face value": "J"
+        }
+    ],
     "player's hand": [
         {
             "suit": "Clubs",

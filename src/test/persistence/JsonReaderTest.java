@@ -91,10 +91,13 @@ public class JsonReaderTest {
             Card testCard4 = new Card("Spades", "2");
             ArrayList<Card> testDealerParse = new ArrayList<>();
             ArrayList<Card> testPlayerParse = new ArrayList<>();
+            ArrayList<Card> testCurrentCards = new ArrayList<>();
             Collections.addAll(testDealerParse, testCard1, testCard2);
             Collections.addAll(testPlayerParse, testCard3, testCard4);
+            Collections.addAll(testCurrentCards, testCard1, testCard2, testCard3, testCard4);
             assertTrue(testDealerParse.equals(data.getDealerHand()));
             assertEquals(testPlayerParse, data.getPlayerHand());
+            assertEquals(testCurrentCards, data.getCombinedShoe());
         } catch (IOException e) {
             fail("Exception should not be thrown");
         }

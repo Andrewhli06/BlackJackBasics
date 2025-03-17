@@ -101,15 +101,18 @@ public class JsonWriterTest {
         try {
             ArrayList<Card> testDealerHand = new ArrayList<>();
             ArrayList<Card> testPlayerHand = new ArrayList<>();
+            ArrayList<Card> testCurrentCards = new ArrayList<>();
             Card testCard1 = new Card("Hearts", "Q");
             Card testCard2 = new Card("Spades", "A");
             Card testCard3 = new Card("Clubs", "3");
             Card testCard4 = new Card("Diamonds", "J");
             Collections.addAll(testDealerHand, testCard1, testCard2);
             Collections.addAll(testPlayerHand, testCard3, testCard4, testCard2);
+            Collections.addAll(testCurrentCards, testCard1, testCard2, testCard3, testCard4);
             GameData data = new GameData();
             data.setDealerHand(testDealerHand);
             data.setPlayerHand(testPlayerHand);
+            data.setCombinedShoe(testCurrentCards);
     
             JsonWriter jw = new JsonWriter("./data/testWriterGeneralGameData.json");
             jw.open();
@@ -120,6 +123,7 @@ public class JsonWriterTest {
             data = jr.readGameData();
             assertTrue(testDealerHand.equals(data.getDealerHand()));
             assertTrue(testPlayerHand.equals(data.getPlayerHand()));
+            assertTrue(testCurrentCards.equals(data.getCombinedShoe()));
         } catch (IOException e) {
             fail("Exception should not be thrown");
         }

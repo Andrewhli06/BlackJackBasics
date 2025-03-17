@@ -12,9 +12,9 @@ public class Dealer {
     // EFFECTS: constructs a dealer with given shoe, and no current hand
     public Dealer(Shoe s, Player p, GameData gameData) {
         data = gameData;
-        combinedShoe = new ArrayList<Card>();
+        gameData.setShoe(s);
+        combinedShoe = gameData.getCombinedShoe();
         faceValues = new ArrayList<String>();
-        combineShoe(s);
         totalHandValue = 0;
         player = p;
     }
@@ -29,14 +29,6 @@ public class Dealer {
     public void dealToSelf() {
         data.addCardToDealerHand(combinedShoe.get(combinedShoe.size() - 1));
         combinedShoe.remove(combinedShoe.size() - 1);
-    }
-
-    // MODIFIES: this
-    // EFFECTS: combines all the decks in the shoe
-    public void combineShoe(Shoe s) {
-        for (Deck d : s.getDecks()) {
-            combinedShoe.addAll(d.getCards());
-        }
     }
 
     // MODIFIES: this
