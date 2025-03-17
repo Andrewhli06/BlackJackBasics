@@ -4,5 +4,6 @@
     "hitCount": 0,
     "totalDeposited": 0,
     "bankroll": 0,
-    "bankroll chips": []
+    "bankroll chips": [],
+    "name": "user"
 }

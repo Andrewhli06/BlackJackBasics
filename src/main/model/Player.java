@@ -19,7 +19,8 @@ public class Player {
     public Player(String name, int amount, PlayerData data, GameData gameData) {
         this.name = name;
         playerData = data;
-        hand = new ArrayList<Card>();
+        this.gameData = gameData;
+        hand = this.gameData.getPlayerHand();
         faceValues = new ArrayList<String>();
         totalHandValue = 0;
         betSize = 0;
@@ -117,13 +118,13 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: adds a card to player's hand
     public void addCardToHand(Card c) {
-        hand.add(c);
+        gameData.addCardToPlayerHand(c);
     }
 
     // MODIFIES: this
     // EFFECTS: resets player hand for next round
     public void resetHand() {
-        hand = new ArrayList<Card>();
+        gameData.resetPlayerHand();
     }
 
     // REQUIRES: amount <= bankrollTotal
@@ -144,7 +145,7 @@ public class Player {
 
     // getter
     public ArrayList<Card> getHand() {
-        return hand;
+        return gameData.getPlayerHand();
     }
 
     // getter

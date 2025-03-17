@@ -9,6 +9,7 @@ import persistence.Writable;
 
 // TODO: allow user to save more data: bankroll (chips), name, etc.
 public class PlayerData implements Writable {
+    private String name;
     private int hitCount;
     private int standCount;
     private int totalDeposited;
@@ -20,6 +21,7 @@ public class PlayerData implements Writable {
 
     // EFFECTS: creates empty player data
     public PlayerData() {
+        name = "user";
         hitCount = 0;
         standCount = 0;
         totalDeposited = 0;
@@ -120,6 +122,11 @@ public class PlayerData implements Writable {
     }
 
     // getter
+    public String getName() {
+        return name;
+    }
+
+    // getter
     // public int getTotalEarnings() {
         // return 0;
     // }
@@ -155,6 +162,11 @@ public class PlayerData implements Writable {
     }
 
     // setter
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    // setter
     // public void setTotalEarnings(int amount) {
         // stub
     // }
@@ -162,6 +174,7 @@ public class PlayerData implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        json.put("name", name);
         json.put("hitCount", hitCount);
         json.put("standCount", standCount);
         json.put("totalDeposited", totalDeposited);

@@ -67,6 +67,7 @@ public class JsonReader {
     // MODIFIES: data
     // EFFECTS: adds all read player data to data
     private void updatePlayerData(PlayerData data, JSONObject jsonObject) {
+        data.setName(jsonObject.getString("name"));
         data.setHitCount(jsonObject.getInt("hitCount"));
         data.setStandCount(jsonObject.getInt("standCount"));
         data.setTotalDeposited(jsonObject.getInt("totalDeposited"));

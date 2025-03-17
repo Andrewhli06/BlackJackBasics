@@ -54,6 +54,7 @@ public class JsonWriterTest {
             data.setTotalDeposited(123);
             data.setTotalWithdrawn(321);
             data.setBankrollValue(testBankroll);
+            data.setName("alonso");
             JsonWriter jw = new JsonWriter("./data/testWriterGeneralPlayerData.json");
             jw.open();
             jw.write(data);

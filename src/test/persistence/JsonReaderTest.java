@@ -31,6 +31,7 @@ public class JsonReaderTest {
         try {
             PlayerData data = jr.readPlayerData();
             ArrayList<Chip> testParseOutput = new ArrayList<>();
+            assertEquals("user", data.getName());
             assertEquals(0, data.getHitCount());
             assertEquals(0, data.getStandCount());
             assertEquals(0, data.getTotalDeposited());
@@ -51,6 +52,7 @@ public class JsonReaderTest {
             PlayerData data = jr.readPlayerData();
             ArrayList<Chip> testParseOutput = new ArrayList<>();
             Collections.addAll(testParseOutput, new Chip(1), new Chip(25), new Chip(100));
+            assertEquals("alonso", data.getName());
             assertEquals(11, data.getHitCount());
             assertEquals(12, data.getStandCount());
             assertEquals(13, data.getTotalDeposited());

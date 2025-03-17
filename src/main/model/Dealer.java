@@ -12,7 +12,8 @@ public class Dealer {
 
     // EFFECTS: constructs a dealer with given shoe, and no current hand
     public Dealer(Shoe s, Player p, GameData gameData) {
-        hand = new ArrayList<Card>();
+        this.gameData = gameData;
+        hand = this.gameData.getDealerHand();
         combinedShoe = new ArrayList<Card>();
         faceValues = new ArrayList<String>();
         combineShoe(s);
@@ -43,7 +44,7 @@ public class Dealer {
     // MODIFIES: this
     // EFFECTS: resets hand for next round
     public void resetHand() {
-        hand = new ArrayList<Card>();
+        gameData.resetDealerHand();
     }
 
     // getter
@@ -63,7 +64,7 @@ public class Dealer {
 
     // getter
     public ArrayList<Card> getHand() {
-        return hand;
+        return gameData.getDealerHand();
     }
 
     // getter
