@@ -10,16 +10,13 @@ import persistence.Writable;
 public class GameData implements Writable {
     private ArrayList<Card> playerHand;
     private ArrayList<Card> dealerHand;
-    private Shoe shoe;
     private ArrayList<Card> combinedShoe;
-    private static final int DEFAULT_SHOE_DECKS = 1;
 
     // EFFECTS: creates empty game data
     public GameData() {
         playerHand = new ArrayList<Card>();
         dealerHand = new ArrayList<Card>();
-        shoe = new Shoe(DEFAULT_SHOE_DECKS);
-        combineShoe(shoe);
+        combinedShoe = new ArrayList<Card>();
     }
 
     // MODIFIES: this
@@ -46,15 +43,6 @@ public class GameData implements Writable {
         dealerHand = new ArrayList<Card>();
     }
 
-    // MODIFIES: this
-    // EFFECTS: combines all the decks in the shoe
-    public void combineShoe(Shoe s) {
-        combinedShoe = new ArrayList<Card>();
-        for (Deck d : s.getDecks()) {
-            combinedShoe.addAll(d.getCards());
-        }
-    }
-
     // getter
     public ArrayList<Card> getCombinedShoe() {
         return combinedShoe;
@@ -78,12 +66,6 @@ public class GameData implements Writable {
     // setter
     public void setDealerHand(ArrayList<Card> hand) {
         dealerHand = hand;
-    }
-
-    // setter
-    public void setShoe(Shoe shoe) {
-        this.shoe = shoe;
-        combineShoe(this.shoe);
     }
 
     // setter

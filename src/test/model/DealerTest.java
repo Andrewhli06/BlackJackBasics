@@ -21,14 +21,14 @@ public class DealerTest {
         testPlayerData = new PlayerData();
         testGameData = new GameData();
         testPlayer = new Player("alonso", 25, testPlayerData, testGameData);
-        testDealer = new Dealer(testShoe, testPlayer, testGameData);
+        testDealer = new Dealer(testShoe.getCards(), testPlayer, testGameData);
     }
 
     @Test
     void testConstructor() {
         ArrayList<Card> testHand = new ArrayList<Card>();
         assertEquals(testHand, testDealer.getHand());
-        assertEquals(208, testDealer.getCombinedShoe().size());
+        assertEquals(208, testDealer.getCards().size());
     }
 
     @Test
@@ -36,7 +36,7 @@ public class DealerTest {
         assertEquals(0, testPlayer.getHand().size());
         testDealer.dealToPlayer();
         assertEquals(1, testPlayer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
+        assertEquals(207, testDealer.getCards().size());
     }
 
     @Test
@@ -44,13 +44,13 @@ public class DealerTest {
         assertEquals(0, testPlayer.getHand().size());
         testDealer.dealToPlayer();
         assertEquals(1, testPlayer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
+        assertEquals(207, testDealer.getCards().size());
         testDealer.dealToPlayer();
         assertEquals(2, testPlayer.getHand().size());
-        assertEquals(206, testDealer.getCombinedShoe().size());
+        assertEquals(206, testDealer.getCards().size());
         testDealer.dealToPlayer();
         assertEquals(3, testPlayer.getHand().size());
-        assertEquals(205, testDealer.getCombinedShoe().size());
+        assertEquals(205, testDealer.getCards().size());
     }
 
     @Test
@@ -58,7 +58,7 @@ public class DealerTest {
         assertEquals(0, testDealer.getHand().size());
         testDealer.dealToSelf();
         assertEquals(1, testDealer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
+        assertEquals(207, testDealer.getCards().size());
     }
 
     @Test
@@ -66,13 +66,13 @@ public class DealerTest {
         assertEquals(0, testDealer.getHand().size());
         testDealer.dealToSelf();
         assertEquals(1, testDealer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
+        assertEquals(207, testDealer.getCards().size());
         testDealer.dealToSelf();
         assertEquals(2, testDealer.getHand().size());
-        assertEquals(206, testDealer.getCombinedShoe().size());
+        assertEquals(206, testDealer.getCards().size());
         testDealer.dealToSelf();
         assertEquals(3, testDealer.getHand().size()); 
-        assertEquals(205, testDealer.getCombinedShoe().size());  
+        assertEquals(205, testDealer.getCards().size());  
     }
 
     @Test
@@ -80,23 +80,23 @@ public class DealerTest {
         assertEquals(0, testDealer.getHand().size());
         testDealer.dealToSelf();
         assertEquals(1, testDealer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
+        assertEquals(207, testDealer.getCards().size());
         testDealer.resetHand();
         assertEquals(0, testDealer.getHand().size());
-        assertEquals(207, testDealer.getCombinedShoe().size());
+        assertEquals(207, testDealer.getCards().size());
 
         testDealer.dealToSelf();
         assertEquals(1, testDealer.getHand().size());
-        assertEquals(206, testDealer.getCombinedShoe().size());
+        assertEquals(206, testDealer.getCards().size());
         testDealer.dealToSelf();
         assertEquals(2, testDealer.getHand().size());
-        assertEquals(205, testDealer.getCombinedShoe().size());
+        assertEquals(205, testDealer.getCards().size());
         testDealer.dealToSelf();
         assertEquals(3, testDealer.getHand().size());
-        assertEquals(204, testDealer.getCombinedShoe().size());
+        assertEquals(204, testDealer.getCards().size());
         testDealer.resetHand();
         assertEquals(0, testDealer.getHand().size());
-        assertEquals(204, testDealer.getCombinedShoe().size());  
+        assertEquals(204, testDealer.getCards().size());  
     }
 
     @Test

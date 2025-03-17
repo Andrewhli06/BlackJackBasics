@@ -46,7 +46,7 @@ public class BlackJackGame {
                 // TODO: add a check if player has selected amount of decks (throw exception)
                 keepRunning = false;
                 isPlaying = true;
-                playGame();
+                playNewGame();
             } else {
                 processInput(userInput);
             }
@@ -56,8 +56,8 @@ public class BlackJackGame {
     // TODO: ask TA if this suppresswarnings label is fine
     // EFFECTS: starts the game for the user and allows user to play blackjack
     @SuppressWarnings("methodlength")
-    private void playGame() {
-        gameDealer = new Dealer(dealerShoe, player, gameData);
+    private void playNewGame() {
+        gameDealer = new Dealer(dealerShoe.getCards(), player, gameData);
         System.out.println("Let's Play BlackJack!");
 
         // TODO: make the following steps into a "start game" method

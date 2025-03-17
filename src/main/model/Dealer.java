@@ -4,16 +4,16 @@ import java.util.ArrayList;
 
 public class Dealer {
     private int totalHandValue;
-    private ArrayList<Card> combinedShoe;
+    private ArrayList<Card> cards;
     private Player player;
     private ArrayList<String> faceValues;
     private GameData data;
 
     // EFFECTS: constructs a dealer with given shoe, and no current hand
-    public Dealer(Shoe s, Player p, GameData gameData) {
+    public Dealer(ArrayList<Card> combinedShoe, Player p, GameData gameData) {
         data = gameData;
-        gameData.setShoe(s);
-        combinedShoe = gameData.getCombinedShoe();
+        data.setCombinedShoe(combinedShoe);
+        cards = data.getCombinedShoe();
         faceValues = new ArrayList<String>();
         totalHandValue = 0;
         player = p;
@@ -21,14 +21,14 @@ public class Dealer {
 
     // EFFECTS: deals next card in shoe to player
     public void dealToPlayer() {
-        player.addCardToHand(combinedShoe.get(combinedShoe.size() - 1));
-        combinedShoe.remove(combinedShoe.size() - 1);
+        player.addCardToHand(cards.get(cards.size() - 1));
+        cards.remove(cards.size() - 1);
     }
 
     // EFFECTS: deals next card in shoe to self
     public void dealToSelf() {
-        data.addCardToDealerHand(combinedShoe.get(combinedShoe.size() - 1));
-        combinedShoe.remove(combinedShoe.size() - 1);
+        data.addCardToDealerHand(cards.get(cards.size() - 1));
+        cards.remove(cards.size() - 1);
     }
 
     // MODIFIES: this
@@ -75,7 +75,7 @@ public class Dealer {
     }
 
     // getter
-    public ArrayList<Card> getCombinedShoe() {
-        return combinedShoe;
+    public ArrayList<Card> getCards() {
+        return cards;
     }
 }
