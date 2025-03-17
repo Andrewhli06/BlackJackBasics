@@ -18,7 +18,7 @@ public class PlayerData implements Writable {
     // private int totalEarnings;
     // private ArrayList<Integer> betSizes;
 
-    // EFFECTS: creates empty player statistics
+    // EFFECTS: creates empty player data
     public PlayerData() {
         hitCount = 0;
         standCount = 0;
