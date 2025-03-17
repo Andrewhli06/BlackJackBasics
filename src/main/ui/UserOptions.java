@@ -98,7 +98,7 @@ public class UserOptions {
     private void chooseName() {
         System.out.println("What should we call you?");
         String name = input.next();
-        playerName = name;
+        playerData.setName(name);
         System.out.println("What a fantastic name! Nice to meet you " + playerName + "!");
     }
 

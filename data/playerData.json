@@ -1,18 +1,9 @@
 {
-    "totalWithdrawn": 15,
-    "standCount": 0,
-    "hitCount": 0,
-    "totalDeposited": 135,
-    "bankroll": 120,
-    "bankroll chips": [
-        {"chip": 100},
-        {"chip": 5},
-        {"chip": 1},
-        {"chip": 1},
-        {"chip": 1},
-        {"chip": 5},
-        {"chip": 5},
-        {"chip": 1},
-        {"chip": 1}
-    ]
+    "totalWithdrawn": 23,
+    "standCount": 1,
+    "hitCount": 1,
+    "totalDeposited": 123,
+    "bankroll": 100,
+    "bankroll chips": [{"chip": 100}],
+    "name": "andrew"
 }

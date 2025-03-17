@@ -22,6 +22,7 @@ public class BlackJackGame {
 
     // EFFECTS: runs blackjack game
     public BlackJackGame(Player p, GameData gameData) {
+        this.gameData = gameData;
         player = p;
         runBlackJack();
     }

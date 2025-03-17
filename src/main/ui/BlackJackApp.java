@@ -15,6 +15,7 @@ public class BlackJackApp {
     
 
     public BlackJackApp(PlayerData data, GameData gameData, String userName, int startingBalance) {
+        this.gameData = gameData;
         init(data, gameData, userName, startingBalance);
         runBlackJackApp();
     }
