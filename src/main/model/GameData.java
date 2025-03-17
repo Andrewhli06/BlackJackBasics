@@ -21,45 +21,45 @@ public class GameData implements Writable {
     // MODIFIES: this
     // EFFECTS: adds c to player hand
     public void addCardToPlayerHand(Card c) {
-        // stub
+        playerHand.add(c);
     }
 
     // MODIFIES: this
     // EFFECTS: adds c to dealer hand
     public void addCardToDealerHand(Card c) {
-        // stub
+        dealerHand.add(c);
     }
 
     // MODIFIES: this
     // EFFECTS: resets player hand
     public void resetPlayerHand() {
-        // stub
+        playerHand = new ArrayList<Card>();
     }
 
     // MODIFIES: this
     // EFFECTS: resets dealer hand
     public void resetDealerHand() {
-        // stub
+        dealerHand = new ArrayList<Card>();
     }
 
     // getter
-    public ArrayList<Card> getPlayerHand(ArrayList<Card> hand) {
-        return null;
+    public ArrayList<Card> getPlayerHand() {
+        return playerHand;
     }
 
     // getter
-    public ArrayList<Card> getDealerHand(ArrayList<Card> hand) {
-        return null;
+    public ArrayList<Card> getDealerHand() {
+        return dealerHand;
     }
 
     // setter
     public void setPlayerHand(ArrayList<Card> hand) {
-        // stub
+        playerHand = hand;
     }
 
     // setter
     public void setDealerHand(ArrayList<Card> hand) {
-        // stub
+        dealerHand = hand;
     }
 
     @Override
