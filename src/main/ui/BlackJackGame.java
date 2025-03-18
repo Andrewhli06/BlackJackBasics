@@ -36,7 +36,79 @@ public class BlackJackGame {
         init();
 
         while (keepRunning) {
+            displayGameSaveOptions();
+            userInput = input.next();
+            userInput = userInput.toLowerCase();
+
+            switch (userInput) {
+                case "q":
+                    keepRunning = false;
+                    break;
+                case "n":
+                    keepRunning = false;
+                    runPreGame();
+                    break;
+                case "l":
+                    keepRunning = false;
+                    isPlaying = true;
+                    playLoadedGame();
+                    break;
+                default:
+                    System.out.println("Selection not valid...");
+                    break;
+            }
+        }
+    }
+
+    // EFFECTS: starts loaded game for the user and allows user to play blackjack
+    private void playLoadedGame() {
+        gameDealer = new Dealer(gameData.getCombinedShoe(), player, gameData);
+        System.out.println("Let's Play BlackJack!");
+
+        String userInput = null;
+
+        while (isPlaying) {
+            displayBlackJack();
+            userInput = input.next();
+            userInput = userInput.toLowerCase();
+
+            switch (userInput) {
+                case "q":
+                    isPlaying = false;
+                    break;
+                case "h":
+                    if (player.getTotalHandValue() <= PLAYER_MAX) {
+                        player.hit();
+                        gameDealer.dealToPlayer();
+                    }
+                    // TODO: indicate if player busts, if they bust, automatically stand
+                    break;
+                case "s":
+                    player.stand();
+                    while (gameDealer.getTotalHandBlackJackValue() <= DEALER_MAX) {
+                        gameDealer.dealToSelf();
+                    }
+                    // TODO: add a compare hands method if player stands before bust
+                    // TODO: either reset hands here, or in "start game" method
+                    // TODO: make sure user cannot stand multiple times in a row (implement
+                    // boolean-related if statement)
+                    break;
+                default:
+                    System.out.println("Selection not valid...");
+                    break;
+            }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: processes user input
+    private void runPreGame() {
+        boolean keepRunning = true;
+        String userInput = null;
+
+        while (keepRunning) {
             displayPreGameOptions();
+
             userInput = input.next();
             userInput = userInput.toLowerCase();
 
@@ -48,13 +120,21 @@ public class BlackJackGame {
                 isPlaying = true;
                 playNewGame();
             } else {
-                processInput(userInput);
+                processPreGameInput(userInput);
             }
         }
     }
 
+    // EFFECTS: displays game options for user
+    private void displayGameSaveOptions() {
+        System.out.println("\nSelect from:");
+        System.out.println("\tn -> new game");
+        System.out.println("\tl -> load game");
+        System.out.println("\tq -> quit");
+    }
+
     // TODO: ask TA if this suppresswarnings label is fine
-    // EFFECTS: starts the game for the user and allows user to play blackjack
+    // EFFECTS: starts new game for the user and allows user to play blackjack
     @SuppressWarnings("methodlength")
     private void playNewGame() {
         gameDealer = new Dealer(dealerShoe.getCards(), player, gameData);
@@ -122,7 +202,7 @@ public class BlackJackGame {
 
     // MODIFIES: this
     // EFFECTS: allocates user input to appropriate action
-    private void processInput(String userInput) {
+    private void processPreGameInput(String userInput) {
         switch (userInput) {
             case "d":
                 initShoe();
