@@ -17,7 +17,7 @@ public class HitButton extends Button {
     @Override
     protected void createButton(JComponent jcomp) {
         button = new JButton(LABEL);
-        button = customizeButton(button);
+        addToJComp(jcomp);
     }
 
     @Override

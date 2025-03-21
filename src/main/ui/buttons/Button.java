@@ -30,7 +30,7 @@ public abstract class Button {
 
     // MODIFIES: jcomp
     // EFFECTS: adds the given button to the jcomp
-    private void addToJComp(JComponent jcomp) {
+    public void addToJComp(JComponent jcomp) {
        jcomp.add(button);
     }
 
