@@ -4,6 +4,6 @@ import ui.console_ui.UserOptions;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        new BlackJackUI();
+        new UserOptionsPanel();
     }
 }

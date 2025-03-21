@@ -9,13 +9,13 @@ import java.util.List;
 
 // Source: CPSC 210 SimpleDrawingPlayer
 //         Frameworks largely modified for this application
-public class BlackJackUI extends JFrame {
+public class UserOptionsPanel extends JFrame implements Panel {
 
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 700;
     private Color pokerGreen = new Color(53, 101, 77);
 
-    public BlackJackUI() {
+    public UserOptionsPanel() {
         super("BlackJack Basics");
         initializeGraphics();
         initializeInteraction();

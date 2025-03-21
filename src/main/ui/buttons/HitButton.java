@@ -1,5 +1,29 @@
 package ui.buttons;
 
-public class HitButton {
+import javax.swing.JButton;
+import javax.swing.JComponent;
+
+import ui.Panel;
+
+public class HitButton extends Button {
+    private static final String LABEL = "HIT";
+
+    public HitButton(Panel panel, JComponent jcomp) {
+        super(panel, jcomp);
+    }
+
+    // MODIFIES: this
+    // EFFECTS:  creates new button and adds to jcomp
+    @Override
+    protected void createButton(JComponent jcomp) {
+        button = new JButton(LABEL);
+        button = customizeButton(button);
+    }
+
+    @Override
+    protected void addListener() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+    }
 
 }

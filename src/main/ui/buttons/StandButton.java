@@ -1,5 +1,5 @@
 package ui.buttons;
 
-public class StandButton {
+public class StandButton extends Button {
 
 }
