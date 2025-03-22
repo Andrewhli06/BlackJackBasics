@@ -3,6 +3,7 @@ package ui;
 import javax.swing.*;
 
 import model.GameData;
+import model.Player;
 import model.PlayerData;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -21,6 +22,7 @@ public class BlackJackPanel extends JFrame {
     private Color pokerGreen = new Color(53, 101, 77);
     private PlayerData playerData;
     private GameData gameData;
+    private Player player;
     private static final String JSON_STORE_PLAYER = "./data/playerData.json";
     private static final String JSON_STORE_GAME = "./data/gameData.json";
     private JsonReader playerDataReader;
@@ -29,6 +31,7 @@ public class BlackJackPanel extends JFrame {
     private JsonWriter gameDataWriter;
     private JPanel buttonArea;
     private String gameState;
+    private boolean isLoaded;
 
     public BlackJackPanel() {
         super("BlackJack Basics");
@@ -42,6 +45,7 @@ public class BlackJackPanel extends JFrame {
         buttonArea = new JPanel();
         playerData = new PlayerData();
         gameData = new GameData();
+        isLoaded = false;
         playerDataWriter = new JsonWriter(JSON_STORE_PLAYER);
         playerDataReader = new JsonReader(JSON_STORE_PLAYER);
         gameDataWriter = new JsonWriter(JSON_STORE_GAME);
@@ -98,8 +102,10 @@ public class BlackJackPanel extends JFrame {
     // EFFECTS: loads data
     public void load() {
         try {
+            isLoaded = true;
             playerData = playerDataReader.readPlayerData();
             gameData = gameDataReader.readGameData();
+            player = new Player("user", 0, playerData, gameData);
         } catch (IOException e) {
             System.out.println("An error occured when trying to load...");
         }
@@ -113,7 +119,16 @@ public class BlackJackPanel extends JFrame {
 
     // EFFECTS: allows user to enter the blackjack app
     public void play() {
+        if (!isLoaded) {
+            player = new Player("user", 0, playerData, gameData);
+        }
         createBlackJackAppButtons();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: deposits amount in chips for player
+    public void deposit() {
+
     }
 
     // MODIFIES: this
