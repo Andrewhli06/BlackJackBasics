@@ -25,14 +25,15 @@ public class PlayButton extends Button {
 
     @Override
     protected void addListener() {
-        button.addActionListener(new ActionListener() {
+        button.addActionListener(new PlayHandler());
+    }
 
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                panel.play();
-            }
-            
-        });
+    private class PlayHandler implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.play();
+        }
     }
 
 }

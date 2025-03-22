@@ -32,6 +32,7 @@ public class UserOptionsPanel extends JFrame implements Panel {
     private JsonReader gameDataReader;
     private JsonWriter gameDataWriter;
     private JPanel buttonArea;
+    private String gameState;
 
     public UserOptionsPanel() {
         super("BlackJack Basics");
@@ -67,6 +68,7 @@ public class UserOptionsPanel extends JFrame implements Panel {
     // EFFECTS: a helper method which declares and instantiates all user option
     // buttons
     private void createUserOptionButtons() {
+        gameState = "user options";
         removeButtons();
         SaveButton saveButton = new SaveButton(this, buttonArea);
         LoadButton loadButton = new LoadButton(this, buttonArea);
@@ -118,7 +120,11 @@ public class UserOptionsPanel extends JFrame implements Panel {
         createBlackJackAppButtons();
     }
 
+    // MODIFIES: this
+    // EFFECTS: a helper method which declares and instantiates all blackjack menu
+    // buttons
     private void createBlackJackAppButtons() {
+        gameState = "blackjack app";
         removeButtons();
         DepositButton depositButton = new DepositButton(this, buttonArea);
         WithdrawButton withdrawButton = new WithdrawButton(this, buttonArea);
@@ -126,6 +132,11 @@ public class UserOptionsPanel extends JFrame implements Panel {
         PlayButton playButton = new PlayButton(this, buttonArea);
         QuitButton quitButton = new QuitButton(this, buttonArea);
         setVisible(true);
+    }
+
+    // getter
+    public String getGameState() {
+        return gameState;
     }
 
 }

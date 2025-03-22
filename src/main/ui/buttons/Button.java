@@ -12,9 +12,11 @@ import java.awt.event.MouseEvent;
 public abstract class Button {
     protected JButton button;
     protected UserOptionsPanel panel;
+    protected String gameState;
 
     public Button(UserOptionsPanel panel, JComponent jcomp) {
         this.panel = panel;
+        gameState = panel.getGameState();
         createButton(jcomp);
         addListener();
     }
