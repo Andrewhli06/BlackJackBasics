@@ -11,6 +11,7 @@ public abstract class Button {
     protected BlackJackPanel panel;
     protected String gameState;
 
+    // EFFECTS: constructs a button associated with panel, adds it to jcomp, and allows clicks to be registered
     public Button(BlackJackPanel panel, JComponent jcomp) {
         this.panel = panel;
         gameState = panel.getGameState();
