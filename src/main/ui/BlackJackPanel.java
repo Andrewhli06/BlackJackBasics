@@ -121,10 +121,18 @@ public class BlackJackPanel extends JFrame {
 
     // EFFECTS: allows user to enter the blackjack app
     public void play() {
-        if (!isLoaded) {
-            player = new Player("user", 0, playerData, gameData);
+        switch (gameState) {
+            case "user options":
+                if (!isLoaded) {
+                    player = new Player("user", 0, playerData, gameData);
+                }
+                createBlackJackAppButtons();
+                break;
+            case "blackjack app":
+                // stub
+                break;
         }
-        createBlackJackAppButtons();
+
     }
 
     // MODIFIES: this
@@ -142,7 +150,7 @@ public class BlackJackPanel extends JFrame {
 
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {  
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {
                     int amount = Integer.parseInt(input.getText());
                     if (amount >= 0) {
                         player.deposit(amount);
@@ -175,7 +183,7 @@ public class BlackJackPanel extends JFrame {
 
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {  
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {
                     int amount = Integer.parseInt(input.getText());
                     if (amount >= 0 && amount <= player.getBankrollTotal()) {
                         player.manualWithdraw(amount);
@@ -200,11 +208,11 @@ public class BlackJackPanel extends JFrame {
         gameState = "blackjack app";
         removeButtons();
         DepositButton depositButton = new DepositButton(this, interactives);
-        // WithdrawButton withdrawButton = new WithdrawButton(this, buttonArea);
+        WithdrawButton withdrawButton = new WithdrawButton(this, interactives);
         // CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this,
-        // buttonArea);
-        // PlayButton playButton = new PlayButton(this, buttonArea);
-        // QuitButton quitButton = new QuitButton(this, buttonArea);
+        // interactives);
+        PlayButton playButton = new PlayButton(this, interactives);
+        // QuitButton quitButton = new QuitButton(this, interactives);
         setVisible(true);
     }
 
