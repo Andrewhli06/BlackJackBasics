@@ -17,7 +17,7 @@ import java.util.List;
 
 // Source: CPSC 210 SimpleDrawingPlayer
 //         Frameworks largely modified for this application
-public class BlackJackPanel extends JFrame implements Panel {
+public class BlackJackPanel extends JFrame {
 
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 700;
