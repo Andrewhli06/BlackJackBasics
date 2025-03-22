@@ -10,11 +10,9 @@ import ui.BlackJackPanel;
 
 public class SaveButton extends Button {
     private static final String LABEL = "Save";
-    private BlackJackPanel panel;
 
     public SaveButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
-        this.panel = panel;
     }
 
     @Override

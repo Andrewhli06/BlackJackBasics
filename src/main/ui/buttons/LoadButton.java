@@ -10,11 +10,9 @@ import ui.BlackJackPanel;
 
 public class LoadButton extends Button {
     private static final String LABEL = "Load";
-    private BlackJackPanel panel;
 
     public LoadButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
-        this.panel = panel;
     }
 
     @Override

@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -21,8 +24,17 @@ public class DepositButton extends Button {
 
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new DepositHandler());
+    }
+
+    private class DepositHandler implements ActionListener {
+
+        // EFFECTS: allows user to deposit money
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.deposit();
+        }
+        
     }
 
 }

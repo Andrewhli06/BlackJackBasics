@@ -2,10 +2,7 @@ package ui.buttons;
 
 import javax.swing.*;
 
-import ui.Panel;
 import ui.BlackJackPanel;
-
-import java.awt.event.MouseEvent;
 
 // Source: CPSC 210 SimpleDrawingPlayer
 //         Frameworks largely modified for this application

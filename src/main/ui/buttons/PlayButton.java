@@ -10,11 +10,9 @@ import ui.BlackJackPanel;
 
 public class PlayButton extends Button {
     private static final String LABEL = "Play";
-    private BlackJackPanel panel;
 
     public PlayButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
-        this.panel = panel;
     }
 
     @Override
@@ -30,6 +28,7 @@ public class PlayButton extends Button {
 
     private class PlayHandler implements ActionListener {
 
+        // EFFECTS: changes the buttons to blackjack menu buttons
         @Override
         public void actionPerformed(ActionEvent e) {
             panel.play();
