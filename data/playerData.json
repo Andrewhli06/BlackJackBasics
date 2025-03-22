@@ -2,8 +2,13 @@
     "totalWithdrawn": 0,
     "standCount": 0,
     "hitCount": 0,
-    "totalDeposited": 0,
-    "bankroll": 0,
-    "bankroll chips": [],
+    "totalDeposited": 12,
+    "bankroll": 12,
+    "bankroll chips": [
+        {"chip": 5},
+        {"chip": 5},
+        {"chip": 1},
+        {"chip": 1}
+    ],
     "name": "user"
 }

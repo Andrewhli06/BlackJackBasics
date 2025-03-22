@@ -14,10 +14,11 @@ import ui.buttons.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-// Source: CPSC 210 SimpleDrawingPlayer
+// Source: CPSC 210 SimpleDrawingPlayer, C3-LectureLabStarter
 //         Frameworks largely modified for this application
 public class BlackJackPanel extends JFrame {
 
@@ -180,8 +181,18 @@ public class BlackJackPanel extends JFrame {
 
     // EFFECTS: shows a visual representation of the player's chips
     public void displayBankroll() {
+        gameState = "bankroll";
         removeInteractives();
-        // stub
+        interactives.setLayout(new GridLayout(1, player.getBankroll().size()));
+        for (int i : player.getBankroll()) {
+            String imagePath = "bin/images/100.PNG";
+            ImageIcon imageIcon = new ImageIcon(imagePath);
+            Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+            JLabel image = new JLabel(new ImageIcon(scaledImage));
+            interactives.add(image);
+        }
+        BackButton backButton = new BackButton(this, interactives);
+        setVisible(true);
     }
 
     // MODIFIES: this
@@ -190,6 +201,9 @@ public class BlackJackPanel extends JFrame {
         switch (gameState) {
             case "blackjack menu":
                 createUserOptionButtons();
+                break;
+            case "bankroll":
+                createBlackJackMenuButtons();
                 break;
             case "pregame":
                 createBlackJackMenuButtons();
