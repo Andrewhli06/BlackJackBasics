@@ -8,6 +8,9 @@ import javax.swing.JComponent;
 
 import ui.BlackJackPanel;
 
+
+// Source: CPSC 210 SimpleDrawingPlayer
+//         Frameworks largely modified for this application
 public class AddDeckButton extends Button {
 
     private static final String LABEL = "Add deck";
