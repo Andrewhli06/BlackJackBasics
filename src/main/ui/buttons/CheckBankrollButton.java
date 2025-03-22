@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -21,11 +24,17 @@ public class CheckBankrollButton extends Button {
     }
 
     // MODIFIES: this
-    // EFFECTS:  associate button with new CheckBankrollHandler
+    // EFFECTS: associate button with new CheckBankrollHandler
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new CheckBankrollHandler());
     }
 
+    private class CheckBankrollHandler implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // stub
+        }
+    }
 }
