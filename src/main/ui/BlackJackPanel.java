@@ -146,8 +146,30 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: either loads game, or displays pregame options for user
     private void pregameOptions() {
+        if (isLoaded) {
+            gameDealer = new Dealer(gameData.getCombinedShoe(), player, gameData);
+            playBlackJack();
+        } else {
+            createPregameButtons();
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: a helper method which declares and instantiates all pregame buttons
+    private void createPregameButtons() {
+       gameState = "pregame";
+       removeButtons();
+       SetDecksButton setDecksButton = new SetDecksButton(this, interactives);
+       AddDeckButton addDeckButton = new AddDeckButton(this, interactives);
+       RemoveDeckButton removeDeckButton = new RemoveDeckButton(this, interactives);
+       PlayButton playButton = new PlayButton(this, interactives);
+       QuitButton quitButton = new QuitButton(this, interactives);
+       setVisible(true);
+    }
+
+    private void playBlackJack() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'pregameOptions'");
+        throw new UnsupportedOperationException("Unimplemented method 'playBlackJack'");
     }
 
     // MODIFIES: this
