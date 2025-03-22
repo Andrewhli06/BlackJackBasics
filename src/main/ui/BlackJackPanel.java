@@ -142,6 +142,7 @@ public class BlackJackPanel extends JFrame {
                 pregameOptions();
                 break;
             case "pregame":
+                gameDealer = new Dealer(dealerShoe.getCards(), player, gameData);
                 playBlackJack();
                 break;
         }
