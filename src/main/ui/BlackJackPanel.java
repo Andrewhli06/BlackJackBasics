@@ -169,7 +169,7 @@ public class BlackJackPanel extends JFrame {
         AddDeckButton addDeckButton = new AddDeckButton(this, interactives);
         RemoveDeckButton removeDeckButton = new RemoveDeckButton(this, interactives);
         PlayButton playButton = new PlayButton(this, interactives);
-        QuitButton quitButton = new QuitButton(this, interactives);
+        BackButton backButton = new BackButton(this, interactives);
         setVisible(true);
     }
 
@@ -186,7 +186,7 @@ public class BlackJackPanel extends JFrame {
 
     // MODIFIES: this
     // EFFECTS: allows user to go back/quit
-    public void quit() {
+    public void back() {
         switch (gameState) {
             case "blackjack menu":
                 createUserOptionButtons();
@@ -319,7 +319,7 @@ public class BlackJackPanel extends JFrame {
         WithdrawButton withdrawButton = new WithdrawButton(this, interactives);
         CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this, interactives);
         PlayButton playButton = new PlayButton(this, interactives);
-        QuitButton quitButton = new QuitButton(this, interactives);
+        BackButton backButton = new BackButton(this, interactives);
         setVisible(true);
     }
 

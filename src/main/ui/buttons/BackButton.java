@@ -8,10 +8,10 @@ import javax.swing.JComponent;
 
 import ui.BlackJackPanel;
 
-public class QuitButton extends Button {
-    private static final String LABEL = "Quit";
+public class BackButton extends Button {
+    private static final String LABEL = "Back";
 
-    public QuitButton(BlackJackPanel panel, JComponent jcomp) {
+    public BackButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
     }
 
@@ -24,18 +24,18 @@ public class QuitButton extends Button {
     }
 
     // MODIFIES: this
-    // EFFECTS: associate button with new QuitHandler
+    // EFFECTS: associate button with new BackHandler
     @Override
     protected void addListener() {
-        button.addActionListener(new QuitHandler());
+        button.addActionListener(new BackHandler());
     }
 
-    private class QuitHandler implements ActionListener {
+    private class BackHandler implements ActionListener {
 
-        // EFFECTS: allows user to quit current screen
+        // EFFECTS: allows user to go back to previous screen
         @Override
         public void actionPerformed(ActionEvent e) {
-            panel.quit();
+            panel.back();
         }
 
     }
