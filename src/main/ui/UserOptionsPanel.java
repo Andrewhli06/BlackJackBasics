@@ -31,6 +31,7 @@ public class UserOptionsPanel extends JFrame implements Panel {
     private JsonWriter playerDataWriter;
     private JsonReader gameDataReader;
     private JsonWriter gameDataWriter;
+    private JPanel buttonArea;
 
     public UserOptionsPanel() {
         super("BlackJack Basics");
@@ -41,7 +42,7 @@ public class UserOptionsPanel extends JFrame implements Panel {
     // MODIFIES: this
     // EFFECTS: initializes empty button ArrayList as well as json components
     private void initializeFields() {
-        buttons = new ArrayList<Button>();
+        buttonArea = new JPanel();
         playerData = new PlayerData();
         gameData = new GameData();
         playerDataWriter = new JsonWriter(JSON_STORE_PLAYER);
@@ -55,28 +56,28 @@ public class UserOptionsPanel extends JFrame implements Panel {
     private void initializeGraphics() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
-        createButtons();
+        createUserOptionButtons();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setVisible(true);
     }
 
     // MODIFIES: this
-    // EFFECTS: a helper method which declares and instantiates all buttons
-    private void createButtons() {
-        JPanel buttonArea = new JPanel();
+    // EFFECTS: a helper method which declares and instantiates all user option
+    // buttons
+    private void createUserOptionButtons() {
+        formatButtons();
+        SaveButton saveButton = new SaveButton(this, buttonArea);
+        LoadButton loadButton = new LoadButton(this, buttonArea);
+        PlayButton playButton = new PlayButton(this, buttonArea);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: formats given buttons
+    private void formatButtons() {
         buttonArea.setLayout(new GridLayout(0, 1));
         buttonArea.setSize(new Dimension(0, 0));
         add(buttonArea, BorderLayout.SOUTH);
-
-        SaveButton saveButton = new SaveButton(this, buttonArea);
-        buttons.add(saveButton);
-
-        LoadButton loadButton = new LoadButton(this, buttonArea);
-        buttons.add(loadButton);
-
-        PlayButton playButton = new PlayButton(this, buttonArea);
-        buttons.add(playButton);
     }
 
     // EFFECTS: saves data
@@ -102,6 +103,23 @@ public class UserOptionsPanel extends JFrame implements Panel {
         } catch (IOException e) {
             System.out.println("An error occured when trying to load...");
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes buttons
+    public void removeButtons() {
+        buttonArea.removeAll();
+    }
+
+    // EFFECTS: allows user to enter the blackjack app
+    public void play() {
+        removeButtons();
+        createBlackJackAppButtons();
+    }
+
+    private void createBlackJackAppButtons() {
+        PlayButton playButton = new PlayButton(this, buttonArea);
+        formatButtons();
     }
 
 }

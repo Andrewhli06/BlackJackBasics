@@ -6,13 +6,15 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.Panel;
+import ui.UserOptionsPanel;
 
 public class PlayButton extends Button {
     private static final String LABEL = "Play";
+    private UserOptionsPanel panel;
 
-    public PlayButton(Panel panel, JComponent jcomp) {
+    public PlayButton(UserOptionsPanel panel, JComponent jcomp) {
         super(panel, jcomp);
+        this.panel = panel;
     }
 
     @Override
@@ -27,7 +29,7 @@ public class PlayButton extends Button {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("working");
+                panel.play();
             }
             
         });

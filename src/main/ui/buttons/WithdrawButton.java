@@ -3,14 +3,13 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.Panel;
+import ui.UserOptionsPanel;
 
 public class WithdrawButton extends Button {
     private static final String LABEL = "Withdraw money";
 
-    public WithdrawButton(Panel panel, JComponent jcomp) {
+    public WithdrawButton(UserOptionsPanel panel, JComponent jcomp) {
         super(panel, jcomp);
-        //TODO Auto-generated constructor stub
     }
 
     @Override

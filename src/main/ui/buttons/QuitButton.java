@@ -3,14 +3,13 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.Panel;
+import ui.UserOptionsPanel;
 
 public class QuitButton extends Button {
     private static final String LABEL = "Quit";
 
-    public QuitButton(Panel panel, JComponent jcomp) {
+    public QuitButton(UserOptionsPanel panel, JComponent jcomp) {
         super(panel, jcomp);
-        //TODO Auto-generated constructor stub
     }
 
     @Override

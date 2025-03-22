@@ -3,12 +3,13 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.Panel;
+import ui.UserOptionsPanel;
+
 
 public class DepositButton extends Button {
     private static final String LABEL = "Deposit money";
 
-    public DepositButton(Panel panel, JComponent jcomp) {
+    public DepositButton(UserOptionsPanel panel, JComponent jcomp) {
         super(panel, jcomp);
     }
 

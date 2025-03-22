@@ -3,6 +3,7 @@ package ui.buttons;
 import javax.swing.*;
 
 import ui.Panel;
+import ui.UserOptionsPanel;
 
 import java.awt.event.MouseEvent;
 
@@ -10,23 +11,13 @@ import java.awt.event.MouseEvent;
 //         Frameworks largely modified for this application
 public abstract class Button {
     protected JButton button;
-    protected Panel panel;
+    protected UserOptionsPanel panel;
 
-    public Button(Panel panel, JComponent jcomp) {
+    public Button(UserOptionsPanel panel, JComponent jcomp) {
         this.panel = panel;
         createButton(jcomp);
-        addToJComp(jcomp);
         addListener();
     }
-
-    // MODIFIES: this
-	// EFFECTS:  customizes the button used for this tool
-	protected JButton customizeButton(JButton button) {
-		button.setBorderPainted(true);
-		button.setFocusPainted(true);
-		button.setContentAreaFilled(true);
-		return button;
-	}
 
     // MODIFIES: jcomp
     // EFFECTS: adds the given button to the jcomp
