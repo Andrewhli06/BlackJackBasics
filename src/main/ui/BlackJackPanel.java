@@ -2,9 +2,11 @@ package ui;
 
 import javax.swing.*;
 
+import model.Dealer;
 import model.GameData;
 import model.Player;
 import model.PlayerData;
+import model.Shoe;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.buttons.*;
@@ -34,6 +36,11 @@ public class BlackJackPanel extends JFrame {
     private JPanel interactives;
     private String gameState;
     private boolean isLoaded;
+    private Dealer gameDealer;
+    private Shoe dealerShoe;
+    private static final int MINIMUM_SHOE_SIZE = 1;
+    private static final int DEALER_MAX = 17;
+    private static final int PLAYER_MAX = 21;
 
     public BlackJackPanel() {
         super("BlackJack Basics");
@@ -96,7 +103,7 @@ public class BlackJackPanel extends JFrame {
             gameDataWriter.write(gameData);
             gameDataWriter.close();
         } catch (FileNotFoundException e) {
-            System.out.println("An error occured when trying to save...");
+            // System.out.println("An error occured when trying to save...");
         }
     }
 
@@ -109,7 +116,7 @@ public class BlackJackPanel extends JFrame {
             gameData = gameDataReader.readGameData();
             player = new Player("user", 0, playerData, gameData);
         } catch (IOException e) {
-            System.out.println("An error occured when trying to load...");
+            // System.out.println("An error occured when trying to load...");
         }
     }
 
@@ -127,24 +134,31 @@ public class BlackJackPanel extends JFrame {
                 if (!isLoaded) {
                     player = new Player("user", 0, playerData, gameData);
                 }
-                createBlackJackAppButtons();
+                createBlackJackMenuButtons();
                 break;
-            case "blackjack app":
-                // stub
+            case "blackjack menu":
+                pregameOptions();
                 break;
         }
 
     }
 
     // MODIFIES: this
+    // EFFECTS: either loads game, or displays pregame options for user
+    private void pregameOptions() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'pregameOptions'");
+    }
+
+    // MODIFIES: this
     // EFFECTS: allows user to go back/quit
     public void quit() {
         switch (gameState) {
-            case "blackjack app":
+            case "blackjack menu":
                 createUserOptionButtons();
                 break;
             case "blackjack game":
-                createBlackJackAppButtons();
+                createBlackJackMenuButtons();
                 break;
         }
     }
@@ -169,7 +183,7 @@ public class BlackJackPanel extends JFrame {
                     if (amount >= 0) {
                         player.deposit(amount);
                     }
-                    createBlackJackAppButtons();
+                    createBlackJackMenuButtons();
                 }
             }
 
@@ -202,7 +216,7 @@ public class BlackJackPanel extends JFrame {
                     if (amount >= 0 && amount <= player.getBankrollTotal()) {
                         player.manualWithdraw(amount);
                     }
-                    createBlackJackAppButtons();
+                    createBlackJackMenuButtons();
                 }
             }
 
@@ -218,8 +232,8 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: a helper method which declares and instantiates all blackjack menu
     // buttons
-    private void createBlackJackAppButtons() {
-        gameState = "blackjack app";
+    private void createBlackJackMenuButtons() {
+        gameState = "blackjack menu";
         removeButtons();
         DepositButton depositButton = new DepositButton(this, interactives);
         WithdrawButton withdrawButton = new WithdrawButton(this, interactives);
