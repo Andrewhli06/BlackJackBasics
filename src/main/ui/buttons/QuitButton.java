@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -21,11 +24,19 @@ public class QuitButton extends Button {
     }
 
     // MODIFIES: this
-    // EFFECTS:  associate button with new QuitHandler
+    // EFFECTS: associate button with new QuitHandler
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new QuitHandler());
     }
 
+    private class QuitHandler implements ActionListener {
+
+        // EFFECTS: allows user to quit current screen
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.quit();
+        }
+
+    }
 }
