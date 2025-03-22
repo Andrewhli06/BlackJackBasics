@@ -10,6 +10,8 @@ import persistence.JsonWriter;
 import ui.buttons.*;
 
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
@@ -29,7 +31,7 @@ public class BlackJackPanel extends JFrame {
     private JsonWriter playerDataWriter;
     private JsonReader gameDataReader;
     private JsonWriter gameDataWriter;
-    private JPanel buttonArea;
+    private JPanel interactives;
     private String gameState;
     private boolean isLoaded;
 
@@ -42,7 +44,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: initializes empty button ArrayList as well as json components
     private void initializeFields() {
-        buttonArea = new JPanel();
+        interactives = new JPanel();
         playerData = new PlayerData();
         gameData = new GameData();
         isLoaded = false;
@@ -70,18 +72,18 @@ public class BlackJackPanel extends JFrame {
     private void createUserOptionButtons() {
         gameState = "user options";
         removeButtons();
-        SaveButton saveButton = new SaveButton(this, buttonArea);
-        LoadButton loadButton = new LoadButton(this, buttonArea);
-        PlayButton playButton = new PlayButton(this, buttonArea);
+        SaveButton saveButton = new SaveButton(this, interactives);
+        LoadButton loadButton = new LoadButton(this, interactives);
+        PlayButton playButton = new PlayButton(this, interactives);
         setVisible(true);
     }
 
     // MODIFIES: this
     // EFFECTS: formats given buttons
     private void formatButtons() {
-        buttonArea.setLayout(new GridLayout(0, 1));
-        buttonArea.setSize(new Dimension(0, 0));
-        add(buttonArea, BorderLayout.SOUTH);
+        interactives.setLayout(new GridLayout(0, 1));
+        interactives.setSize(new Dimension(0, 0));
+        add(interactives, BorderLayout.SOUTH);
     }
 
     // EFFECTS: saves data
@@ -114,7 +116,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: removes buttons
     public void removeButtons() {
-        buttonArea.removeAll();
+        interactives.removeAll();
     }
 
     // EFFECTS: allows user to enter the blackjack app
@@ -128,7 +130,67 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: deposits amount in chips for player
     public void deposit() {
+        removeButtons();
+        JTextField input = new JTextField();
+        interactives.add(input);
+        input.addKeyListener(new KeyListener() {
 
+            @Override
+            public void keyTyped(KeyEvent e) {
+                // not needed
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {  
+                    int amount = Integer.parseInt(input.getText());
+                    if (amount >= 0) {
+                        player.deposit(amount);
+                    }
+                    createBlackJackAppButtons();
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+                // not needed
+            }
+
+        });
+        setVisible(true);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: withdraws amount in chips for player
+    public void withdraw() {
+        removeButtons();
+        JTextField input = new JTextField();
+        interactives.add(input);
+        input.addKeyListener(new KeyListener() {
+
+            @Override
+            public void keyTyped(KeyEvent e) {
+                // not needed
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {  
+                    int amount = Integer.parseInt(input.getText());
+                    if (amount >= 0 && amount <= player.getBankrollTotal()) {
+                        player.manualWithdraw(amount);
+                    }
+                    createBlackJackAppButtons();
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+                // not needed
+            }
+
+        });
+        setVisible(true);
     }
 
     // MODIFIES: this
@@ -137,11 +199,12 @@ public class BlackJackPanel extends JFrame {
     private void createBlackJackAppButtons() {
         gameState = "blackjack app";
         removeButtons();
-        DepositButton depositButton = new DepositButton(this, buttonArea);
-        WithdrawButton withdrawButton = new WithdrawButton(this, buttonArea);
-        CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this, buttonArea);
-        PlayButton playButton = new PlayButton(this, buttonArea);
-        QuitButton quitButton = new QuitButton(this, buttonArea);
+        DepositButton depositButton = new DepositButton(this, interactives);
+        // WithdrawButton withdrawButton = new WithdrawButton(this, buttonArea);
+        // CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this,
+        // buttonArea);
+        // PlayButton playButton = new PlayButton(this, buttonArea);
+        // QuitButton quitButton = new QuitButton(this, buttonArea);
         setVisible(true);
     }
 
