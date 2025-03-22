@@ -6,13 +6,15 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.Panel;
+import ui.UserOptionsPanel;
 
 public class SaveButton extends Button {
     private static final String LABEL = "Save";
+    private UserOptionsPanel panel;
 
-    public SaveButton(Panel panel, JComponent jcomp) {
+    public SaveButton(UserOptionsPanel panel, JComponent jcomp) {
         super(panel, jcomp);
+        this.panel = panel;
     }
 
     @Override
@@ -23,14 +25,17 @@ public class SaveButton extends Button {
 
     @Override
     protected void addListener() {
-        button.addActionListener(new ActionListener() {
+        button.addActionListener(new SaveHandler());
+    }
 
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.out.println("working");
-            }
-            
-        });
+    private class SaveHandler implements ActionListener {
+
+        // EFFECTS: saves data for user
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.save();
+        }
+
     }
 
 }

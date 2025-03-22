@@ -1,9 +1,9 @@
 {
-    "totalWithdrawn": 23,
-    "standCount": 2,
-    "hitCount": 1,
-    "totalDeposited": 123,
-    "bankroll": 100,
-    "bankroll chips": [{"chip": 100}],
-    "name": "andrew"
+    "totalWithdrawn": 0,
+    "standCount": 0,
+    "hitCount": 0,
+    "totalDeposited": 0,
+    "bankroll": 0,
+    "bankroll chips": [],
+    "name": "user"
 }

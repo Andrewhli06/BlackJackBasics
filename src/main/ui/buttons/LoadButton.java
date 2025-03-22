@@ -6,13 +6,15 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.Panel;
+import ui.UserOptionsPanel;
 
 public class LoadButton extends Button {
     private static final String LABEL = "Load";
+    private UserOptionsPanel panel;
 
-    public LoadButton(Panel panel, JComponent jcomp) {
+    public LoadButton(UserOptionsPanel panel, JComponent jcomp) {
         super(panel, jcomp);
+        this.panel = panel;
     }
 
     @Override
@@ -23,14 +25,17 @@ public class LoadButton extends Button {
 
     @Override
     protected void addListener() {
-        button.addActionListener(new ActionListener() {
+        button.addActionListener(new LoadHandler());
+    }
 
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.out.println("working");
-            }
-            
-        });
+    private class LoadHandler implements ActionListener {
+
+        // EFFECTS: loads user data
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.load();
+        }
+
     }
 
 }

@@ -1,7 +1,6 @@
 package ui;
 
 import javax.swing.*;
-import javax.tools.Tool;
 
 import model.GameData;
 import model.PlayerData;
@@ -11,8 +10,6 @@ import ui.buttons.*;
 import ui.buttons.Button;
 
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
