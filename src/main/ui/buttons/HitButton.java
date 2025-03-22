@@ -6,7 +6,7 @@ import javax.swing.JComponent;
 import ui.Panel;
 
 public class HitButton extends Button {
-    private static final String LABEL = "HIT";
+    private static final String LABEL = "Hit";
 
     public HitButton(Panel panel, JComponent jcomp) {
         super(panel, jcomp);

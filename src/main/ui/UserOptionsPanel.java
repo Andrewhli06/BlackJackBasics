@@ -1,6 +1,11 @@
 package ui;
 
 import javax.swing.*;
+import javax.tools.Tool;
+
+import ui.buttons.*;
+import ui.buttons.Button;
+
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -14,11 +19,19 @@ public class UserOptionsPanel extends JFrame implements Panel {
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 700;
     private Color pokerGreen = new Color(53, 101, 77);
+    private List<Button> buttons;
 
     public UserOptionsPanel() {
         super("BlackJack Basics");
+        initializeFields();
         initializeGraphics();
         initializeInteraction();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: initializes empty button ArrayList
+    private void initializeFields() {
+        buttons = new ArrayList<Button>();
     }
 
     // MODIFIES: this
@@ -33,12 +46,21 @@ public class UserOptionsPanel extends JFrame implements Panel {
     }
 
     // MODIFIES: this
-    // EFFECTS:  a helper method which declares and instantiates all buttons
+    // EFFECTS: a helper method which declares and instantiates all buttons
     private void createButtons() {
-        JPanel buttons = new JPanel();
-        buttons.setLayout(new GridLayout(0,1));
-		buttons.setSize(new Dimension(0, 0));
-        add(buttons, BorderLayout.SOUTH);
+        JPanel buttonArea = new JPanel();
+        buttonArea.setLayout(new GridLayout(0, 1));
+        buttonArea.setSize(new Dimension(0, 0));
+        add(buttonArea, BorderLayout.SOUTH);
+
+        SaveButton saveButton = new SaveButton(this, buttonArea);
+        buttons.add(saveButton);
+
+        LoadButton loadButton = new LoadButton(this, buttonArea);
+        buttons.add(loadButton);
+
+        PlayButton playButton = new PlayButton(this, buttonArea);
+        buttons.add(playButton);
     }
 
     // MODIFIES: this

@@ -16,7 +16,7 @@ public abstract class Button {
         this.panel = panel;
         createButton(jcomp);
         addToJComp(jcomp);
-        addListener();
+        // addListener();
     }
 
     // MODIFIES: this

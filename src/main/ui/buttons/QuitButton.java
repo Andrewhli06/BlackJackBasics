@@ -1,10 +1,12 @@
 package ui.buttons;
 
+import javax.swing.JButton;
 import javax.swing.JComponent;
 
 import ui.Panel;
 
 public class QuitButton extends Button {
+    private static final String LABEL = "Quit";
 
     public QuitButton(Panel panel, JComponent jcomp) {
         super(panel, jcomp);
@@ -13,8 +15,8 @@ public class QuitButton extends Button {
 
     @Override
     protected void createButton(JComponent jcomp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'createButton'");
+        button = new JButton(LABEL);
+        addToJComp(jcomp);
     }
 
     @Override

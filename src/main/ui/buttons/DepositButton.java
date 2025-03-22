@@ -1,20 +1,21 @@
 package ui.buttons;
 
+import javax.swing.JButton;
 import javax.swing.JComponent;
 
 import ui.Panel;
 
 public class DepositButton extends Button {
+    private static final String LABEL = "Deposit money";
 
     public DepositButton(Panel panel, JComponent jcomp) {
         super(panel, jcomp);
-        //TODO Auto-generated constructor stub
     }
 
     @Override
     protected void createButton(JComponent jcomp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'createButton'");
+        button = new JButton(LABEL);
+        addToJComp(jcomp);
     }
 
     @Override
