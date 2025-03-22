@@ -3,12 +3,18 @@ package ui;
 import javax.swing.*;
 import javax.tools.Tool;
 
+import model.GameData;
+import model.PlayerData;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 import ui.buttons.*;
 import ui.buttons.Button;
 
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,18 +26,31 @@ public class UserOptionsPanel extends JFrame implements Panel {
     public static final int HEIGHT = 700;
     private Color pokerGreen = new Color(53, 101, 77);
     private List<Button> buttons;
+    private PlayerData playerData;
+    private GameData gameData;
+    private static final String JSON_STORE_PLAYER = "./data/playerData.json";
+    private static final String JSON_STORE_GAME = "./data/gameData.json";
+    private JsonReader playerDataReader;
+    private JsonWriter playerDataWriter;
+    private JsonReader gameDataReader;
+    private JsonWriter gameDataWriter;
 
     public UserOptionsPanel() {
         super("BlackJack Basics");
         initializeFields();
         initializeGraphics();
-        initializeInteraction();
     }
 
     // MODIFIES: this
-    // EFFECTS: initializes empty button ArrayList
+    // EFFECTS: initializes empty button ArrayList as well as json components
     private void initializeFields() {
         buttons = new ArrayList<Button>();
+        playerData = new PlayerData();
+        gameData = new GameData();
+        playerDataWriter = new JsonWriter(JSON_STORE_PLAYER);
+        playerDataReader = new JsonReader(JSON_STORE_PLAYER);
+        gameDataWriter = new JsonWriter(JSON_STORE_GAME);
+        gameDataReader = new JsonReader(JSON_STORE_GAME);
     }
 
     // MODIFIES: this
@@ -63,16 +82,29 @@ public class UserOptionsPanel extends JFrame implements Panel {
         buttons.add(playButton);
     }
 
-    // MODIFIES: this
-    // EFFECTS: initializes a DrawingMouseListener to be used in the JFrame
-    private void initializeInteraction() {
-        DrawingMouseListener dml = new DrawingMouseListener();
-        addMouseListener(dml);
-        addMouseMotionListener(dml);
+    // EFFECTS: saves data
+    public void save() {
+        try {
+            playerDataWriter.open();
+            playerDataWriter.write(playerData);
+            playerDataWriter.close();
+            gameDataWriter.open();
+            gameDataWriter.write(gameData);
+            gameDataWriter.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occured when trying to save...");
+        }
     }
 
-    private class DrawingMouseListener extends MouseAdapter {
-
+    // MODIFIES: this
+    // EFFECTS: loads data
+    public void load() {
+        try {
+            playerData = playerDataReader.readPlayerData();
+            gameData = gameDataReader.readGameData();
+        } catch (IOException e) {
+            System.out.println("An error occured when trying to load...");
+        }
     }
 
 }
