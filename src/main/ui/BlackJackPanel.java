@@ -162,14 +162,14 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: a helper method which declares and instantiates all pregame buttons
     private void createPregameButtons() {
-       gameState = "pregame";
-       removeButtons();
-       SetDecksButton setDecksButton = new SetDecksButton(this, interactives);
-       AddDeckButton addDeckButton = new AddDeckButton(this, interactives);
-       RemoveDeckButton removeDeckButton = new RemoveDeckButton(this, interactives);
-       PlayButton playButton = new PlayButton(this, interactives);
-       QuitButton quitButton = new QuitButton(this, interactives);
-       setVisible(true);
+        gameState = "pregame";
+        removeButtons();
+        SetDecksButton setDecksButton = new SetDecksButton(this, interactives);
+        AddDeckButton addDeckButton = new AddDeckButton(this, interactives);
+        RemoveDeckButton removeDeckButton = new RemoveDeckButton(this, interactives);
+        PlayButton playButton = new PlayButton(this, interactives);
+        QuitButton quitButton = new QuitButton(this, interactives);
+        setVisible(true);
     }
 
     // allows user to play blackjack
@@ -254,6 +254,52 @@ public class BlackJackPanel extends JFrame {
 
         });
         setVisible(true);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: allows user to choose how many decks in shoe
+    public void setDecks() {
+        removeButtons();
+        JTextField input = new JTextField();
+        interactives.add(input);
+        input.addKeyListener(new KeyListener() {
+
+            @Override
+            public void keyTyped(KeyEvent e) {
+                // not needed
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && input.getText().matches("\\d+")) {
+                    int amount = Integer.parseInt(input.getText());
+                    if (amount >= MINIMUM_SHOE_SIZE) {
+                        dealerShoe = new Shoe(amount);
+                        createPregameButtons();
+                    }
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+                // not needed
+            }
+
+        });
+        setVisible(true);
+    }
+
+    // EFFECTS: add a deck to the dealer shoe
+    private void addDeck() {
+        dealerShoe.addDeck();
+    }
+
+    // EFFECTS: remove a deck to the dealer shoe
+    private void removeDeck() {
+        if (dealerShoe.getDecks().size() > MINIMUM_SHOE_SIZE) {
+            dealerShoe.removeDeck();
+        }
+
     }
 
     // MODIFIES: this
