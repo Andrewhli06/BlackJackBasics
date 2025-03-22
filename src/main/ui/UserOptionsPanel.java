@@ -56,6 +56,7 @@ public class UserOptionsPanel extends JFrame implements Panel {
     private void initializeGraphics() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
+        formatButtons();
         createUserOptionButtons();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -66,10 +67,11 @@ public class UserOptionsPanel extends JFrame implements Panel {
     // EFFECTS: a helper method which declares and instantiates all user option
     // buttons
     private void createUserOptionButtons() {
-        formatButtons();
+        removeButtons();
         SaveButton saveButton = new SaveButton(this, buttonArea);
         LoadButton loadButton = new LoadButton(this, buttonArea);
         PlayButton playButton = new PlayButton(this, buttonArea);
+        setVisible(true);
     }
 
     // MODIFIES: this
@@ -113,13 +115,17 @@ public class UserOptionsPanel extends JFrame implements Panel {
 
     // EFFECTS: allows user to enter the blackjack app
     public void play() {
-        removeButtons();
         createBlackJackAppButtons();
     }
 
     private void createBlackJackAppButtons() {
+        removeButtons();
+        DepositButton depositButton = new DepositButton(this, buttonArea);
+        WithdrawButton withdrawButton = new WithdrawButton(this, buttonArea);
+        CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this, buttonArea);
         PlayButton playButton = new PlayButton(this, buttonArea);
-        formatButtons();
+        QuitButton quitButton = new QuitButton(this, buttonArea);
+        setVisible(true);
     }
 
 }
