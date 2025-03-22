@@ -3,12 +3,12 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.UserOptionsPanel;
+import ui.BlackJackPanel;
 
 public class QuitButton extends Button {
     private static final String LABEL = "Quit";
 
-    public QuitButton(UserOptionsPanel panel, JComponent jcomp) {
+    public QuitButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
     }
 

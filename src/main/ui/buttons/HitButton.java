@@ -3,12 +3,12 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.UserOptionsPanel;
+import ui.BlackJackPanel;
 
 public class HitButton extends Button {
     private static final String LABEL = "Hit";
 
-    public HitButton(UserOptionsPanel panel, JComponent jcomp) {
+    public HitButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
     }
 

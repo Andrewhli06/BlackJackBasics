@@ -17,7 +17,7 @@ import java.util.List;
 
 // Source: CPSC 210 SimpleDrawingPlayer
 //         Frameworks largely modified for this application
-public class UserOptionsPanel extends JFrame implements Panel {
+public class BlackJackPanel extends JFrame implements Panel {
 
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 700;
@@ -34,7 +34,7 @@ public class UserOptionsPanel extends JFrame implements Panel {
     private JPanel buttonArea;
     private String gameState;
 
-    public UserOptionsPanel() {
+    public BlackJackPanel() {
         super("BlackJack Basics");
         initializeFields();
         initializeGraphics();

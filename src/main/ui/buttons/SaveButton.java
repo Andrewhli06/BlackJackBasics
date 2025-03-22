@@ -6,13 +6,13 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.UserOptionsPanel;
+import ui.BlackJackPanel;
 
 public class SaveButton extends Button {
     private static final String LABEL = "Save";
-    private UserOptionsPanel panel;
+    private BlackJackPanel panel;
 
-    public SaveButton(UserOptionsPanel panel, JComponent jcomp) {
+    public SaveButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
         this.panel = panel;
     }

@@ -3,12 +3,12 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.UserOptionsPanel;
+import ui.BlackJackPanel;
 
 public class WithdrawButton extends Button {
     private static final String LABEL = "Withdraw money";
 
-    public WithdrawButton(UserOptionsPanel panel, JComponent jcomp) {
+    public WithdrawButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
     }
 

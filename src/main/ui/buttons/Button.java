@@ -3,7 +3,7 @@ package ui.buttons;
 import javax.swing.*;
 
 import ui.Panel;
-import ui.UserOptionsPanel;
+import ui.BlackJackPanel;
 
 import java.awt.event.MouseEvent;
 
@@ -11,10 +11,10 @@ import java.awt.event.MouseEvent;
 //         Frameworks largely modified for this application
 public abstract class Button {
     protected JButton button;
-    protected UserOptionsPanel panel;
+    protected BlackJackPanel panel;
     protected String gameState;
 
-    public Button(UserOptionsPanel panel, JComponent jcomp) {
+    public Button(BlackJackPanel panel, JComponent jcomp) {
         this.panel = panel;
         gameState = panel.getGameState();
         createButton(jcomp);

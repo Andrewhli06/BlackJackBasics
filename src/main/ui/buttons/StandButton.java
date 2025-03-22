@@ -3,12 +3,12 @@ package ui.buttons;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
-import ui.UserOptionsPanel;
+import ui.BlackJackPanel;
 
 public class StandButton extends Button {
     private static final String LABEL = "Stand";
 
-    public StandButton(UserOptionsPanel panel, JComponent jcomp) {
+    public StandButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
     }
 
