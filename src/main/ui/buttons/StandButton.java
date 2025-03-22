@@ -20,6 +20,8 @@ public class StandButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new StandHandler
     @Override
     protected void addListener() {
         // TODO Auto-generated method stub

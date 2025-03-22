@@ -23,6 +23,8 @@ public class LoadButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new LoadHandler
     @Override
     protected void addListener() {
         button.addActionListener(new LoadHandler());

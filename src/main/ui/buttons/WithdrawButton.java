@@ -23,6 +23,8 @@ public class WithdrawButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new WithdrawHandler
     @Override
     protected void addListener() {
         button.addActionListener(new WithdrawHandler());

@@ -23,6 +23,8 @@ public class DepositButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new DepositHandler
     @Override
     protected void addListener() {
         button.addActionListener(new DepositHandler());

@@ -21,8 +21,10 @@ public class SaveButton extends Button {
     protected void createButton(JComponent jcomp) {
         button = new JButton(LABEL);
         addToJComp(jcomp);
-    }
+    }   
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new SaveHandler
     @Override
     protected void addListener() {
         button.addActionListener(new SaveHandler());

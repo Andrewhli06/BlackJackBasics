@@ -23,6 +23,8 @@ public class PlayButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new PlayHandler
     @Override
     protected void addListener() {
         button.addActionListener(new PlayHandler());

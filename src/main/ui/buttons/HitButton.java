@@ -20,6 +20,8 @@ public class HitButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS:  associate button with new HitHandler
     @Override
     protected void addListener() {
         // TODO Auto-generated method stub
