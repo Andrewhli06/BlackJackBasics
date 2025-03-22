@@ -80,7 +80,7 @@ public class BlackJackPanel extends JFrame {
     // buttons
     private void createUserOptionButtons() {
         gameState = "user options";
-        removeButtons();
+        removeInteractives();
         SaveButton saveButton = new SaveButton(this, interactives);
         LoadButton loadButton = new LoadButton(this, interactives);
         PlayButton playButton = new PlayButton(this, interactives);
@@ -124,7 +124,7 @@ public class BlackJackPanel extends JFrame {
 
     // MODIFIES: this
     // EFFECTS: removes buttons
-    public void removeButtons() {
+    public void removeInteractives() {
         interactives.removeAll();
     }
 
@@ -164,7 +164,7 @@ public class BlackJackPanel extends JFrame {
     // EFFECTS: a helper method which declares and instantiates all pregame buttons
     private void createPregameButtons() {
         gameState = "pregame";
-        removeButtons();
+        removeInteractives();
         SetDecksButton setDecksButton = new SetDecksButton(this, interactives);
         AddDeckButton addDeckButton = new AddDeckButton(this, interactives);
         RemoveDeckButton removeDeckButton = new RemoveDeckButton(this, interactives);
@@ -173,8 +173,14 @@ public class BlackJackPanel extends JFrame {
         setVisible(true);
     }
 
-    // allows user to play blackjack
+    // EFFECTS: allows user to play blackjack
     private void playBlackJack() {
+        // stub
+    }
+
+    // EFFECTS: shows a visual representation of the player's chips
+    public void displayBankroll() {
+        removeInteractives();
         // stub
     }
 
@@ -194,7 +200,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: deposits amount in chips for player
     public void deposit() {
-        removeButtons();
+        removeInteractives();
         JTextField input = new JTextField();
         interactives.add(input);
         input.addKeyListener(new KeyListener() {
@@ -227,7 +233,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: withdraws amount in chips for player
     public void withdraw() {
-        removeButtons();
+        removeInteractives();
         JTextField input = new JTextField();
         interactives.add(input);
         input.addKeyListener(new KeyListener() {
@@ -260,7 +266,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: allows user to choose how many decks in shoe
     public void setDecks() {
-        removeButtons();
+        removeInteractives();
         JTextField input = new JTextField();
         interactives.add(input);
         input.addKeyListener(new KeyListener() {
@@ -308,7 +314,7 @@ public class BlackJackPanel extends JFrame {
     // buttons
     private void createBlackJackMenuButtons() {
         gameState = "blackjack menu";
-        removeButtons();
+        removeInteractives();
         DepositButton depositButton = new DepositButton(this, interactives);
         WithdrawButton withdrawButton = new WithdrawButton(this, interactives);
         CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this, interactives);

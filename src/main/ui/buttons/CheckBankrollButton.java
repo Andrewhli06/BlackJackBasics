@@ -32,9 +32,10 @@ public class CheckBankrollButton extends Button {
 
     private class CheckBankrollHandler implements ActionListener {
 
+        // EFFECTS: shows player their chips
         @Override
         public void actionPerformed(ActionEvent e) {
-            // stub
+            panel.displayBankroll();
         }
     }
 }
