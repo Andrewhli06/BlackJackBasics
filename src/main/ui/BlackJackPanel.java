@@ -119,6 +119,7 @@ public class BlackJackPanel extends JFrame {
         interactives.removeAll();
     }
 
+    // MODIFIES: this
     // EFFECTS: allows user to enter the blackjack app
     public void play() {
         switch (gameState) {
@@ -133,6 +134,19 @@ public class BlackJackPanel extends JFrame {
                 break;
         }
 
+    }
+
+    // MODIFIES: this
+    // EFFECTS: allows user to go back/quit
+    public void quit() {
+        switch (gameState) {
+            case "blackjack app":
+                createUserOptionButtons();
+                break;
+            case "blackjack game":
+                createBlackJackAppButtons();
+                break;
+        }
     }
 
     // MODIFIES: this
