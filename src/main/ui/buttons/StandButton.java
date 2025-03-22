@@ -12,6 +12,8 @@ public class StandButton extends Button {
         super(panel, jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates new button and adds it to jcomp
     @Override
     protected void createButton(JComponent jcomp) {
         button = new JButton(LABEL);

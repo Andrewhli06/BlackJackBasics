@@ -8,7 +8,6 @@ import javax.swing.JComponent;
 
 import ui.BlackJackPanel;
 
-
 public class DepositButton extends Button {
     private static final String LABEL = "Deposit money";
 
@@ -16,6 +15,8 @@ public class DepositButton extends Button {
         super(panel, jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates new button and adds it to jcomp
     @Override
     protected void createButton(JComponent jcomp) {
         button = new JButton(LABEL);
@@ -34,7 +35,7 @@ public class DepositButton extends Button {
         public void actionPerformed(ActionEvent e) {
             panel.deposit();
         }
-        
+
     }
 
 }

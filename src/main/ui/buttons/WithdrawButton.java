@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -12,6 +15,8 @@ public class WithdrawButton extends Button {
         super(panel, jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates new button and adds it to jcomp
     @Override
     protected void createButton(JComponent jcomp) {
         button = new JButton(LABEL);
@@ -20,8 +25,17 @@ public class WithdrawButton extends Button {
 
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new WithdrawHandler());
+    }
+
+    private class WithdrawHandler implements ActionListener {
+
+        // EFFECTS: allows user to withdraw chips
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.withdraw();
+        }
+
     }
 
 }
