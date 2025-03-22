@@ -290,12 +290,12 @@ public class BlackJackPanel extends JFrame {
     }
 
     // EFFECTS: add a deck to the dealer shoe
-    private void addDeck() {
+    public void addDeck() {
         dealerShoe.addDeck();
     }
 
     // EFFECTS: remove a deck to the dealer shoe
-    private void removeDeck() {
+    public void removeDeck() {
         if (dealerShoe.getDecks().size() > MINIMUM_SHOE_SIZE) {
             dealerShoe.removeDeck();
         }

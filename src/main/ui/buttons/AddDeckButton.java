@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -21,10 +24,23 @@ public class AddDeckButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS: associate button with new AddDeckHandler
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new AddDeckHandler());
+    }
+
+    private class AddDeckHandler implements ActionListener {
+
+        // EFFECTS: allows user to add deck
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (panel.hasSetDecks) {
+                panel.addDeck();
+            }
+        }
+
     }
 
 }

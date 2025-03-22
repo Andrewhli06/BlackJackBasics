@@ -11,7 +11,6 @@ public class RemoveDeckButton extends Button {
 
     public RemoveDeckButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
-        //TODO Auto-generated constructor stub
     }
 
     // MODIFIES: this
@@ -22,6 +21,8 @@ public class RemoveDeckButton extends Button {
         addToJComp(jcomp);
     }
 
+    // MODIFIES: this
+    // EFFECTS: associate button with new RemoveDeckHandler
     @Override
     protected void addListener() {
         // TODO Auto-generated method stub

@@ -23,6 +23,9 @@ public class SetDecksButton extends Button {
         addToJComp(jcomp);
     }
 
+    
+    // MODIFIES: this
+    // EFFECTS: associate button with new SetDecksHandler
     @Override
     protected void addListener() {
         button.addActionListener(new SetDecksHandler());
@@ -30,6 +33,7 @@ public class SetDecksButton extends Button {
 
     private class SetDecksHandler implements ActionListener {
 
+        // EFFECTS: allows user to set amount of decks
         @Override
         public void actionPerformed(ActionEvent e) {
             panel.hasSetDecks = true;
