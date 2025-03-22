@@ -36,6 +36,7 @@ public class BlackJackPanel extends JFrame {
     private JPanel interactives;
     private String gameState;
     private boolean isLoaded;
+    public boolean hasSetDecks;
     private Dealer gameDealer;
     private Shoe dealerShoe;
     private static final int MINIMUM_SHOE_SIZE = 1;
@@ -55,6 +56,7 @@ public class BlackJackPanel extends JFrame {
         playerData = new PlayerData();
         gameData = new GameData();
         isLoaded = false;
+        hasSetDecks = false;
         playerDataWriter = new JsonWriter(JSON_STORE_PLAYER);
         playerDataReader = new JsonReader(JSON_STORE_PLAYER);
         gameDataWriter = new JsonWriter(JSON_STORE_GAME);
@@ -139,6 +141,9 @@ public class BlackJackPanel extends JFrame {
             case "blackjack menu":
                 pregameOptions();
                 break;
+            case "pregame":
+                playBlackJack();
+                break;
         }
 
     }
@@ -167,9 +172,9 @@ public class BlackJackPanel extends JFrame {
        setVisible(true);
     }
 
+    // allows user to play blackjack
     private void playBlackJack() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'playBlackJack'");
+        // stub
     }
 
     // MODIFIES: this
@@ -179,7 +184,7 @@ public class BlackJackPanel extends JFrame {
             case "blackjack menu":
                 createUserOptionButtons();
                 break;
-            case "blackjack game":
+            case "pregame":
                 createBlackJackMenuButtons();
                 break;
         }
