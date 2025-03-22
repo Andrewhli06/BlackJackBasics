@@ -7,13 +7,10 @@ import model.PlayerData;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.buttons.*;
-import ui.buttons.Button;
 
 import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 // Source: CPSC 210 SimpleDrawingPlayer
 //         Frameworks largely modified for this application
@@ -22,7 +19,6 @@ public class BlackJackPanel extends JFrame {
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 700;
     private Color pokerGreen = new Color(53, 101, 77);
-    private List<Button> buttons;
     private PlayerData playerData;
     private GameData gameData;
     private static final String JSON_STORE_PLAYER = "./data/playerData.json";
