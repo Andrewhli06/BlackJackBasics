@@ -396,6 +396,7 @@ public class BlackJackPanel extends JFrame {
         DepositButton depositButton = new DepositButton(this, interactives);
         WithdrawButton withdrawButton = new WithdrawButton(this, interactives);
         CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this, interactives);
+        SortButton sortButton = new SortButton(this, interactives);
         PlayButton playButton = new PlayButton(this, interactives);
         BackButton backButton = new BackButton(this, interactives);
         setVisible(true);
