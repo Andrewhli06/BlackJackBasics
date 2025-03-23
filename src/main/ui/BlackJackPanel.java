@@ -38,6 +38,7 @@ public class BlackJackPanel extends JFrame {
     private String gameState;
     private boolean isLoaded;
     public boolean hasSetDecks;
+    public boolean hasStood;
     private Dealer gameDealer;
     private Shoe dealerShoe;
     private static final int MINIMUM_SHOE_SIZE = 1;
@@ -58,6 +59,7 @@ public class BlackJackPanel extends JFrame {
         gameData = new GameData();
         isLoaded = false;
         hasSetDecks = false;
+        hasStood = false;
         playerDataWriter = new JsonWriter(JSON_STORE_PLAYER);
         playerDataReader = new JsonReader(JSON_STORE_PLAYER);
         gameDataWriter = new JsonWriter(JSON_STORE_GAME);
@@ -206,6 +208,27 @@ public class BlackJackPanel extends JFrame {
             JLabel image = new JLabel(new ImageIcon(scaledImage));
             interactives.add(image);
         } 
+    }
+
+    // MODIFIES: this
+    // EFFECTS: allows user to hit, updates associated visuals
+    public void hit() {
+        if (player.getTotalHandValue() <= PLAYER_MAX) {
+            player.hit();
+            gameDealer.dealToPlayer();
+        }
+        displayBlackJack();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: allows user to stand, updates associated visuals
+    public void stand() {
+        hasStood = true;
+        player.stand();
+        while (gameDealer.getTotalHandBlackJackValue() <= DEALER_MAX) {
+            gameDealer.dealToSelf();
+        }
+        displayBlackJack();
     }
 
     // EFFECTS: shows a visual representation of the player's chips
