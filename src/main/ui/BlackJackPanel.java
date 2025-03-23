@@ -3,6 +3,7 @@ package ui;
 import javax.swing.*;
 
 import model.Card;
+import model.Chip;
 import model.Dealer;
 import model.GameData;
 import model.Player;
@@ -17,6 +18,9 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 // Source: CPSC 210 SimpleDrawingPlayer, C3-LectureLabStarter
 //         Frameworks largely modified for this application
@@ -129,6 +133,13 @@ public class BlackJackPanel extends JFrame {
     // EFFECTS: removes buttons
     public void removeInteractives() {
         interactives.removeAll();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sorts user chips into ascending order
+    public void sort() {
+        ArrayList<Chip> playerChips = player.getData().getBankrollChips();
+        playerChips.sort(Comparator.comparingInt(chip -> chip.getValue()));
     }
 
     // MODIFIES: this
