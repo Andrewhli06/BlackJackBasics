@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -24,8 +27,17 @@ public class HitButton extends Button {
     // EFFECTS:  associate button with new HitHandler
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new HitHandler());
+    }
+
+    private class HitHandler implements ActionListener {
+
+        // EFFECTS: allows user to hit
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.hit();
+        }
+
     }
 
 }

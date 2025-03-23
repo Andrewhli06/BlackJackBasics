@@ -191,7 +191,7 @@ public class BlackJackPanel extends JFrame {
 
     // EFFECTS: shows all the cards on the table
     // TODO: refactor for clarity
-    public void displayBlackJack() {
+    private void displayBlackJack() {
         for (Card c: gameDealer.getHand()) {
             String imagePath = "bin/images/" + c.getSuit() + c.getFaceValue() + ".PNG";
             ImageIcon imageIcon = new ImageIcon(imagePath);
