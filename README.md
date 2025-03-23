@@ -16,6 +16,12 @@ User Stories Phase 2:
 - As a user, I want to be able to save my game statistics (if I so choose)
 - As a user, I want to be able to load my game statistics (if I so choose)
 
-
+# Instructions for End User
+- You can add an arbitrary amount of chips to your bankroll by clicking the deposit button, and entering any non-negative integer
+- You can view all your bankroll chips by clicking the check bankroll button
+- You can remove chips from your bankroll (an arbitrary amount, considering you have an arbitrary amount of chips), by clicking the withdraw button, and entering a non-negative integer that does not exceed your total bankroll amount
+- You can locate my visual component by clicking the check bankroll button, or by playing the game (final play button)
+- You can save the state of my application by clicking the save button on the first screen, after having completed some action (Warning: do not click save before performing any actions, it will reset all your data).
+- You can reload the state of my application by clicking the load button on the first screen of the application.
 
 
