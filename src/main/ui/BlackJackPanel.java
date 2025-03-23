@@ -2,6 +2,7 @@ package ui;
 
 import javax.swing.*;
 
+import model.Card;
 import model.Dealer;
 import model.GameData;
 import model.Player;
@@ -14,7 +15,6 @@ import ui.buttons.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
@@ -176,16 +176,45 @@ public class BlackJackPanel extends JFrame {
 
     // EFFECTS: allows user to play blackjack
     private void playBlackJack() {
-        // stub
+        if (isLoaded) {
+            displayBlackJack();
+        } else {
+            gameDealer.dealToPlayer();
+            gameDealer.dealToSelf();
+            gameDealer.dealToPlayer();
+            displayBlackJack();
+        }
+        HitButton hitButton = new HitButton(this, interactives);
+        StandButton standButton = new StandButton(this, interactives);
+        setVisible(true);
+    }
+
+    // EFFECTS: shows all the cards on the table
+    // TODO: refactor for clarity
+    public void displayBlackJack() {
+        for (Card c: gameDealer.getHand()) {
+            String imagePath = "bin/images/" + c.getSuit() + c.getFaceValue() + ".PNG";
+            ImageIcon imageIcon = new ImageIcon(imagePath);
+            Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+            JLabel image = new JLabel(new ImageIcon(scaledImage));
+            interactives.add(image);
+        }
+        for (Card c: player.getHand()) {
+            String imagePath = "bin/images/" + c.getSuit() + c.getFaceValue() + ".PNG";
+            ImageIcon imageIcon = new ImageIcon(imagePath);
+            Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+            JLabel image = new JLabel(new ImageIcon(scaledImage));
+            interactives.add(image);
+        } 
     }
 
     // EFFECTS: shows a visual representation of the player's chips
     public void displayBankroll() {
         gameState = "bankroll";
         removeInteractives();
-        interactives.setLayout(new GridLayout(1, player.getBankroll().size()));
+        interactives.setLayout(new GridLayout(0, player.getBankroll().size()));
         for (int i : player.getBankroll()) {
-            String imagePath = "bin/images/100.PNG";
+            String imagePath = "bin/images/" + i + ".PNG";
             ImageIcon imageIcon = new ImageIcon(imagePath);
             Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             JLabel image = new JLabel(new ImageIcon(scaledImage));
@@ -198,6 +227,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: allows user to go back/quit
     public void back() {
+        formatButtons();
         switch (gameState) {
             case "blackjack menu":
                 createUserOptionButtons();

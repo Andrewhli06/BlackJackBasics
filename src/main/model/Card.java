@@ -5,7 +5,6 @@ import java.util.Collections;
 
 public class Card {
     private String suit;
-    private String colour;
     private String faceValue;
     private ArrayList<String> faceCards;
     private int blackJackValue;
