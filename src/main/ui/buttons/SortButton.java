@@ -9,7 +9,7 @@ import javax.swing.JComponent;
 import ui.BlackJackPanel;
 
 public class SortButton extends Button {
-    private static final String LABEL = "Sort chips";
+    private static final String LABEL = "Sort chips (from smallest to biggest)";
 
     public SortButton(BlackJackPanel panel, JComponent jcomp) {
         super(panel, jcomp);
