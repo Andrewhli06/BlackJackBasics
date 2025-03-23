@@ -20,7 +20,7 @@ User Stories Phase 2:
 - You can add an arbitrary amount of chips to your bankroll by clicking the deposit button, and entering any non-negative integer
 - You can view all your bankroll chips by clicking the check bankroll button
 - You can remove chips from your bankroll (an arbitrary amount, considering you have an arbitrary amount of chips), by clicking the withdraw button, and entering a non-negative integer that does not exceed your total bankroll amount
-- You can sort your chips in ascending order by clicking the sort chips (from smallest to biggest) button. Then, you can verify its effect by checking your bankroll.
+- You can sort your chips in ascending order by clicking the sort chips (from biggest to smallest) button. Then, you can verify its effect by checking your bankroll.
 - You can locate my visual component by clicking the check bankroll button, or by playing the game (final play button)
 - You can save the state of my application by clicking the save button on the first screen, after having completed some action (Warning: do not click save before performing any actions, it will reset all your data).
 - You can reload the state of my application by clicking the load button on the first screen of the application.
