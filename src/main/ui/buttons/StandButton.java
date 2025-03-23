@@ -1,5 +1,8 @@
 package ui.buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 
@@ -24,8 +27,17 @@ public class StandButton extends Button {
     // EFFECTS:  associate button with new StandHandler
     @Override
     protected void addListener() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addListener'");
+        button.addActionListener(new StandHandler());
+    }
+
+    private class StandHandler implements ActionListener {
+
+        // EFFECTS: allows user to stand
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panel.stand();
+        }
+
     }
 
 }
