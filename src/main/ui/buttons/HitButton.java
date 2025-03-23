@@ -16,7 +16,7 @@ public class HitButton extends Button {
     }
 
     // MODIFIES: this
-    // EFFECTS:  creates new button and adds to jcomp
+    // EFFECTS: creates new button and adds to jcomp
     @Override
     protected void createButton(JComponent jcomp) {
         button = new JButton(LABEL);
@@ -24,7 +24,7 @@ public class HitButton extends Button {
     }
 
     // MODIFIES: this
-    // EFFECTS:  associate button with new HitHandler
+    // EFFECTS: associate button with new HitHandler
     @Override
     protected void addListener() {
         button.addActionListener(new HitHandler());
@@ -35,7 +35,9 @@ public class HitButton extends Button {
         // EFFECTS: allows user to hit
         @Override
         public void actionPerformed(ActionEvent e) {
-            panel.hit();
+            if (!panel.hasStood) {
+                panel.hit();
+            }
         }
 
     }

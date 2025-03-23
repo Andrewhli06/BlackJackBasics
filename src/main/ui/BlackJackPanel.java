@@ -45,6 +45,7 @@ public class BlackJackPanel extends JFrame {
     public boolean hasStood;
     private Dealer gameDealer;
     private Shoe dealerShoe;
+    private JPanel visuals;
     private static final int MINIMUM_SHOE_SIZE = 1;
     private static final int DEALER_MAX = 17;
     private static final int PLAYER_MAX = 21;
@@ -59,6 +60,7 @@ public class BlackJackPanel extends JFrame {
     // EFFECTS: initializes empty button ArrayList as well as json components
     private void initializeFields() {
         interactives = new JPanel();
+        visuals = new JPanel();
         playerData = new PlayerData();
         gameData = new GameData();
         isLoaded = false;
@@ -75,8 +77,9 @@ public class BlackJackPanel extends JFrame {
     private void initializeGraphics() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
-        formatButtons();
+        formatInteractives();
         createUserOptionButtons();
+        formatVisuals();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setVisible(true);
@@ -87,7 +90,7 @@ public class BlackJackPanel extends JFrame {
     // buttons
     private void createUserOptionButtons() {
         gameState = "user options";
-        removeInteractives();
+        clearScreen();
         SaveButton saveButton = new SaveButton(this, interactives);
         LoadButton loadButton = new LoadButton(this, interactives);
         PlayButton playButton = new PlayButton(this, interactives);
@@ -96,10 +99,18 @@ public class BlackJackPanel extends JFrame {
 
     // MODIFIES: this
     // EFFECTS: formats given buttons
-    private void formatButtons() {
+    private void formatInteractives() {
         interactives.setLayout(new GridLayout(0, 1));
         interactives.setSize(new Dimension(0, 0));
         add(interactives, BorderLayout.SOUTH);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: formats given visuals
+    private void formatVisuals() {
+        visuals.setLayout(new GridLayout(1, 1));
+        visuals.setSize(new Dimension(0, 0));
+        add(visuals, BorderLayout.CENTER);
     }
 
     // EFFECTS: saves data
@@ -131,8 +142,9 @@ public class BlackJackPanel extends JFrame {
 
     // MODIFIES: this
     // EFFECTS: removes buttons
-    public void removeInteractives() {
+    public void clearScreen() {
         interactives.removeAll();
+        visuals.removeAll();
     }
 
     // MODIFIES: this
@@ -179,7 +191,7 @@ public class BlackJackPanel extends JFrame {
     // EFFECTS: a helper method which declares and instantiates all pregame buttons
     private void createPregameButtons() {
         gameState = "pregame";
-        removeInteractives();
+        clearScreen();
         SetDecksButton setDecksButton = new SetDecksButton(this, interactives);
         AddDeckButton addDeckButton = new AddDeckButton(this, interactives);
         RemoveDeckButton removeDeckButton = new RemoveDeckButton(this, interactives);
@@ -190,6 +202,8 @@ public class BlackJackPanel extends JFrame {
 
     // EFFECTS: allows user to play blackjack
     private void playBlackJack() {
+        gameState = "blackjack game";
+        clearScreen();
         if (isLoaded) {
             displayBlackJack();
         } else {
@@ -200,26 +214,29 @@ public class BlackJackPanel extends JFrame {
         }
         HitButton hitButton = new HitButton(this, interactives);
         StandButton standButton = new StandButton(this, interactives);
+        BackButton backButton = new BackButton(this, interactives);
         setVisible(true);
     }
 
     // EFFECTS: shows all the cards on the table
     // TODO: refactor for clarity
     private void displayBlackJack() {
-        for (Card c: gameDealer.getHand()) {
+        visuals.removeAll();
+        for (Card c : gameDealer.getHand()) {
             String imagePath = "bin/images/" + c.getSuit() + c.getFaceValue() + ".PNG";
             ImageIcon imageIcon = new ImageIcon(imagePath);
             Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             JLabel image = new JLabel(new ImageIcon(scaledImage));
-            interactives.add(image);
+            visuals.add(image);
         }
-        for (Card c: player.getHand()) {
+        for (Card c : player.getHand()) {
             String imagePath = "bin/images/" + c.getSuit() + c.getFaceValue() + ".PNG";
             ImageIcon imageIcon = new ImageIcon(imagePath);
             Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             JLabel image = new JLabel(new ImageIcon(scaledImage));
-            interactives.add(image);
-        } 
+            visuals.add(image);
+        }
+        setVisible(true);
     }
 
     // MODIFIES: this
@@ -246,14 +263,14 @@ public class BlackJackPanel extends JFrame {
     // EFFECTS: shows a visual representation of the player's chips
     public void displayBankroll() {
         gameState = "bankroll";
-        removeInteractives();
-        interactives.setLayout(new GridLayout(0, player.getBankroll().size()));
+        clearScreen();
+        visuals.setLayout(new GridLayout(0, player.getBankroll().size()));
         for (int i : player.getBankroll()) {
             String imagePath = "bin/images/" + i + ".PNG";
             ImageIcon imageIcon = new ImageIcon(imagePath);
             Image scaledImage = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             JLabel image = new JLabel(new ImageIcon(scaledImage));
-            interactives.add(image);
+            visuals.add(image);
         }
         BackButton backButton = new BackButton(this, interactives);
         setVisible(true);
@@ -262,7 +279,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: allows user to go back/quit
     public void back() {
-        formatButtons();
+        formatInteractives();
         switch (gameState) {
             case "blackjack menu":
                 createUserOptionButtons();
@@ -273,13 +290,16 @@ public class BlackJackPanel extends JFrame {
             case "pregame":
                 createBlackJackMenuButtons();
                 break;
+            case "blackjack game":
+                createBlackJackMenuButtons();
+                break;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: deposits amount in chips for player
     public void deposit() {
-        removeInteractives();
+        clearScreen();
         JTextField input = new JTextField();
         interactives.add(input);
         input.addKeyListener(new KeyListener() {
@@ -312,7 +332,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: withdraws amount in chips for player
     public void withdraw() {
-        removeInteractives();
+        clearScreen();
         JTextField input = new JTextField();
         interactives.add(input);
         input.addKeyListener(new KeyListener() {
@@ -345,7 +365,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: allows user to choose how many decks in shoe
     public void setDecks() {
-        removeInteractives();
+        clearScreen();
         JTextField input = new JTextField();
         interactives.add(input);
         input.addKeyListener(new KeyListener() {
@@ -393,7 +413,7 @@ public class BlackJackPanel extends JFrame {
     // buttons
     private void createBlackJackMenuButtons() {
         gameState = "blackjack menu";
-        removeInteractives();
+        clearScreen();
         DepositButton depositButton = new DepositButton(this, interactives);
         WithdrawButton withdrawButton = new WithdrawButton(this, interactives);
         CheckBankrollButton checkBankrollButton = new CheckBankrollButton(this, interactives);
