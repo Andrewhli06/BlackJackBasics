@@ -35,7 +35,7 @@ public class StandButton extends Button {
         // EFFECTS: allows user to stand
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (!panel.hasStood) {
+            if (!panel.getHasStood()) {
                 panel.stand();
             }
         }

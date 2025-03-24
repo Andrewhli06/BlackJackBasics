@@ -1,4 +1,4 @@
-package ui.console_ui;
+package ui.consoleUi;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;

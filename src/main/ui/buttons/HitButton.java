@@ -35,7 +35,7 @@ public class HitButton extends Button {
         // EFFECTS: allows user to hit
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (!panel.hasStood) {
+            if (!panel.getHasStood()) {
                 panel.hit();
             }
         }

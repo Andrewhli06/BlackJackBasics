@@ -39,7 +39,7 @@ public class AddDeckButton extends Button {
         // EFFECTS: allows user to add deck
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (panel.hasSetDecks) {
+            if (panel.getHasSetDecks()) {
                 panel.addDeck();
             }
         }

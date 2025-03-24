@@ -39,7 +39,7 @@ public class SetDecksButton extends Button {
         // EFFECTS: allows user to set amount of decks
         @Override
         public void actionPerformed(ActionEvent e) {
-            panel.hasSetDecks = true;
+            panel.setHasStood(true);
             panel.setDecks();
         }
         

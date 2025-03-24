@@ -180,12 +180,12 @@ public class PlayerData implements Writable {
         json.put("totalDeposited", totalDeposited);
         json.put("totalWithdrawn", totalWithdrawn);
         json.put("bankroll", bankrollValue);
-        json.put("bankroll chips", addChipsToJSON());
+        json.put("bankroll chips", addChipsToJson());
         // json.put("totalEarnings", totalEarnings);
         return json;
     }
 
-    private JSONArray addChipsToJSON() {
+    private JSONArray addChipsToJson() {
         JSONArray json = new JSONArray();
         for (Chip c: getBankrollChips()) {
             JSONObject jsonChip = new JSONObject();

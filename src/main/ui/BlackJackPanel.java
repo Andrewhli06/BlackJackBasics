@@ -41,8 +41,8 @@ public class BlackJackPanel extends JFrame {
     private JPanel interactives;
     private String gameState;
     private boolean isLoaded;
-    public boolean hasSetDecks;
-    public boolean hasStood;
+    private boolean hasSetDecks;
+    private boolean hasStood;
     private Dealer gameDealer;
     private Shoe dealerShoe;
     private JPanel visuals;
@@ -426,6 +426,26 @@ public class BlackJackPanel extends JFrame {
     // getter
     public String getGameState() {
         return gameState;
+    }
+
+    // getter
+    public boolean getHasStood() {
+        return hasStood;
+    }
+
+    // getter
+    public boolean getHasSetDecks() {
+        return hasSetDecks;
+    }
+
+    // setter
+    public void setHasSetDecks(boolean b) {
+        hasSetDecks = b;
+    }
+
+    // setter
+    public void setHasStood(boolean b) {
+        hasStood = b;
     }
 
 }

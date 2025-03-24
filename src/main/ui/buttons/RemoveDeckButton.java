@@ -38,7 +38,7 @@ public class RemoveDeckButton extends Button {
         // EFFECTS: allows user to remove deck
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (panel.hasSetDecks) {
+            if (panel.getHasSetDecks()) {
                 panel.removeDeck();
             }
         }
