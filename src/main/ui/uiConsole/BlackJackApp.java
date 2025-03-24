@@ -1,4 +1,4 @@
-package ui.consoleUi;
+package ui.uiConsole;
 
 import java.util.Scanner;
 

@@ -1,4 +1,4 @@
-package ui.consoleUi;
+package ui.uiConsole;
 
 import java.util.Scanner;
 
@@ -60,6 +60,7 @@ public class BlackJackGame {
         }
     }
 
+    @SuppressWarnings("method length")
     // EFFECTS: starts loaded game for the user and allows user to play blackjack
     private void playLoadedGame() {
         gameDealer = new Dealer(gameData.getCombinedShoe(), player, gameData);
