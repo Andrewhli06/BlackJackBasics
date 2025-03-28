@@ -11,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// Source: CPSC 210 AlarmSystem starter
 public class EventLogTest {
 	private Event e1;
 	private Event e2;

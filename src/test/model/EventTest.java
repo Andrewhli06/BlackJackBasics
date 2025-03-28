@@ -8,6 +8,7 @@ import java.util.Date;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// Source: CPSC 210 AlarmSystem starter
 public class EventTest {
 	private Event e;
 	private Date d;

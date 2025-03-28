@@ -5,6 +5,8 @@ import javax.swing.*;
 import model.Card;
 import model.Chip;
 import model.Dealer;
+import model.EventLog;
+import model.Event;
 import model.GameData;
 import model.Player;
 import model.PlayerData;
@@ -16,15 +18,16 @@ import ui.buttons.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowFocusListener;
+import java.awt.event.WindowListener;
+import java.awt.event.WindowStateListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 
 // Source: CPSC 210 SimpleDrawingPlayer, C3-LectureLabStarter
 //         Frameworks largely modified for this application
-public class BlackJackPanel extends JFrame {
+public class BlackJackPanel extends JFrame implements WindowListener {
 
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 700;
@@ -83,6 +86,14 @@ public class BlackJackPanel extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setVisible(true);
+        addWindowListener(this);
+    }
+
+    // EFFECTS: prints out all events in event log upon closing window
+    public void printLog(EventLog el) {
+        for (Event next : el) {
+            System.out.println(next.toString() + "\n\n");
+        }
     }
 
     // MODIFIES: this
@@ -444,6 +455,41 @@ public class BlackJackPanel extends JFrame {
     // setter
     public void setHasStood(boolean b) {
         hasStood = b;
+    }
+
+    @Override
+    public void windowOpened(WindowEvent e) {
+        // not needed
+    }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        printLog(EventLog.getInstance());
+    }
+
+    @Override
+    public void windowClosed(WindowEvent e) {
+        // not needed
+    }
+
+    @Override
+    public void windowIconified(WindowEvent e) {
+        // not needed
+    }
+
+    @Override
+    public void windowDeiconified(WindowEvent e) {
+        // not needed
+    }
+
+    @Override
+    public void windowActivated(WindowEvent e) {
+        // not needed
+    }
+
+    @Override
+    public void windowDeactivated(WindowEvent e) {
+        // not needed
     }
 
 }
