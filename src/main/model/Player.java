@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 
 public class Player {
     private String name;
@@ -71,6 +72,14 @@ public class Player {
         //     System.out.println("Sorry! We are unable to split chips at the moment!");
         // }
 
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sorts user chips into descending order
+    public void sort() {
+        ArrayList<Chip> playerChips = playerData.getBankrollChips();
+        playerChips.sort(Comparator.comparingInt(chip -> chip.getValue()));
+        Collections.reverse(playerChips);
     }
 
 

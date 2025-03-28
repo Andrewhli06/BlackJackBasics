@@ -150,9 +150,7 @@ public class BlackJackPanel extends JFrame {
     // MODIFIES: this
     // EFFECTS: sorts user chips into descending order
     public void sort() {
-        ArrayList<Chip> playerChips = player.getData().getBankrollChips();
-        playerChips.sort(Comparator.comparingInt(chip -> chip.getValue()));
-        Collections.reverse(playerChips);
+        player.sort();
     }
 
     // MODIFIES: this
