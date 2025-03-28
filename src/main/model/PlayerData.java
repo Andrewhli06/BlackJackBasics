@@ -7,7 +7,8 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-// TODO: allow user to save more data: bankroll (chips), name, etc.
+// Source: CPSC 210 JsonSerializationDemo
+//         Frameworks largely modified for this application
 public class PlayerData implements Writable {
     private String name;
     private int hitCount;

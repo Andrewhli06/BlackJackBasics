@@ -7,6 +7,8 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Source: CPSC 210 JsonSerializationDemo
+//         Frameworks largely modified for this application
 public class GameData implements Writable {
     private ArrayList<Card> playerHand;
     private ArrayList<Card> dealerHand;
