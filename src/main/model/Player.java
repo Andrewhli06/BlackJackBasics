@@ -80,6 +80,7 @@ public class Player {
         ArrayList<Chip> playerChips = playerData.getBankrollChips();
         playerChips.sort(Comparator.comparingInt(chip -> chip.getValue()));
         Collections.reverse(playerChips);
+        EventLog.getInstance().logEvent(new Event("Sorted chips"));
     }
 
 
