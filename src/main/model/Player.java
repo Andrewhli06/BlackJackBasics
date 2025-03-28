@@ -30,15 +30,18 @@ public class Player {
     // EFFECTS: adds amount (in chips) to bankroll
     public void deposit(int amount) {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
+        ArrayList<Integer> amountInChips = new ArrayList<Integer>();
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
         playerData.addToTotalDeposited(amount);
         playerData.addToBankrollValue(amount);
         for (int i = 0; i < possibleValues.size(); i++) {
             while (amount - possibleValues.get(i) >= 0) {
+                amountInChips.add(possibleValues.get(i));
                 playerData.addChipToBankroll(new Chip(possibleValues.get(i)));
                 amount -= possibleValues.get(i);
             }
         }
+        EventLog.getInstance().logEvent(new Event("Deposited " + amount + "in chips: " + amountInChips));
     }
 
     // TODO: change the long .method.method.method thing
@@ -52,14 +55,17 @@ public class Player {
         playerData.removeFromBankrollValue(amount);
        // int originalAmount = amount;
         int bankrollSize = playerData.getBankrollChips().size();
+        ArrayList<Integer> amountInChips = new ArrayList<Integer>();
         Collections.reverse(playerData.getBankrollChips());
         for (int i = bankrollSize - 1; i >= 0; i--) {
             if (amount - playerData.getBankrollChips().get(i).getValue() >= 0) {
+                amountInChips.add(playerData.getBankrollChips().get(i).getValue());
                 amount -= playerData.getBankrollChips().get(i).getValue();
                 playerData.removeChipFromBankroll(playerData.getBankrollChips().get(i));
             }
         }
         Collections.reverse(playerData.getBankrollChips());
+        EventLog.getInstance().logEvent(new Event("Withdrew " + amount + "in chips: " + amountInChips));
         // if exact amount does not appear in bankroll...
         // if (amount != 0) {
         //     System.out.println("Sorry! We are unable to split chips at the moment!");
@@ -71,11 +77,13 @@ public class Player {
     // EFFECTS: adds to player hit statistic
     public void hit() {
         playerData.addToHitCount();
+        EventLog.getInstance().logEvent(new Event("Hit"));
     }
 
     // EFFECTS: adds to player stand statistic
     public void stand() {
         playerData.addToStandCount();
+        EventLog.getInstance().logEvent(new Event("Stood"));
     }
 
     // MODIFIES: this
