@@ -265,4 +265,18 @@ class PlayerTest {
         testPlayer.stand();
         assertEquals(3, testPlayer.getData().getStandCount());
     }
+
+    @Test
+    void testSort() {
+        testPlayer.manualWithdraw(467);
+        ArrayList<Integer> sortedValues = new ArrayList<Integer>();
+        testPlayer.deposit(12);
+        ArrayList<Chip> oldChips = testPlayer.getData().getBankrollChips();
+        testPlayer.sort();
+        assertEquals(oldChips, testPlayer.getData().getBankrollChips());
+        testPlayer.deposit(13);
+        testPlayer.sort();
+        Collections.addAll(sortedValues, 5, 5, 5, 5, 1, 1, 1, 1, 1);
+        assertEquals(sortedValues, testPlayer.getData().getBankrollChipValues());
+    }
 }
