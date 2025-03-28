@@ -3,7 +3,6 @@ package ui;
 import javax.swing.*;
 
 import model.Card;
-import model.Chip;
 import model.Dealer;
 import model.EventLog;
 import model.Event;
@@ -19,13 +18,11 @@ import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowFocusListener;
 import java.awt.event.WindowListener;
-import java.awt.event.WindowStateListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-// Source: CPSC 210 SimpleDrawingPlayer, C3-LectureLabStarter
+// Source: CPSC 210 SimpleDrawingPlayer, C3-LectureLabStarter, Oracle Java tutorials - Window events
 //         Frameworks largely modified for this application
 public class BlackJackPanel extends JFrame implements WindowListener {
 
