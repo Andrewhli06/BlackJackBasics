@@ -32,6 +32,7 @@ public class Player {
     public void deposit(int amount) {
         ArrayList<Integer> possibleValues = new ArrayList<Integer>();
         ArrayList<Integer> amountInChips = new ArrayList<Integer>();
+        int originalAmount = amount;
         Collections.addAll(possibleValues, 1000, 500, 100, 25, 5, 1);
         playerData.addToTotalDeposited(amount);
         playerData.addToBankrollValue(amount);
@@ -42,7 +43,7 @@ public class Player {
                 amount -= possibleValues.get(i);
             }
         }
-        EventLog.getInstance().logEvent(new Event("Deposited " + amount + "in chips: " + amountInChips));
+        EventLog.getInstance().logEvent(new Event("Deposited " + originalAmount + " in chips: " + amountInChips));
     }
 
     // TODO: change the long .method.method.method thing
@@ -54,7 +55,7 @@ public class Player {
     public void manualWithdraw(int amount) {
         playerData.addToTotalWithdrawn(amount);
         playerData.removeFromBankrollValue(amount);
-       // int originalAmount = amount;
+        int originalAmount = amount;
         int bankrollSize = playerData.getBankrollChips().size();
         ArrayList<Integer> amountInChips = new ArrayList<Integer>();
         Collections.reverse(playerData.getBankrollChips());
@@ -66,7 +67,7 @@ public class Player {
             }
         }
         Collections.reverse(playerData.getBankrollChips());
-        EventLog.getInstance().logEvent(new Event("Withdrew " + amount + "in chips: " + amountInChips));
+        EventLog.getInstance().logEvent(new Event("Withdrew " + originalAmount + " in chips: " + amountInChips));
         // if exact amount does not appear in bankroll...
         // if (amount != 0) {
         //     System.out.println("Sorry! We are unable to split chips at the moment!");

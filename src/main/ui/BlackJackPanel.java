@@ -92,7 +92,7 @@ public class BlackJackPanel extends JFrame implements WindowListener {
     // EFFECTS: prints out all events in event log upon closing window
     public void printLog(EventLog el) {
         for (Event next : el) {
-            System.out.println(next.toString() + "\n\n");
+            System.out.println(next.toString() + "\n");
         }
     }
 
