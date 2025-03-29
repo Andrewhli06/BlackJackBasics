@@ -29,7 +29,8 @@ User Stories Phase 2:
 - You can save the state of my application by clicking the save button on the first screen, after having completed some action (Warning: do not click save before performing any actions, it will reset all your data).
 - You can reload the state of my application by clicking the load button on the first screen of the application.
 
-## Phase 4: Task 3
-- 
+## Phase 4: Task 3 - Reflection
+- If I had more time to work on this project, I would likely introduce an abstract class for the player and dealer called "PlaysGame". Seeing as they both "play" the game, they do have similar methods related to their hands. I would then refactor those methods so that the player and dealer classes can just call upon their superclass (PlaysGame).
+- I would likely break up my ui classes into even more classes so that I can enforce the single responsibility principle (to increase cohesion). Most notably, I would refactor BlackJackPanel, and separate it into the game components, menu components, save/load components, etc. This would clean up the UML diagram, seeing as BlackJackPanel has a lot of associations.
 
 
