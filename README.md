@@ -30,14 +30,15 @@ User Stories Phase 2:
 - You can reload the state of my application by clicking the load button on the first screen of the application.
 
 ## Phase 4: Task 2 - Sample event logging console print out
-Fri Mar 28 13:29:41 PDT 2025
-Deposited 0 in chips: []
+Adding X to Y:
 Fri Mar 28 13:29:44 PDT 2025
 Deposited 123 in chips: [100, 5, 5, 5, 5, 1, 1, 1]
+
+Removing X from Y:
 Fri Mar 28 13:29:46 PDT 2025
 Withdrew 12 in chips: [5, 5, 1, 1]
-Fri Mar 28 13:29:49 PDT 2025
-Deposited 123 in chips: [100, 5, 5, 5, 5, 1, 1, 1]
+
+Reordering Xs:
 Fri Mar 28 13:29:50 PDT 2025
 Sorted chips in descending order
 
