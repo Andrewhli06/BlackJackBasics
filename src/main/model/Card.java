@@ -13,8 +13,8 @@ public class Card {
         faceCards = new ArrayList<String>();
         Collections.addAll(faceCards, "J", "Q", "K");
         this.suit = suit;
-        this.faceValue = faceValue; 
-        blackJackValue = getBlackJackValue();    
+        this.faceValue = faceValue;
+        blackJackValue = getBlackJackValue();
     }
 
     // getter
@@ -49,24 +49,32 @@ public class Card {
     }
 
     @Override
+    @SuppressWarnings("methodlength")
     public boolean equals(Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        }    
+        if (getClass() != obj.getClass()) {
             return false;
+        }
         Card other = (Card) obj;
         if (suit == null) {
-            if (other.suit != null)
+            if (other.suit != null) {
                 return false;
-        } else if (!suit.equals(other.suit))
+            }
+        } else if (!suit.equals(other.suit)) {
             return false;
+        }
         if (faceValue == null) {
-            if (other.faceValue != null)
+            if (other.faceValue != null) {
                 return false;
-        } else if (!faceValue.equals(other.faceValue))
+            }
+        } else if (!faceValue.equals(other.faceValue)) {
             return false;
+        }
         return true;
     }
 }

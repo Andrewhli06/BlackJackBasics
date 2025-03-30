@@ -1,6 +1,6 @@
 package ui;
 
-import ui.uiConsole.UserOptions;
+import ui.console.UserOptions;
 
 public class Main {
     public static void main(String[] args) throws Exception {

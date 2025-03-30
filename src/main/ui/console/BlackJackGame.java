@@ -1,4 +1,4 @@
-package ui.uiConsole;
+package ui.console;
 
 import java.util.Scanner;
 
@@ -29,6 +29,7 @@ public class BlackJackGame {
 
     // MODIFIES: this
     // EFFECTS: processes user input
+    @SuppressWarnings("methodlength")
     private void runBlackJack() {
         boolean keepRunning = true;
         String userInput = null;
@@ -60,7 +61,7 @@ public class BlackJackGame {
         }
     }
 
-    @SuppressWarnings("method length")
+    @SuppressWarnings("methodlength")
     // EFFECTS: starts loaded game for the user and allows user to play blackjack
     private void playLoadedGame() {
         gameDealer = new Dealer(gameData.getCombinedShoe(), player, gameData);

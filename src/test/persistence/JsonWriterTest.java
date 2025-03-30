@@ -96,7 +96,7 @@ public class JsonWriterTest {
         }
     }
 
-    @SuppressWarnings("method length")
+    @SuppressWarnings("methodlength")
     @Test
     void testWriterGeneralGameData() {
         try {
