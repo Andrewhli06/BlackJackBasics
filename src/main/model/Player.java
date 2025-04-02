@@ -88,13 +88,13 @@ public class Player {
     // EFFECTS: adds to player hit statistic
     public void hit() {
         playerData.addToHitCount();
-        EventLog.getInstance().logEvent(new Event("Hit"));
+        // EventLog.getInstance().logEvent(new Event("Hit"));
     }
 
     // EFFECTS: adds to player stand statistic
     public void stand() {
         playerData.addToStandCount();
-        EventLog.getInstance().logEvent(new Event("Stood"));
+        // EventLog.getInstance().logEvent(new Event("Stood"));
     }
 
     // MODIFIES: this
